@@ -31,18 +31,18 @@
   <meta property="og:url" content="https://yeazka.github.io/Grump/">
   <meta property="og:title" content="Dynamic Island for Windows, with a Dock | Grump">
   <meta property="og:description" content="A Dynamic Island look-alike for Windows 10 &amp; 11, with a Dock too. A cleaner desktop, music and synced lyrics. Free download.">
-  <meta property="og:image" content="https://yeazka.github.io/Grump/assets/og-grump-vice.jpg">
+  <meta property="og:image" content="https://yeazka.github.io/Grump/assets/og-grump.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Grump: the moody Notch for Windows, with Vice Afterglow sunset eyes">
+  <meta property="og:image:alt" content="Grump: the moody Notch for Windows, with glowing orange eyes">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dynamic Island for Windows, with a Dock | Grump">
   <meta name="twitter:description" content="A Dynamic Island look-alike for Windows 10 &amp; 11, with a Dock too. A cleaner desktop, music and synced lyrics. Free download.">
-  <meta name="twitter:image" content="https://yeazka.github.io/Grump/assets/og-grump-vice.jpg">
-  <meta name="twitter:image:alt" content="Grump: the moody Notch for Windows, with Vice Afterglow sunset eyes">
+  <meta name="twitter:image" content="https://yeazka.github.io/Grump/assets/og-grump.jpg">
+  <meta name="twitter:image:alt" content="Grump: the moody Notch for Windows, with glowing orange eyes">
 
   <script type="application/ld+json">
     {
@@ -497,38 +497,6 @@
         radial-gradient(circle at 50% 34%, rgba(245, 158, 11, 0.12), transparent 46%),
         linear-gradient(135deg, #1b1209 0%, #000000 52%, #2a1a0b 100%);
     }
-
-
-    /* ---- Vice hero (for now): the overview as a sunset seafront, in the spirit of the new Vice Afterglow eyes. Everything is scoped to
-       .vice-hero; take that class off the <section id="overview"> and the original amber hero is back. ---- */
-    .hero-section.vice-hero {
-      background:
-        radial-gradient(ellipse 60% 40% at 50% 74%, rgba(255, 141, 52, 0.55), transparent 70%),
-        linear-gradient(180deg, #120a2a 0%, #2c1260 15%, #6a2394 32%, #b82f93 48%, #ef4a8b 60%, #ff7a56 69%, #ffa24a 76%, #0b0704 100%);
-    }
-    .vice-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    .vice-hero .hero-grid, .vice-hero .floating-element { display: none; }
-    .vice-hero .corner-element { background: #19babe; }
-    .vice-hero .hero-kicker { color: #ffd6ec; opacity: 1; text-shadow: 0 2px 0 rgba(72, 19, 92, 0.65); }
-    .vice-hero .hero-kicker b { color: #ffffff; }
-    .vice-hero .hero-rule { background: linear-gradient(to right, transparent, #19babe, #ef4095, transparent); opacity: 0.9; height: 2px; }
-    .vice-hero .hero-title { color: #fff6e4; font-style: italic; font-weight: 800; text-shadow: 0 3px 0 #4a1668, 0 8px 28px rgba(40, 8, 70, 0.7); }
-    .vice-hero .hero-title .word-accent {
-      background: linear-gradient(95deg, #fff6b8 0%, #ffe14d 35%, #ffc02e 70%, #ff9a2e 100%);
-      -webkit-background-clip: text; background-clip: text;
-    }
-    .vice-hero .hero-title .word-accent::before { background: linear-gradient(95deg, #ff9bd0, #19babe); -webkit-background-clip: text; background-clip: text; filter: blur(0.34em); opacity: 0.85; }
-    .vice-hero .hero-lead { color: #ffe9f5; text-shadow: 0 2px 0 rgba(72, 19, 92, 0.55), 0 6px 22px rgba(40, 8, 70, 0.55); }
-    .vice-hero .liquid-glass-primary {
-      background: linear-gradient(135deg, #ffb347 0%, #ff6a8b 55%, #ef4095 100%);
-      color: #2a0a38; border: 1px solid rgba(255, 240, 250, 0.8);
-      box-shadow: 0 12px 34px rgba(239, 64, 149, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.8), inset 0 -2px 6px rgba(120, 30, 90, 0.35);
-    }
-    .vice-hero .liquid-glass-primary:hover { background: linear-gradient(135deg, #ffc96b 0%, #ff7f9c 55%, #ff5aa8 100%); box-shadow: 0 16px 42px rgba(239, 64, 149, 0.6), inset 0 2px 2px rgba(255, 255, 255, 0.9); }
-    .vice-hero .hero-downloads-text { color: #fff6e4; text-shadow: 0 2px 0 rgba(72, 19, 92, 0.6); }
-    .vice-hero .hero-tagline { color: #ffe0a8; opacity: 1; text-shadow: 0 2px 0 rgba(72, 19, 92, 0.6); }
-    .vice-hero .hero-dots i { background: #19babe; opacity: 0.9; }
-    @media (max-width: 760px) { .vice-hero .vc-sun { display: none; } }   /* on a phone the tagline would sit on the yellow sun */
 
     /* Decoration: a fine grid with four drawn lines, small dots, corner marks and drifting specks (owner-supplied hero design, amber on dark) */
     .hero-grid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -1150,7 +1118,7 @@
       bottom: 0;
       overflow: hidden;
       border-radius: 24px 24px 0 0;
-      background: #050506 url('assets/wallpapers/grump-wallpaper-vice-afterglow.png') center center / cover no-repeat;
+      background: #050506 url('assets/wallpapers/grump-wallpaper-meadow-lookout.png') center center / cover no-repeat;
     }
 
     .screen-vignette {
@@ -2201,24 +2169,7 @@
       </div>
     </section>
 
-    <section id="overview" class="hero-section vice-hero" aria-labelledby="hero-heading">
-      <svg class="vice-scene" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="vc-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#ffc455"/><stop offset=".8" stop-color="#ff6a8b"/><stop offset="1" stop-color="#ef4095"/></linearGradient>
-          <linearGradient id="vc-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19babe"/><stop offset=".25" stop-color="#1b7f9c"/><stop offset=".6" stop-color="#2a2a5c"/><stop offset="1" stop-color="#0b0704"/></linearGradient>
-          <mask id="vc-sun-cut"><rect width="1440" height="860" fill="#fff"/>
-            <rect x="0" y="650" width="1440" height="3" fill="#000"/><rect x="0" y="672" width="1440" height="5" fill="#000"/><rect x="0" y="693" width="1440" height="7" fill="#000"/><rect x="0" y="712" width="1440" height="10" fill="#000"/></mask>
-          <path id="vc-palm" d="M0 0Q8-22 5-44Q-4-44-11-34Q-8-47 4-48Q-6-53-17-49Q-7-59 6-50Q3-59-4-63Q7-62 9-52Q16-63 26-60Q15-55 12-49Q25-54 32-42Q20-48 11-46Q19-42 18-32Q14-41 9-43Q13-20 6 0Z"/>
-        </defs>
-        <circle class="vc-sun" cx="720" cy="726" r="124" fill="url(#vc-sun)" mask="url(#vc-sun-cut)" opacity=".95"/>
-        <g fill="#2a0f3f" opacity=".92">
-          <rect x="330" y="668" width="26" height="52"/><rect x="360" y="650" width="20" height="70"/><rect x="384" y="684" width="34" height="36"/><rect x="424" y="660" width="16" height="60"/><rect x="446" y="690" width="40" height="30"/>
-          <rect x="940" y="676" width="30" height="44"/><rect x="974" y="652" width="18" height="68"/><rect x="996" y="688" width="38" height="32"/><rect x="1040" y="664" width="22" height="56"/><rect x="1068" y="692" width="30" height="28"/>
-        </g>
-        <rect x="0" y="720" width="1440" height="140" fill="url(#vc-sea)"/>
-        <g stroke="#ffc9a0" stroke-linecap="round" opacity=".55"><path d="M560 736h320" stroke-width="3"/><path d="M600 752h240" stroke-width="3"/><path d="M630 770h180" stroke-width="2.5"/><path d="M660 790h120" stroke-width="2"/></g>
-        <g fill="#2a0f3f"><use href="#vc-palm" transform="translate(88 860) scale(7.6)"/><use href="#vc-palm" transform="translate(22 860) scale(4.8)" opacity=".85"/><use href="#vc-palm" transform="translate(1352 860) scale(-7.6 7.6)"/><use href="#vc-palm" transform="translate(1418 860) scale(-4.8 4.8)" opacity=".85"/></g>
-      </svg>
+    <section id="overview" class="hero-section" aria-labelledby="hero-heading">
       <svg class="hero-grid" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs><pattern id="hero-grid-pattern" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(251,191,36,0.07)" stroke-width="0.5"/></pattern></defs>
         <rect width="100%" height="100%" fill="url(#hero-grid-pattern)"/>
@@ -2766,13 +2717,6 @@ addEventListener('DOMContentLoaded', () => {
       <p class="release-sub" data-i18n="wp-sub">Wallpapers from Grump's previews. Free for your desktop.</p>
       <div class="wp-grid">
         <article class="wp-card">
-          <img src="assets/wallpapers/grump-wallpaper-vice-afterglow-preview.webp" width="800" height="450" alt="A white Grump on the hood of a teal car at a sunset seafront with palm trees and neon" loading="lazy" decoding="async" data-i18n-alt="wp-vice-alt">
-          <div class="wp-row">
-            <div><h3>Vice Afterglow</h3><p>1672 × 941 · PNG</p></div>
-            <a class="wp-dl" href="assets/wallpapers/grump-wallpaper-vice-afterglow.png" download="Grump Wallpaper - Vice Afterglow.png" data-i18n="wp-dl">Download</a>
-          </div>
-        </article>
-        <article class="wp-card">
           <img src="assets/wallpapers/grump-wallpaper-meadow-lookout-preview.webp" width="800" height="450" alt="A white Grump perched on a rock above a sunny meadow and stream" loading="lazy" decoding="async" data-i18n-alt="wp-meadow-alt">
           <div class="wp-row">
             <div><h3>Meadow Lookout</h3><p>1672 × 941 · PNG</p></div>
@@ -2798,7 +2742,7 @@ addEventListener('DOMContentLoaded', () => {
   </section>
 <style>
 .wp-title{font-size:clamp(34px,5vw,60px)}
-.wp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.wp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 .wp-card{border-radius:22px;border:1px solid rgba(255,255,255,.09);background:#14110e;overflow:hidden}
 .wp-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .wp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;flex-wrap:wrap}
@@ -2806,6 +2750,7 @@ addEventListener('DOMContentLoaded', () => {
 .wp-row p{margin:0;color:var(--muted);font-size:13px}
 .wp-dl{flex:none;padding:11px 18px;border-radius:999px;background:linear-gradient(180deg,var(--amber-bright),var(--orange));color:#1a0d02;font-weight:700;font-size:14px;text-decoration:none}
 .wp-dl:focus-visible{outline:2px solid var(--amber-bright);outline-offset:2px}
+@media (max-width:960px){.wp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.wp-grid{grid-template-columns:1fr}}
 </style>
 
@@ -3146,13 +3091,12 @@ addEventListener('DOMContentLoaded', () => {
       "wp-title": "Take Grump's desktops home.",
       "wp-sub": "Wallpapers from Grump's previews. Free for your desktop.",
       "wp-dl": "Download",
-      "wp-vice-alt": "A white Grump on the hood of a teal car at a sunset seafront with palm trees and neon",
       "wp-meadow-alt": "A white Grump perched on a rock above a sunny meadow and stream",
       "wp-1-alt": "A small dark cabin in a sunlit green valley between misty mountains",
       "wp-2-alt": "Tall glowing amber ribbons forming letters on a black background",
       "peek-dock-alt": "The Grump Dock at the bottom of a desktop, with taskbar app icons, Wi-Fi and Bluetooth, a clock, and the notch above it",
       "peek-theme-alt": "Two notch previews side by side: a solid black Obsidian one and a see-through Liquid Glass one",
-      "peek-eyes-alt": "The Grump notch with Vice Afterglow sunset eyes",
+      "peek-eyes-alt": "The Grump notch with glowing orange eyes",
         "qris-title": "Scan from your payment app", "qris-desc": "This is the creator's original QRIS.", "pay-indonesia": "Indonesia", "pay-international": "International", "pay-soon": "Coming soon",
         "hero-title": "<span class=\"hero-line\">Your desktop is boring af,</span><span class=\"hero-line\">so we made it <span class=\"hero-title-accent\">angrier.</span></span>",
         "hero-subtext": "A Dynamic Island look-alike for Windows, with a Dock too. Make your desktop cleaner.",
@@ -3290,7 +3234,6 @@ addEventListener('DOMContentLoaded', () => {
       "wp-title": "Bawa pulang desktop Grump.",
       "wp-sub": "Wallpaper dari preview Grump. Gratis untuk desktopmu.",
       "wp-dl": "Download",
-      "wp-vice-alt": "Grump putih di atas kap mobil toska di tepi laut saat matahari terbenam, dengan pohon palem dan neon",
       "wp-meadow-alt": "Grump putih bertengger di batu, di atas padang rumput cerah dan aliran sungai",
       "wp-1-alt": "Kabin gelap kecil di lembah hijau yang tersinari matahari, di antara gunung berkabut",
       "wp-2-alt": "Pita oranye menyala yang tinggi membentuk huruf di latar hitam",
@@ -4122,10 +4065,7 @@ addEventListener('DOMContentLoaded', () => {
       var canvas = document.getElementById('intro-canvas'), ctx = canvas.getContext('2d');
       var skip = document.getElementById('intro-skip');
       var DATA = {"w": 970, "h": 320, "scale": 1.0, "eyes": [{"G": [238.94, 152.22], "R": 185.19, "c": [279.0, 153.75], "rx": 51.0, "ry": 89.25, "ang": 0.0, "color": [23, 7, 0], "safe": [[358.0, 237.0], [322.0, 253.0], [268.0, 256.0], [235.0, 250.0], [183.0, 226.0], [153.0, 200.0], [132.0, 172.0], [114.0, 135.0], [102.0, 87.0], [195.0, 136.0]]}, {"G": [728.5, 158.5], "R": 184.51, "c": [688.0, 153.75], "rx": 51.0, "ry": 89.25, "ang": 0.0, "color": [27, 10, 0], "safe": [[863.0, 87.0], [853.0, 131.0], [834.0, 171.0], [806.0, 206.0], [775.0, 230.0], [734.0, 249.0], [689.0, 256.0], [647.0, 253.0], [608.0, 237.0]]}]};
-      /* VICE: for now the eyes carry the Vice Afterglow look of the app's new reaction style (a sunset horizon with palms, pink to teal) and the
-         glow behind them is pink and teal, not orange. Set it to false to bring the original warm eyes back; nothing else has to change. */
-      var VICE = true;
-      var base = new Image(), mask = new Image(), brow = new Image(), horizon = new Image(), loaded = 0;
+      var base = new Image(), mask = new Image(), brow = new Image(), loaded = 0;
       var face = document.createElement('canvas'), eyes = document.createElement('canvas'), glow = document.createElement('canvas');
       var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
       var lerp = function (a, b, t) { return a + (b - a) * t; };
@@ -4164,9 +4104,6 @@ addEventListener('DOMContentLoaded', () => {
           d[i] = Math.min(255, Math.round(d[i] * 255 / a)); d[i + 1] = Math.min(255, Math.round(d[i + 1] * 255 / a)); d[i + 2] = Math.min(255, Math.round(d[i + 2] * 255 / a)); d[i + 3] = a;
         }
         x.putImageData(im, 0, 0);
-        if (VICE && horizon.naturalWidth > 0) {                                        /* the same horizon as the app's Vice eyes, laid over the glowing eyes only */
-          x.globalCompositeOperation = 'source-atop'; x.drawImage(horizon, 0, 0, W, H); x.globalCompositeOperation = 'source-over';
-        }
       }
       /* the eyes at the picture's own resolution: face, live pupils clipped by the eye opening, then the opening slit (lids) and feathered sides */
       function paintEyes(gx, gy, open) {
@@ -4206,8 +4143,7 @@ addEventListener('DOMContentLoaded', () => {
         var gx = glow.getContext('2d'); gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, CW, CH);
         if (glowA > .001) {
           var R = .78 * Math.min(.86 * canvas.clientWidth, 980) * dpr * glowScale, g = gx.createRadialGradient(cx, cy, 0, cx, cy, R);   /* sized by the eyes, not the screen, so a tall phone gets the same glow */
-          if (VICE) { g.addColorStop(0, 'rgba(255,92,160,.55)'); g.addColorStop(.4, 'rgba(239,64,149,.24)'); g.addColorStop(.62, 'rgba(25,186,190,.12)'); g.addColorStop(.78, 'rgba(25,186,190,0)'); g.addColorStop(1, 'rgba(25,186,190,0)'); }
-          else { g.addColorStop(0, 'rgba(255,150,30,.55)'); g.addColorStop(.45, 'rgba(245,158,11,.22)'); g.addColorStop(.72, 'rgba(245,158,11,0)'); g.addColorStop(1, 'rgba(245,158,11,0)'); }
+          g.addColorStop(0, 'rgba(255,150,30,.55)'); g.addColorStop(.45, 'rgba(245,158,11,.22)'); g.addColorStop(.72, 'rgba(245,158,11,0)'); g.addColorStop(1, 'rgba(245,158,11,0)');
           gx.globalAlpha = glowA; gx.fillStyle = g; gx.fillRect(0, 0, CW, CH); gx.globalAlpha = 1;
           var hide = 1;                                                  /* the brow hides the glow in every phase, also while the camera falls in */
           if (hide > .001) {
@@ -4254,9 +4190,6 @@ addEventListener('DOMContentLoaded', () => {
       function request() { if (!raf) raf = requestAnimationFrame(frame); }
       function onload() { if (++loaded === 3) { keyFace(); size(); request(); } }
       base.onload = mask.onload = brow.onload = onload;
-      /* the horizon may arrive after the eyes: key the face again with it and repaint */
-      horizon.onload = function () { if (VICE && loaded >= 3) { keyFace(); state.dirty = true; last = null; request(); } };
-      if (VICE) horizon.src = 'assets/intro-vice-horizon.svg';
       /* two sizes of the same picture (AI-upscaled from the original): the 4K one only for big or sharp screens */
       var big = window.innerWidth * (window.devicePixelRatio || 1) > 1500;
       base.src = big ? 'assets/intro-eyes-base-4k.webp' : 'assets/intro-eyes-base-2k.webp'; mask.src = 'assets/intro-eyes-mask.webp?v=2'; brow.src = 'assets/intro-eyes-brow.webp?v=6';
