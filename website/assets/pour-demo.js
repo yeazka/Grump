@@ -23,11 +23,11 @@
     g.strokeStyle = '#bcbcbc'; g.lineWidth = 1.4; g.beginPath(); g.arc(20, 22, 6, 0, Math.PI * 2); g.stroke();
     g.beginPath(); g.moveTo(17.5, 22); g.lineTo(19.5, 24); g.lineTo(23, 20); g.stroke();
     g.fillStyle = '#eee'; g.font = '600 12.5px Inter, "Segoe UI", system-ui, sans-serif'; g.textBaseline = 'middle'; g.fillText(t.title, 33, 22.5);
-    const flags = ['#ff4d4d', '#ff9f1c', '', ''];
+    const flags = ['#ff4d4d', '#f57a12', '', ''];
     t.rows.forEach((label, i) => {
       const y = 40 + i * 31, done = i === 3;
       roundRect(g, 10.5, y + 0.5, CARD.width - 21, 26, 7); g.fillStyle = '#1b1b1b'; g.fill();
-      g.strokeStyle = i === 0 ? 'rgba(255,77,77,.55)' : i === 1 ? 'rgba(255,159,28,.5)' : '#2c2c2c'; g.stroke();
+      g.strokeStyle = i === 0 ? 'rgba(255,77,77,.55)' : i === 1 ? 'rgba(245,122,18,.5)' : '#2c2c2c'; g.stroke();
       g.beginPath(); g.arc(26, y + 13.5, 7, 0, Math.PI * 2);
       if (done) { g.fillStyle = '#5cb83a'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(22.8, y + 13.6); g.lineTo(25.2, y + 16); g.lineTo(29.4, y + 11.2); g.stroke(); g.lineWidth = 1; }
       else { g.strokeStyle = '#8a8a8a'; g.stroke(); }
@@ -67,7 +67,7 @@
       const s = 1 + 0.12 * gulp, w = NOTCH.width * s, h = NOTCH.height * (1 + 0.2 * gulp), x = W / 2 - w / 2;
       g.fillStyle = '#000'; g.beginPath(); g.moveTo(x - 8, 0); g.quadraticCurveTo(x, 0, x, 8); g.lineTo(x, h - 12); g.quadraticCurveTo(x, h, x + 12, h);
       g.lineTo(x + w - 12, h); g.quadraticCurveTo(x + w, h, x + w, h - 12); g.lineTo(x + w, 8); g.quadraticCurveTo(x + w, 0, x + w + 8, 0); g.closePath(); g.fill();
-      g.strokeStyle = '#ff9a3c'; g.lineWidth = 2.4; g.lineCap = 'round'; g.shadowColor = 'rgba(255,140,40,.8)'; g.shadowBlur = 6;
+      g.strokeStyle = '#f57a12'; g.lineWidth = 2.4; g.lineCap = 'round'; g.shadowColor = 'rgba(245,122,18,.8)'; g.shadowBlur = 6;
       for (const cx of [W / 2 - 9, W / 2 + 9]) { g.beginPath(); g.moveTo(cx - 5, h / 2 + 3); g.quadraticCurveTo(cx, h / 2 - 5, cx + 5, h / 2 + 3); g.stroke(); }
       g.shadowBlur = 0;
     }

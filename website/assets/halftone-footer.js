@@ -50,7 +50,7 @@
     var weight = Number(root.getAttribute('data-weight')) || 800;
     var background = root.getAttribute('data-background') || '#000000';
     var inkColor = root.getAttribute('data-ink') || '#efe3d2';
-    var warmColor = root.getAttribute('data-warm') || '#fbbf24';
+    var warmColor = root.getAttribute('data-warm') || '#f57a12';
     var dotGap = Number(root.getAttribute('data-gap')) || 6;
     var num = function (name, fallback) { var v = root.getAttribute(name); return v !== null && v !== '' && isFinite(Number(v)) ? Number(v) : fallback; };   // 0 is a real value
     var crop = Math.max(0, Math.min(0.6, num('data-crop', 0.2)));
