@@ -1,5 +1,5 @@
 'use strict';
-// Dock demo for the welcome screen: the real dock's cosine magnification wave on a few demo icons. It sweeps by itself and follows the mouse.
+// Dock demo of the website: a copy of the Grump dock. The magnification wave sweeps once by itself, then follows the mouse.
 (() => {
   const parentScreen = window.parent.document.getElementById('laptop-screen');
   if (parentScreen) {
@@ -11,53 +11,46 @@
     alignWallpaper();
     new ResizeObserver(alignWallpaper).observe(parentScreen);
   }
-  const stage = document.getElementById('stage');
-  const withSong = /[?&]np=1/.test(location.search);
-  const all = ['dock-win/explorer', 'dock-win/notepad', 'dock-win/claude', 'dock-win/chatgpt', 'dock-win/antigravity', 'dock/terminal', 'dock/code', 'dock/settings'];
-  const icons = withSong ? all.slice(0, 5) : all;
-  if (withSong) { stage.style.width = (icons.length * 51 - 5) + 'px'; document.getElementById('np-div').hidden = false; document.getElementById('np').hidden = false; }
-  const SLOT = 51, MAX = 1.7, WIDTH = 210;
-  const items = icons.map((name, i) => {
-    const item = document.createElement('div'); item.className = 'dock-item';
-    const wrap = document.createElement('div'); wrap.className = 'dock-icon-wrapper';
-    const img = document.createElement('img'); img.className = 'dock-icon-img'; img.alt = ''; img.src = `assets/${name}.svg`;
-    wrap.append(img);
-    if (i === 0 || i === 2 || i === 4) { const dot = document.createElement('span'); dot.className = 'dock-dot active'; wrap.append(dot); }
-    item.append(wrap); stage.append(item);
-    return wrap;
+  const dock = document.getElementById('dock');
+  const fit = () => dock.style.setProperty('--k', Math.min(1.35, (window.innerWidth - 16) / 660).toFixed(3));   // 660: the bar at its widest
+  fit(); window.addEventListener('resize', fit);
+
+  const apps = [...dock.querySelectorAll('.app')].map((img) => {
+    const x = Number(img.dataset.x);
+    img.style.left = `${x - 14.5}px`;
+    let dot = null;
+    if (img.dataset.dot) { dot = document.createElement('i'); dot.className = `dot ${img.dataset.dot}`; dot.style.left = `${x}px`; dock.append(dot); }
+    return { img, x, dot };
   });
-  function wave(x) {
-    items.forEach((wrap, i) => {
-      const c = i * SLOT + SLOT / 2 - 2, min = x - WIDTH / 2;
-      let s = 1;
-      if (x !== null && c >= min && c <= x + WIDTH / 2) s = 1 + ((1 - Math.cos(((c - min) / WIDTH) * 2 * Math.PI)) / 2) * (MAX - 1);
-      wrap.style.transform = `translateY(${-(s - 1) * 8}px) scale(${s})`;
-    });
+  const MAX = 1.5, WIDTH = 220;   // the app's own wave
+  function wave(at) {
+    let grow = 0;
+    for (const { img, x, dot } of apps) {
+      const d = at === null ? WIDTH : Math.abs(x - at);
+      const k = d < WIDTH / 2 ? 1 + ((1 + Math.cos((d / WIDTH) * 2 * Math.PI)) / 2) * (MAX - 1) : 1;
+      const extra = (k - 1) * 29, shift = grow + extra / 2;   // room for the bigger icon, so neighbours never overlap
+      img.style.transform = `translateX(${shift.toFixed(2)}px) scale(${k.toFixed(3)})`;
+      if (dot) dot.style.transform = `translateX(${shift.toFixed(2)}px)`;
+      grow += extra;
+    }
+    dock.style.setProperty('--grow', `${grow.toFixed(2)}px`);
   }
-  let mouse = null, t0 = performance.now();
-  const SWEEP_MS = 3600;   // one pass of the wave, then it rests; the mouse brings it back
-  document.addEventListener('mousemove', (e) => { const r = stage.getBoundingClientRect(); mouse = (e.clientX - r.left) / (r.width / stage.offsetWidth); });
-  document.addEventListener('mouseleave', () => { mouse = null; });
+  let mouse = null;
+  const t0 = performance.now(), SWEEP_MS = 3600;
+  dock.addEventListener('mousemove', (e) => { const r = dock.getBoundingClientRect(); const at = (e.clientX - r.left) / (r.width / 588); mouse = at > 56 && at < 258 ? at : null; });
+  dock.addEventListener('mouseleave', () => { mouse = null; });
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function loop(now) {
     if (mouse !== null) wave(mouse);
-    else if (!reduced && now - t0 < SWEEP_MS) { const p = (now - t0) / SWEEP_MS, x = -40 + (Math.sin(p * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5) * (icons.length * SLOT + 80); wave(x); }
+    else if (!reduced && now - t0 < SWEEP_MS) wave(40 + (Math.sin(((now - t0) / SWEEP_MS) * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5) * 232);
     else wave(null);
     requestAnimationFrame(loop);
   })(performance.now());
-  // the welcome screen's sliders: icon size, bar length and position, the same three settings as Preferences > Dock
-  const wrapper = document.querySelector('.demo-wrapper'), capsule = document.getElementById('dock-capsule');
-  window.addEventListener('message', (e) => {
-    const m = e.data && e.data.dockDemo; if (!m) return;
-    const size = Math.max(70, Math.min(130, Number(m.size) || 100)) / 100, len = Math.max(0, Math.min(100, Number(m.len) || 0)), pos = Math.max(-100, Math.min(100, Number(m.pos) || 0));
-    wrapper.style.transform = `translateX(calc(-50% + ${pos * 1.4}px)) scale(${size})`;
-    capsule.style.minWidth = '';
-    if (len) capsule.style.minWidth = (capsule.offsetWidth + len * 2.4) + 'px';   // grows from the natural width
-  });
-  const clock = document.getElementById('clock');
+
   const tick = () => {
     const d = new Date();
-    clock.innerHTML = `<span class="dock-clock-time">${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span><span class="dock-clock-date">${d.toLocaleDateString()}</span>`;
+    document.getElementById('time').textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('date').textContent = `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
   };
   tick(); setInterval(tick, 20000);
 })();

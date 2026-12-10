@@ -373,16 +373,16 @@
     .release-section::before {
       content: "";
       position: absolute;
-      inset: -12%;
+      left: 50%;
+      top: 44%;
+      width: min(980px, 120vw);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
       z-index: -2;
-      background:
-        linear-gradient(90deg, #090807 0%, rgba(9,8,7,.65) 35%, rgba(9,8,7,.42) 50%, rgba(9,8,7,.65) 65%, #090807 100%),
-        linear-gradient(180deg, #090807 0%, transparent 24%, transparent 76%, #090807 100%),
-        url('assets/grump-logo.jpg') 50% 48% / min(760px, 70vw) auto no-repeat;
-      opacity: .32;
-      filter: saturate(.92) contrast(1.08);
-      -webkit-mask-image: radial-gradient(ellipse 54% 68% at 50% 50%, #000 0%, rgba(0,0,0,.75) 48%, transparent 78%);
-      mask-image: radial-gradient(ellipse 54% 68% at 50% 50%, #000 0%, rgba(0,0,0,.75) 48%, transparent 78%);
+      background: url('assets/grump-logo.jpg') center / 82% no-repeat;
+      opacity: .24;
+      -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, rgba(0,0,0,.82) 22%, rgba(0,0,0,.5) 44%, rgba(0,0,0,.22) 62%, rgba(0,0,0,.06) 74%, transparent 82%);
+      mask-image: radial-gradient(circle closest-side, #000 0%, rgba(0,0,0,.82) 22%, rgba(0,0,0,.5) 44%, rgba(0,0,0,.22) 62%, rgba(0,0,0,.06) 74%, transparent 82%);
     }
     .release-section::after {
       content: "";
@@ -1118,7 +1118,7 @@
       bottom: 0;
       overflow: hidden;
       border-radius: 24px 24px 0 0;
-      background: #050506 url('assets/wallpapers/grump-wallpaper-meadow-lookout.png') center center / cover no-repeat;
+      background: #050506 url('assets/wallpapers/grump-red-hills.webp') center center / cover no-repeat;
     }
 
     .screen-vignette {
@@ -2114,7 +2114,7 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#overview" class="brand-link">
+      <a href="#whats-new" class="brand-link">
         <span class="brand-logo-box">
           <img src="assets/grump-logo.jpg" alt="Grump Gold Matrix eyes logo" width="34" height="34" fetchpriority="high">
         </span>
@@ -2123,13 +2123,13 @@
 
       <div class="header-right">
         <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
-          <a href="#overview" class="nav-link" data-i18n="nav-overview">Overview</a>
-          <a href="#mac" class="nav-link" data-i18n="nav-mac">Mac</a>
-          <a href="#features" class="nav-link" data-i18n="nav-features">Features</a>
           <a href="#whats-new" class="nav-link" data-i18n="nav-whats-new">What's new</a>
+          <a href="#features" class="nav-link" data-i18n="nav-features">Features</a>
+          <a href="#overview" class="nav-link" data-i18n="nav-overview">Download</a>
+          <a href="#mac" class="nav-link" data-i18n="nav-mac">Mac &amp; Linux</a>
           <a href="#wallpapers" class="nav-link" data-i18n="nav-wallpapers">Wallpapers</a>
           <a href="#specifications" class="nav-link" data-i18n="nav-specifications">Specification</a>
-          <a href="#testimonials" class="nav-link" data-i18n="nav-testimonials">Creator notes</a>
+          <a href="#faq" class="nav-link" data-i18n="nav-faq">FAQ</a>
           <a href="https://github.com/yeazka/Grump" class="nav-link mobile-github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
 
@@ -2169,368 +2169,35 @@
       </div>
     </section>
 
-    <section id="overview" class="hero-section" aria-labelledby="hero-heading">
-      <svg class="hero-grid" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs><pattern id="hero-grid-pattern" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(245,122,18,0.07)" stroke-width="0.5"/></pattern></defs>
-        <rect width="100%" height="100%" fill="url(#hero-grid-pattern)"/>
-        <line x1="0" y1="20%" x2="100%" y2="20%" class="grid-line" style="animation-delay:.5s"/>
-        <line x1="0" y1="80%" x2="100%" y2="80%" class="grid-line" style="animation-delay:1s"/>
-        <line x1="20%" y1="0" x2="20%" y2="100%" class="grid-line" style="animation-delay:1.5s"/>
-        <line x1="80%" y1="0" x2="80%" y2="100%" class="grid-line" style="animation-delay:2s"/>
-        <circle cx="20%" cy="20%" r="2" class="detail-dot" style="animation-delay:2.4s"/>
-        <circle cx="80%" cy="20%" r="2" class="detail-dot" style="animation-delay:2.6s"/>
-        <circle cx="20%" cy="80%" r="2" class="detail-dot" style="animation-delay:2.8s"/>
-        <circle cx="80%" cy="80%" r="2" class="detail-dot" style="animation-delay:3s"/>
-      </svg>
-      <span class="corner-element corner-tl" style="animation-delay:2.6s" aria-hidden="true"></span>
-      <span class="corner-element corner-tr" style="animation-delay:2.8s" aria-hidden="true"></span>
-      <span class="corner-element corner-bl" style="animation-delay:3s" aria-hidden="true"></span>
-      <span class="corner-element corner-br" style="animation-delay:3.2s" aria-hidden="true"></span>
-      <span class="floating-element" style="top:25%;left:15%;animation-delay:1s" aria-hidden="true"></span>
-      <span class="floating-element" style="top:60%;left:85%;animation-delay:2s" aria-hidden="true"></span>
-      <span class="floating-element" style="top:40%;left:10%;animation-delay:3s" aria-hidden="true"></span>
-      <span class="floating-element" style="top:70%;left:90%;animation-delay:4s" aria-hidden="true"></span>
-      <div class="hero-bottom-fade" aria-hidden="true"></div>
-      <div class="hero-pointer-glow" id="hero-pointer-glow" aria-hidden="true"></div>
-
-      <div class="hero-content">
-        <div class="hero-top">
-          <p class="hero-kicker" id="hero-kicker" data-reveal="hero-kicker" data-step="70">Welcome to <b>Grump</b> &mdash; the moody notch for Windows.</p>
-          <div class="hero-rule hero-fade" style="--d:600ms" aria-hidden="true"></div>
-        </div>
-
-        <div class="hero-main">
-          <h1 id="hero-heading" class="hero-title" data-reveal="hero-headline" data-step="110" data-start="400" data-accent="last">Your desktop is boring af, so we made it angrier.</h1>
-
-          <p class="hero-lead" data-reveal="hero-subtext" data-step="26" data-after="heading">A Dynamic Island look-alike for Windows, with a Dock too. Make your desktop cleaner.</p>
-
-        <div class="hero-cta-row hero-fade" data-fade-after="lead">
-          <!-- 1. Download Setup installer -->
-          <a
-            class="liquid-glass-btn liquid-glass-primary"
-            id="btn-dl-setup"
-            href="https://github.com/yeazka/Grump/releases/download/v1.2.8/Grump-Setup-1.2.8.exe"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Download Grump Setup for Windows"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.951-1.801"/>
-            </svg>
-            <span data-i18n="btn-dl-setup">Download Setup</span>
-          </a>
-
-          <!-- 2. Microsoft Store install (White Button) -->
-          <a
-            class="liquid-glass-btn btn-msstore-white"
-            id="btn-dl-msstore"
-            href="https://apps.microsoft.com/detail/9P2ZNJ7V6LWC"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Get Grump Notch from Microsoft Store"
-          >
-            <img class="platform-logo" src="assets/microsoft-store.svg" alt="" width="22" height="22">
-            <span data-i18n="btn-dl-msstore">Microsoft Store</span>
-          </a>
-
-          <!-- 3. Linux beta -->
-          <a
-            class="liquid-glass-btn btn-linux-beta"
-            id="btn-dl-linux"
-            href="https://github.com/yeazka/Grump/releases/download/v1.2.0/Grump-1.2.0-beta.1-x86_64.AppImage"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Linux x64 beta"
-          >
-            <img class="platform-logo" src="assets/linux.svg" alt="" width="22" height="22">
-            <span data-i18n="btn-dl-linux">Linux Beta</span>
-          </a>
-
-          <!-- 3b. Mac preview (white): scrolls to the Mac section -->
-          <a
-            class="liquid-glass-btn btn-msstore-white"
-            id="btn-dl-mac"
-            href="#mac"
-            title="Grump for Mac (preview)"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-            <span data-i18n="btn-dl-mac">Mac</span>
-          </a>
-
-          <!-- 4. Support: scrolls to the support and feedback card (to be redesigned as its own page) -->
-          <a
-            class="liquid-glass-btn btn-trakteer"
-            id="btn-trakteer"
-            href="#feedback-container"
-            title="Support Grump"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#f57a12" aria-hidden="true">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span data-i18n="btn-support">Support me</span>
-          </a>
-
-        </div>
-
-        <div class="hero-downloads-text hero-fade" aria-label="Download statistics" data-fade-after="lead" data-fade-extra="120">
-          <span class="stats-text" data-i18n="hero-downloads">Download count unavailable</span>
-        </div>
-        </div>
-
-        <div class="hero-bottom">
-          <div class="hero-rule hero-fade" data-fade-after="lead" data-fade-extra="260" aria-hidden="true" style="margin: 0 auto 16px"></div>
-          <p class="hero-tagline hero-fade" id="hero-tagline" data-fade-after="lead" data-fade-extra="320" data-i18n="hero-tagline">Dock previews, synced lyrics, tidy notifications, free to download.</p>
-          <div class="hero-dots hero-fade" data-fade-after="lead" data-fade-extra="420" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- The wordmark you can play with: dots part around the pointer. Decorative, so the canvas is hidden from assistive tech and the word is read once. -->
-    <section class="hwf-band" data-halftone-footer data-wordmark="Grump" data-font='"Plus Jakarta Sans",sans-serif' data-weight="800" data-ink="#efe3d2" data-warm="#f57a12" data-background="transparent" data-grain="0" aria-label="Grump">
-      <canvas aria-hidden="true"></canvas>
-    </section>
-
-    <!-- Grump for Mac (preview). Reason for the shape: the eyes are the one glowing thing (the brand motif), the downloads come right
-         under the headline, and the walkthrough is the largest block because opening an unsigned app is the part people get stuck on. -->
-    <section id="mac" class="mac" aria-labelledby="mac-title">
-      <div class="mac-wrap">
-        <!-- Reason: a faint Apple silhouette is the one soft light on this section. It names the platform without a screenshot and
-             keeps the headline and the countdown as the loudest things. Static: no loop. -->
-        <svg class="mac-bg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="mac-glint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".015"/></linearGradient></defs><path fill="url(#mac-glint)" stroke="rgba(255,255,255,.16)" stroke-width=".06" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-        <header class="mac-head">
-          <h2 class="mac-title" id="mac-title" data-i18n="mac-title">Grump just landed on Mac.</h2>
-          <p class="mac-sub" data-i18n="mac-sub">The moody notch now lives on your MacBook too, with the music you are playing and its lyrics. An early preview: not signed by Apple, and made to be tried.</p>
-          <div class="mac-cta">
-            <a id="btn-mac-arm" class="liquid-glass-btn btn-msstore-white mac-dl" href="https://github.com/yeazka/Grump/releases/download/v1.2.4-mac-preview/Grump-1.2.4-mac-arm64.dmg">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-              <span><b data-i18n="mac-dl-arm">Download for Apple Silicon</b><small data-i18n="mac-dl-arm-sub">M1 and newer · .dmg</small></span>
-            </a>
-            <a id="btn-mac-intel" class="liquid-glass-btn btn-msstore-white mac-dl" href="https://github.com/yeazka/Grump/releases/download/v1.2.4-mac-preview/Grump-1.2.4-mac-x64.dmg">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-              <span><b data-i18n="mac-dl-intel">Download for Intel</b><small data-i18n="mac-dl-intel-sub">Intel Macs · .dmg</small></span>
-            </a>
-          </div>
-          <p class="mac-status" id="mac-soon" hidden data-i18n="mac-soon">Coming soon. The downloads switch on the moment the preview is published.</p>
-          <p class="mac-status" id="mac-ready" data-i18n="mac-ready">Free preview for macOS 13 or newer. Updates are manual for now: download the new DMG and replace Grump in Applications. To check your Mac chip, open Apple menu > About This Mac.</p>
-        </header>
-
-        <div class="mac-body">
-          <div class="mt" id="mac-tut" role="group" aria-labelledby="mt-title">
-            <div class="mt-top">
-              <h3 id="mt-title" data-i18n="mt-title">Open it on a Mac in four steps</h3>
-              <p class="mt-note" data-i18n="mt-note">An illustration of macOS, not a screenshot.</p>
-            </div>
-            <div class="mt-stage" id="mt-stage">
-              <div class="mt-canvas" id="mt-canvas">
-
-                <div class="mt-scene s1" role="img" aria-label="A window with the Grump icon being dragged onto the Applications folder">
-                  <div class="mt-win" style="left:50px;top:46px;width:380px;height:200px">
-                    <div class="mt-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Grump</span></div>
-                    <div class="mt-items">
-                      <div class="mt-item app"><img src="assets/grump-logo.jpg" width="64" height="64" alt=""><em>Grump</em></div>
-                      <div class="mt-item folder"><svg width="76" height="64" viewBox="0 0 76 64" aria-hidden="true"><path d="M4 12a6 6 0 0 1 6-6h20l8 8h28a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#5aa9f6"/><path d="M4 22h68v30a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#8cc4fa"/></svg><em>Applications</em></div>
-                    </div>
-                  </div>
-                  <svg class="mt-cursor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6.2 1.4L9.6 20z" fill="#fff" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                </div>
-
-                <div class="mt-scene s2" role="img" aria-label="A message saying macOS could not check Grump, with a Done button" hidden>
-                  <div class="mt-dlg" style="left:100px;top:62px;width:280px">
-                    <img src="assets/grump-logo.jpg" width="40" height="40" alt="">
-                    <div><b>"Grump" Not Opened</b><p>macOS cannot check this app for malware.</p></div>
-                    <span class="mt-btnrow"><span class="mt-mockbtn primary done">Done</span></span>
-                  </div>
-                  <svg class="mt-cursor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6.2 1.4L9.6 20z" fill="#fff" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                </div>
-
-                <div class="mt-scene s3" role="img" aria-label="System Settings, Privacy and Security, with an Open Anyway button next to Grump" hidden>
-                  <div class="mt-win" style="left:40px;top:30px;width:400px;height:240px">
-                    <div class="mt-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Privacy &amp; Security</span></div>
-                    <div class="mt-settings">
-                      <ul><li>Wi-Fi</li><li>Notifications</li><li>Appearance</li><li class="on">Privacy &amp; Security</li><li>Desktop &amp; Dock</li></ul>
-                      <div class="mt-pane"><b>Security</b><p>"Grump" was blocked to protect your Mac.</p><span class="mt-mockbtn openany">Open Anyway</span></div>
-                    </div>
-                  </div>
-                  <svg class="mt-cursor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6.2 1.4L9.6 20z" fill="#fff" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                </div>
-
-                <div class="mt-scene s4" role="img" aria-label="A confirmation to open Grump, then the Grump notch appearing at the top of the screen" hidden>
-                  <div class="mt-notch"><img src="assets/peek-eyes.webp" width="900" height="190" alt=""></div>
-                  <div class="mt-dlg confirm" style="left:100px;top:84px;width:280px">
-                    <img src="assets/grump-logo.jpg" width="40" height="40" alt="">
-                    <div><b>Open "Grump"?</b><p>Grump is a preview and is not signed by Apple.</p></div>
-                    <span class="mt-btnrow"><span class="mt-mockbtn">Cancel</span><span class="mt-mockbtn primary go">Open Anyway</span></span>
-                  </div>
-                  <svg class="mt-cursor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-6.2 1.4L9.6 20z" fill="#fff" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                </div>
-
-              </div>
-            </div>
-            <div class="mt-caps" aria-live="polite">
-              <p data-i18n="mt-1">Open the .dmg and drag Grump onto Applications.</p>
-              <p data-i18n="mt-2" hidden>Open Grump from Applications. macOS says it cannot check the app. That is expected: the preview is not signed by Apple. Click Done.</p>
-              <p data-i18n="mt-3" hidden>Open System Settings > Privacy &amp; Security, scroll down, and click Open Anyway next to Grump.</p>
-              <p data-i18n="mt-4" hidden>Confirm with Touch ID or your password. Grump opens, and the notch appears at the top of your screen. Play a song in Spotify or Music: macOS asks once to let Grump control it. Click OK.</p>
-            </div>
-            <div class="mt-nav">
-              <button type="button" class="mt-btn" id="mt-prev" data-i18n="mt-prev">Back</button>
-              <ol class="mt-dots">
-                <li><button type="button" class="mt-dot" data-step="0" aria-current="step"><span class="sr" data-i18n="mt-step">Step</span> 1</button></li>
-                <li><button type="button" class="mt-dot" data-step="1"><span class="sr" data-i18n="mt-step">Step</span> 2</button></li>
-                <li><button type="button" class="mt-dot" data-step="2"><span class="sr" data-i18n="mt-step">Step</span> 3</button></li>
-                <li><button type="button" class="mt-dot" data-step="3"><span class="sr" data-i18n="mt-step">Step</span> 4</button></li>
-              </ol>
-              <button type="button" class="mt-btn mt-next" id="mt-next" data-i18n="mt-next">Next</button>
-            </div>
-            <details class="mt-term">
-              <summary data-i18n="mt-term">Prefer Terminal?</summary>
-              <p data-i18n="mt-term-note">After dragging Grump to Applications, run this once. It removes the flag that triggers the warning.</p>
-              <div class="mt-code"><code id="mt-cmd">xattr -dr com.apple.quarantine /Applications/Grump.app</code><button type="button" class="mt-btn" id="mt-copy" data-i18n="mt-copy">Copy</button></div>
-            </details>
-          </div>
-
-          <div class="mac-facts">
-            <h3 data-i18n="mac-have-title">What you get</h3>
-            <ul>
-              <li data-i18n="mac-have-1">The notch and its glowing eyes</li>
-              <li data-i18n="mac-have-music">Music and synced lyrics from Spotify and Apple Music</li>
-              <li data-i18n="mac-have-2">Timer, to-do, notes and reminders</li>
-              <li data-i18n="mac-have-3">Weather</li>
-              <li data-i18n="mac-have-4">Stash and screenshot capture</li>
-              <li data-i18n="mac-have-5">The Obsidian look</li>
-            </ul>
-            <h3 data-i18n="mac-not-title">Not on Mac yet</h3>
-            <ul class="mac-not">
-              <li data-i18n="mac-not-1">Music from browsers, like YouTube</li>
-              <li data-i18n="mac-not-2">Volume and brightness</li>
-              <li data-i18n="mac-not-3">Wi-Fi and Bluetooth</li>
-              <li data-i18n="mac-not-4">The Dock and privacy dots</li>
-              <li data-i18n="mac-not-5">Automatic updates</li>
-            </ul>
-            <p class="mac-note"><span data-i18n="mac-note">Free, and nothing is recorded or uploaded. Music is new on Mac and still being tested.</span> <a href="#feedback-container" data-i18n="mac-bug">Found a bug? Tell us.</a></p>
-          </div>
-        </div>
-      </div>
+    <!-- First screen: Grump 2.0 is on the way -->
+    <section id="whats-new" class="soon-hero" aria-labelledby="update-title">
+      <span class="release-kicker" data-i18n="update-kicker">COMING SOON</span>
+      <h2 class="release-title" id="update-title">Grump 2.0</h2>
+      <p class="release-sub" data-i18n="update-summary">We're working on the next Grump. Check back soon.</p>
+      <a class="scroll-cue" href="#features" aria-label="Scroll down">
+        <span class="mouse" aria-hidden="true"><i></i></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
     </section>
 <style>
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mac{padding:clamp(56px,8vw,112px) 0;border-top:1px solid rgba(255,255,255,.08);background:#0b0704}
-.mac-wrap{width:min(1120px,92vw);margin:0 auto}
-.mac-wrap{position:relative}
-.mac-wrap>*:not(.mac-bg){position:relative;z-index:1}
-.mac-bg{position:absolute;z-index:0;right:0;top:16px;width:min(36vw,420px);height:auto;pointer-events:none;filter:drop-shadow(0 0 48px rgba(255,255,255,.07))}
-.mac-head{max-width:760px}
-.mac-title{margin:0 0 18px;font-size:clamp(34px,4.2vw,60px);font-weight:700;line-height:.98;letter-spacing:-.05em}   /* the same type as the other big section titles (Take Grump's desktops home.) */
-.mac-sub{margin:0 0 28px;color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.55}
-.mac-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
-.mac-dl{display:inline-flex;align-items:center;gap:14px;padding:15px 26px;text-decoration:none}
-.mac-dl svg{width:26px;height:26px;flex:none}
-.mac-dl span{display:grid;text-align:left;line-height:1.25}
-.mac-dl b{font-size:17px;font-weight:800}
-.mac-dl small{font-size:12.5px;font-weight:600;opacity:.7}
-.mac-dl[aria-disabled="true"]{pointer-events:none;opacity:.82;cursor:not-allowed}
-.mac-status{margin:0;color:#cfc8c0;font-size:14.5px;line-height:1.55;max-width:600px}
-.mac-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(40px,6vw,80px);align-items:start}
-.mac-facts h3{margin:0 0 12px;font-size:20px;letter-spacing:-.02em}
-.mac-facts h3:not(:first-child){margin-top:30px}
-.mac-facts ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
-.mac-facts li{color:var(--muted);font-size:15.5px;line-height:1.5;padding-left:18px;position:relative}
-.mac-facts li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#f4eee8}
-.mac-not li{color:#9f9892}
-.mac-not li::before{background:transparent;border:1.5px solid #9f9892;width:5px;height:5px}
-.mac-note{margin:26px 0 0;color:#9f9892;font-size:14px;line-height:1.55}
-.mac-note a{color:#f4eee8}
-/* walkthrough */
-.mt-top h3{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
-.mt-note{margin:0 0 14px;color:#9f9892;font-size:13px}
-.mt-stage{position:relative;aspect-ratio:480/300;border-radius:16px;overflow:hidden;background:#0d1410 url(assets/mac-demo-bg.webp) center/cover;border:1px solid rgba(255,255,255,.1)}
-.mt-canvas{position:absolute;left:0;top:0;width:480px;height:300px;transform-origin:0 0;transform:scale(var(--k,1))}
-.mt-scene{position:absolute;inset:0;color:#1d1d1f;font:500 12px/1.35 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
-.mt-scene[hidden]{display:none}
-.mt-win{position:absolute;background:#ececee;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden}
-.mt-bar{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px;background:#dcdce0}
-.mt-bar i{width:9px;height:9px;border-radius:50%}
-.mt-bar span{margin:0 auto;padding-right:40px;font-size:11px;font-weight:600;color:#55555a}
-.mt-items{position:relative;height:calc(100% - 24px)}
-.mt-item{position:absolute;top:46px;display:grid;justify-items:center;gap:6px;width:90px}
-.mt-item img{width:64px;height:64px;border-radius:14px;object-fit:cover}
-.mt-item em{font-style:normal;font-size:11px}
-.mt-item.app{left:50px}
-.mt-item.folder{left:240px}
-.mt-dlg{position:absolute;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:18px 18px 14px;background:#ececee;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.mt-dlg img{width:40px;height:40px;border-radius:9px}
-.mt-dlg b{font-size:13px}
-.mt-dlg p{margin:2px 0 0;font-size:11.5px;color:#55555a}
-.mt-btnrow{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
-.mt-mockbtn{display:inline-block;padding:4px 14px;border-radius:6px;background:#fff;border:1px solid #c8c8cc;font-size:12px}
-.mt-mockbtn.primary{background:#0a7aff;border-color:#0a7aff;color:#fff}
-.mt-settings{display:grid;grid-template-columns:130px 1fr;height:calc(100% - 24px)}
-.mt-settings ul{margin:0;padding:10px 8px;list-style:none;background:#e2e2e6;display:grid;align-content:start;gap:2px}
-.mt-settings li{padding:5px 8px;border-radius:6px;font-size:11.5px}
-.mt-settings li.on{background:#c9c9ce;font-weight:600}
-.mt-pane{padding:16px 16px}
-.mt-pane b{font-size:13px}
-.mt-pane p{margin:6px 0 12px;font-size:12px;color:#55555a}
-.mt-mockbtn.openany{outline:2px solid transparent;outline-offset:3px}
-.mt-notch{position:absolute;left:50%;top:0;width:150px;height:30px;margin-left:-75px;background:#000;border-radius:0 0 14px 14px;display:grid;place-items:center;opacity:0}
-.mt-notch img{height:20px;width:auto}
-.mt-cursor{position:absolute;left:0;top:0;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
-/* one pass per step, and only while that step is shown (the .play class is set when it opens) */
-.s1.play .app{animation:s1-drag 1.5s .5s cubic-bezier(.4,0,.2,1) both}
-.s1.play .folder svg{animation:s1-folder .35s 1.85s ease-out both}
-.s1 .mt-cursor{left:141px;top:146px}
-.s1.play .mt-cursor{animation:s1-cur 1.5s .5s cubic-bezier(.4,0,.2,1) both}
-.s2 .mt-cursor{left:329px;top:160px}
-.s2.play .mt-dlg{animation:pop .3s ease-out both}
-.s2.play .mt-cursor{animation:s2-cur 1.2s .4s ease-in-out both}
-.s2.play .done{animation:press .25s 1.35s ease-out both}
-.s3 .mt-cursor{left:232px;top:133px}
-.s3.play .mt-cursor{animation:s3-cur 1.2s .3s ease-in-out both}
-.s3.play .openany{animation:ring .5s 1.4s ease-out both}
-.s4 .mt-cursor{left:308px;top:182px}
-.s4.play .confirm{animation:pop .3s ease-out both,s4-away .35s 2s ease-in both}
-.s4.play .mt-cursor{animation:s4-cur 1.1s .3s ease-in-out both,s4-away .2s 2s ease-in both}
-.s4.play .go{animation:press .25s 1.5s ease-out both}
-.s4.play .mt-notch{animation:notch .5s 2.3s cubic-bezier(.3,1.2,.5,1) both}
-@keyframes s1-drag{0%{transform:none;opacity:1}78%{transform:translateX(190px) scale(1);opacity:1}100%{transform:translateX(190px) scale(.4);opacity:0}}
-@keyframes s1-cur{0%{transform:none}78%,100%{transform:translate(190px,0)}}
-@keyframes s1-folder{50%{transform:scale(1.12)}}
-@keyframes s2-cur{from{transform:translate(-120px,-70px)}to{transform:translate(0,0)}}
-@keyframes s3-cur{from{transform:translate(-110px,-70px)}to{transform:translate(0,0)}}
-@keyframes s4-cur{from{transform:translate(-120px,-60px)}to{transform:translate(0,0)}}
-@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@keyframes press{50%{transform:scale(.94)}}
-@keyframes ring{0%{outline-color:rgba(245,122,18,0)}40%{outline-color:#f57a12}100%{outline-color:#f57a12}}
-@keyframes s4-away{to{opacity:0}}
-@keyframes notch{from{opacity:1;transform:translateY(-34px)}to{opacity:1;transform:none}}
-.s3 .openany{outline-color:#f57a12}
-.s4 .mt-notch{opacity:1}
-.s4 .confirm,.s4 .mt-cursor{opacity:0}
-.mt-caps{min-height:96px;margin:16px 0 4px}
-.mt-caps p{margin:0;color:#e7e1db;font-size:16px;line-height:1.6}
-.mt-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mt-btn{padding:10px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#f4eee8;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.mt-btn:hover{background:rgba(255,255,255,.08)}
-.mt-btn:disabled{opacity:.4;cursor:not-allowed}
-.mt-next{background:#fff;color:#0c0907;border-color:#fff}
-.mt-next:hover{background:#ededed}
-.mt-dots{display:flex;gap:8px;margin:0;padding:0;list-style:none}
-.mt-dot{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:#cfc8c0;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.mt-dot[aria-current="step"]{background:#f4eee8;color:#0c0907;border-color:#f4eee8}
-.mt-btn:focus-visible,.mt-dot:focus-visible,.mt-term summary:focus-visible{outline:2px solid #f57a12;outline-offset:2px}
-.mt-term{margin-top:20px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
-.mt-term summary{cursor:pointer;font-weight:700;font-size:15px}
-.mt-term p{margin:10px 0;color:var(--muted);font-size:14px;line-height:1.55}
-.mt-code{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.mt-code code{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:#14110e;border:1px solid rgba(255,255,255,.1);font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f4eee8;overflow-x:auto;white-space:nowrap}
-.mac-timer{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 26px}
-.mac-timer[hidden]{display:none}
-.mac-timer-value{font-size:clamp(34px,5.4vw,56px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
-.mac-timer-value[data-done]{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em}
-.mac-timer-text{display:grid;gap:2px;color:#cfc8c0;font-size:15px;line-height:1.4}
-.mac-timer-text small{color:#9f9892;font-size:13px}
-@media (max-width:900px){.mac-body{grid-template-columns:1fr}.mac-dl{width:100%}.mac-bg{width:70vw;right:0;top:8px;opacity:.8}}
-@media (prefers-reduced-motion:reduce){.mt-scene *{animation:none !important}.s1 .app{opacity:0}.s1 .mt-cursor{transform:translate(190px,0)}}
+.soon-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:clamp(128px,22vh,220px) 20px 40px;background:linear-gradient(180deg,rgba(24,16,18,.58),rgba(24,16,18,.14) 52%,rgba(24,16,18,0) 80%),url(assets/wallpapers/grump-red-hills.webp) center bottom/cover}
+.soon-hero .release-kicker,.soon-hero .release-title,.soon-hero .release-sub{color:#fff}
+.soon-hero>*{position:relative;z-index:1}
+/* the picture melts into the dark of the next section: eased stops, so no line shows */
+.soon-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:42%;pointer-events:none;background:linear-gradient(180deg,rgba(11,7,4,0) 0%,rgba(11,7,4,.08) 22%,rgba(11,7,4,.24) 42%,rgba(11,7,4,.48) 62%,rgba(11,7,4,.76) 80%,rgba(11,7,4,.94) 93%,#0b0704 100%)}
+/* the one moving thing on this screen: it says there is more below */
+.soon-hero .scroll-cue{display:grid;justify-items:center;gap:6px;margin-top:34px;padding:8px 16px;color:#fff;text-decoration:none;border-radius:20px}
+.soon-hero .scroll-cue:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.scroll-cue .mouse{width:26px;height:42px;border:2px solid #fff;border-radius:14px;display:flex;justify-content:center;padding-top:7px}
+.scroll-cue .mouse i{width:4px;height:8px;border-radius:2px;background:#fff;animation:cue-wheel 1.7s cubic-bezier(.4,0,.2,1) infinite}
+.scroll-cue svg{width:20px;height:20px;animation:cue-down 1.7s ease-in-out infinite}
+@keyframes cue-wheel{0%{transform:translateY(0);opacity:0}20%{opacity:1}75%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@keyframes cue-down{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.scroll-cue .mouse i,.scroll-cue svg{animation:none}}
+.soon-hero .release-title{font-size:clamp(56px,10vw,128px);line-height:1.02;margin:14px 0 18px}
+.soon-hero .release-sub{margin:0 auto;font-size:clamp(17px,1.6vw,22px)}
+@media (max-width:700px){.soon-hero{background-position:center bottom,74% bottom}}
+@media (max-height:640px){.soon-hero{padding-top:96px}.soon-hero .scroll-cue{margin-top:16px}}
 </style>
 
     <section id="features" class="features-section" aria-labelledby="demo-heading">
@@ -2615,7 +2282,7 @@
                   </div>
                   <iframe
                     id="grump-demo-frame"
-                    src="grump-app/?v=20261113-2"
+                    src="grump-app/?v=20261210-ring2"
                     width="640"
                     height="420"
                     class="grump-iframe"
@@ -2624,7 +2291,7 @@
                   <iframe
                     id="grump-dock-frame"
                     class="grump-dock-iframe"
-                    src="grump-app/dock-demo.html?np=1&v=20261113-2"
+                    src="grump-app/dock-demo.html?v=20261210-exact4"
                     title="Interactive Grump Dock preview"
                     allowtransparency="true"
                     loading="lazy"
@@ -2638,76 +2305,183 @@
       </div>
     </section>
 
+    <style>
+    /* The MacBook wallpaper from the wallpapers section. It is dimmed behind the words so white text stays easy to read. */
+    #overview.hero-section{background:
+      radial-gradient(ellipse 54% 50% at 50% 48%,rgba(8,4,2,.72) 0%,rgba(8,4,2,.56) 48%,rgba(8,4,2,0) 100%),
+      url(assets/wallpapers/grump-amber-glow-bg.webp) center/cover #0b0704;}
+    #overview::before,#overview::after{content:"";position:absolute;left:0;right:0;height:200px;z-index:0;pointer-events:none}
+    #overview::before{top:-1px;background:linear-gradient(180deg,#0b0704 0%,rgba(11,7,4,.82) 20%,rgba(11,7,4,.45) 48%,rgba(11,7,4,.14) 76%,rgba(11,7,4,0) 100%)}
+    #overview::after{bottom:-1px;background:linear-gradient(0deg,#0b0704 0%,rgba(11,7,4,.82) 20%,rgba(11,7,4,.45) 48%,rgba(11,7,4,.14) 76%,rgba(11,7,4,0) 100%)}
+    #overview .hero-grid,#overview .corner-element,#overview .floating-element,#overview .hero-bottom-fade,#overview .hero-pointer-glow{display:none}
+    #overview.hero-section{padding-top:190px;padding-bottom:210px;min-height:100svh}
+    #overview .hero-title{text-shadow:none}
+    #overview .hero-kicker,#overview .hero-tagline{color:#f1dcc0;opacity:1}
+    #overview .hero-lead,#overview .hero-lead .word{color:#f4eee8}
+    /* On a phone the words span the whole width, so the whole picture is dimmed evenly. */
+    @media (max-width:700px){#overview.hero-section{background:linear-gradient(rgba(8,4,2,.56),rgba(8,4,2,.56)),url(assets/wallpapers/grump-amber-glow-bg.webp) center/cover #0b0704}}
+    </style>
+    <section id="overview" class="hero-section" aria-labelledby="hero-heading">
+      <svg class="hero-grid" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><pattern id="hero-grid-pattern" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(245,122,18,0.07)" stroke-width="0.5"/></pattern></defs>
+        <rect width="100%" height="100%" fill="url(#hero-grid-pattern)"/>
+        <line x1="0" y1="20%" x2="100%" y2="20%" class="grid-line" style="animation-delay:.5s"/>
+        <line x1="0" y1="80%" x2="100%" y2="80%" class="grid-line" style="animation-delay:1s"/>
+        <line x1="20%" y1="0" x2="20%" y2="100%" class="grid-line" style="animation-delay:1.5s"/>
+        <line x1="80%" y1="0" x2="80%" y2="100%" class="grid-line" style="animation-delay:2s"/>
+        <circle cx="20%" cy="20%" r="2" class="detail-dot" style="animation-delay:2.4s"/>
+        <circle cx="80%" cy="20%" r="2" class="detail-dot" style="animation-delay:2.6s"/>
+        <circle cx="20%" cy="80%" r="2" class="detail-dot" style="animation-delay:2.8s"/>
+        <circle cx="80%" cy="80%" r="2" class="detail-dot" style="animation-delay:3s"/>
+      </svg>
+      <span class="corner-element corner-tl" style="animation-delay:2.6s" aria-hidden="true"></span>
+      <span class="corner-element corner-tr" style="animation-delay:2.8s" aria-hidden="true"></span>
+      <span class="corner-element corner-bl" style="animation-delay:3s" aria-hidden="true"></span>
+      <span class="corner-element corner-br" style="animation-delay:3.2s" aria-hidden="true"></span>
+      <span class="floating-element" style="top:25%;left:15%;animation-delay:1s" aria-hidden="true"></span>
+      <span class="floating-element" style="top:60%;left:85%;animation-delay:2s" aria-hidden="true"></span>
+      <span class="floating-element" style="top:40%;left:10%;animation-delay:3s" aria-hidden="true"></span>
+      <span class="floating-element" style="top:70%;left:90%;animation-delay:4s" aria-hidden="true"></span>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+      <div class="hero-pointer-glow" id="hero-pointer-glow" aria-hidden="true"></div>
 
-  <!-- Slurp: the PiP effect of 1.2.4, drawn live (assets/pour-demo.js with the app's own curve, assets/genie-shape.js) next to a plain window -->
-  <section id="slurp" class="release-section slurp" aria-labelledby="sl-title">
-    <div class="release-inner">
-      <span class="release-kicker" data-i18n="sl-kicker">NEW IN 1.2.4</span>
-      <h2 class="release-title" id="sl-title" data-i18n="sl-title">Meet the Slurp.</h2>
-      <p class="release-sub" data-i18n="sl-sub">To-do, Notes and lyrics can now leave the notch as a small floating window (PiP) that stays above your other apps. It pours out of the notch when it opens, and the notch slurps it back in when it closes.</p>
-      <div class="sl-body">
-        <div>
-          <div class="sl-stage" id="sl-stage" role="img" aria-label="A To-do window being slurped into the notch at the top of the screen, then poured back out"></div>
-          <div class="sl-bar">
-            <div class="sl-seg" role="group" aria-label="Effect"><button type="button" data-mode="slurp" aria-pressed="true" data-i18n="sl-slurp">Slurp effect</button><button type="button" data-mode="plain" aria-pressed="false" data-i18n="sl-plain">Plain window</button></div>
-            <label class="sl-slow"><input type="checkbox" id="sl-slow"><span class="sl-knob" aria-hidden="true"></span><span data-i18n="sl-slow">Slow motion</span></label>
-          </div>
-          <p class="sl-note" data-i18n="sl-note">Drawn with the same curve Grump uses, at its real speed. Switch to a plain window to see the difference.</p>
+      <div class="hero-content">
+        <div class="hero-top">
+          <p class="hero-kicker" id="hero-kicker" data-reveal="hero-kicker" data-step="70">Welcome to <b>Grump</b> &mdash; the moody notch for Windows.</p>
+          <div class="hero-rule hero-fade" style="--d:600ms" aria-hidden="true"></div>
         </div>
-        <ul class="sl-points">
-          <li data-i18n="sl-1">Open it with the PiP button on the To-do, Notes or lyrics page in the notch</li>
-          <li data-i18n="sl-2">Always on top, and you can move and resize it</li>
-          <li data-i18n="sl-3">Close it and it goes back into the notch, nothing left on screen</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-<style>
-.sl-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-.sl-stage{position:relative;aspect-ratio:480/300;border-radius:16px;overflow:hidden;background:#0d1410 url(assets/mac-demo-bg.webp) center/cover;border:1px solid rgba(255,255,255,.1)}
-.sl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-.sl-seg{display:inline-flex;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
-.sl-seg button{border:0;background:transparent;color:var(--muted);font:600 14px/1 inherit;font-family:inherit;padding:10px 16px;border-radius:999px;cursor:pointer}
-.sl-seg button[aria-pressed="true"]{background:#f4eee8;color:#140c05}
-.sl-seg button:focus-visible{outline:2px solid var(--amber-bright);outline-offset:2px}
-.sl-slow{position:relative;display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;cursor:pointer}
-.sl-slow input{position:absolute;opacity:0;width:1px;height:1px}
-.sl-knob{position:relative;width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.18);transition:background .15s}
-.sl-knob::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
-.sl-slow input:checked+.sl-knob{background:var(--amber-bright)}
-.sl-slow input:checked+.sl-knob::after{transform:translateX(16px)}
-.sl-slow input:focus-visible+.sl-knob{outline:2px solid var(--amber-bright);outline-offset:2px}
-.sl-note{margin:12px 0 0;color:#9f9892;font-size:13.5px;line-height:1.55}
-.sl-points{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.sl-points li{color:#e8e1da;font-size:16px;line-height:1.5;padding-left:18px;position:relative}
-.sl-points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#f4eee8}
-@media (max-width:860px){.sl-body{grid-template-columns:1fr}}
-</style>
-<script src="assets/genie-shape.js" defer></script>
-<script src="assets/pour-demo.js" defer></script>
-<script>
-addEventListener('DOMContentLoaded', () => {
-  const host = document.getElementById('sl-stage');
-  if (!host || !window.GrumpPourDemo) return;
-  const lang = () => (document.documentElement.lang === 'id' ? 'id' : 'en');
-  const demo = window.GrumpPourDemo.mount(host, { lang: lang() });
-  new MutationObserver(() => demo.setLang(lang())).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  const buttons = document.querySelectorAll('.sl-seg button');
-  buttons.forEach((b) => b.addEventListener('click', () => { buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); demo.setMode(b.dataset.mode); }));
-  document.getElementById('sl-slow').addEventListener('change', (e) => demo.setSlow(e.target.checked));
-});
-</script>
 
-  <section id="whats-new" class="release-section" aria-labelledby="update-title">
-    <div class="release-inner">
-      <div class="release-head"><div>
-        <span class="release-kicker" data-i18n="update-kicker">LATEST UPDATE</span>
-        <h2 class="release-title" id="update-title">Grump 1.2.8</h2>
-        <p class="release-sub" data-i18n="update-summary">Vice Afterglow sunset eyes, global Always on mode, Stay on in browsers, and 12/24-hour clock format.</p>
-      </div><span class="release-version">v1.2.8</span></div>
-      <a href="#overview" data-i18n="update-download">Get Grump</a>
-    </div>
-  </section>
+        <div class="hero-main">
+          <h1 id="hero-heading" class="hero-title" data-reveal="hero-headline" data-step="110" data-start="400" data-accent="last">Your desktop is boring af, so we made it angrier.</h1>
+
+          <p class="hero-lead" data-reveal="hero-subtext" data-step="26" data-after="heading">A Dynamic Island look-alike for Windows, with a Dock too. Make your desktop cleaner.</p>
+
+        <div class="hero-cta-row hero-fade" data-fade-after="lead">
+          <!-- 1. Download Setup installer -->
+          <a
+            class="liquid-glass-btn liquid-glass-primary"
+            id="btn-dl-setup"
+            href="https://github.com/yeazka/Grump/releases/download/v1.2.8/Grump-Setup-1.2.8.exe"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Download Grump Setup for Windows"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.951-1.801"/>
+            </svg>
+            <span data-i18n="btn-dl-setup">Download Setup</span>
+          </a>
+
+          <!-- 2. Microsoft Store install (White Button) -->
+          <a
+            class="liquid-glass-btn btn-msstore-white"
+            id="btn-dl-msstore"
+            href="https://apps.microsoft.com/detail/9P2ZNJ7V6LWC"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Get Grump Notch from Microsoft Store"
+          >
+            <img class="platform-logo" src="assets/microsoft-store.svg" alt="" width="22" height="22">
+            <span data-i18n="btn-dl-msstore">Microsoft Store</span>
+          </a>
+
+          <!-- 3. Linux beta -->
+          <a
+            class="liquid-glass-btn btn-linux-beta"
+            id="btn-dl-linux"
+            href="https://github.com/yeazka/Grump/releases/download/v1.2.0/Grump-1.2.0-beta.1-x86_64.AppImage"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Linux x64 beta"
+          >
+            <img class="platform-logo" src="assets/linux.svg" alt="" width="22" height="22">
+            <span data-i18n="btn-dl-linux">Linux Beta</span>
+          </a>
+
+          <!-- 3b. Mac preview (white): scrolls to the Mac section -->
+          <a
+            class="liquid-glass-btn btn-msstore-white"
+            id="btn-dl-mac"
+            href="install.html#mac"
+            title="Grump for Mac (preview)"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <span data-i18n="btn-dl-mac">Mac</span>
+          </a>
+
+          <!-- 4. Support: scrolls to the support and feedback card (to be redesigned as its own page) -->
+          <a
+            class="liquid-glass-btn btn-trakteer"
+            id="btn-trakteer"
+            href="#feedback-container"
+            title="Support Grump"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#f57a12" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span data-i18n="btn-support">Support me</span>
+          </a>
+
+        </div>
+
+        <div class="hero-downloads-text hero-fade" aria-label="Download statistics" data-fade-after="lead" data-fade-extra="120">
+          <span class="stats-text" data-i18n="hero-downloads">Download count unavailable</span>
+        </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-rule hero-fade" data-fade-after="lead" data-fade-extra="260" aria-hidden="true" style="margin: 0 auto 16px"></div>
+          <p class="hero-tagline hero-fade" id="hero-tagline" data-fade-after="lead" data-fade-extra="320" data-i18n="hero-tagline">Dock previews, synced lyrics, tidy notifications, free to download.</p>
+          <div class="hero-dots hero-fade" data-fade-after="lead" data-fade-extra="420" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The wordmark you can play with: dots part around the pointer. Decorative, so the canvas is hidden from assistive tech and the word is read once. -->
+    <section class="hwf-band" data-halftone-footer data-wordmark="Grump" data-font='"Plus Jakarta Sans",sans-serif' data-weight="800" data-ink="#efe3d2" data-warm="#f57a12" data-background="transparent" data-grain="0" aria-label="Grump">
+      <canvas aria-hidden="true"></canvas>
+    </section>
+
+
+    <!-- Grump for Mac (preview). Reason for the shape: the eyes are the one glowing thing (the brand motif), the downloads come right
+         under the headline, and the walkthrough is the largest block because opening an unsigned app is the part people get stuck on. -->
+    <section id="mac" class="os" aria-labelledby="os-title">
+      <div class="os-wrap">
+        <h2 class="os-title" id="os-title" data-i18n="os-title">Grump on Mac and Linux</h2>
+        <p class="os-sub" data-i18n="os-sub">Pick your system and follow the install steps.</p>
+        <div class="os-cards">
+          <a class="os-card" href="install.html#mac">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <span><b>Mac</b><small data-i18n="os-mac">Free preview for macOS 13 or newer</small></span>
+            <em data-i18n="os-go">How to install</em>
+          </a>
+          <a class="os-card" href="install.html#linux">
+            <img src="assets/linux.svg" alt="" width="44" height="44">
+            <span><b>Linux</b><small data-i18n="os-linux">Beta, AppImage for 64-bit PCs</small></span>
+            <em data-i18n="os-go">How to install</em>
+          </a>
+        </div>
+      </div>
+    </section>
+<style>
+.os{padding:clamp(56px,8vw,104px) 0;background:#0b0704}
+.os-wrap{width:min(1120px,92vw);margin:0 auto}
+.os-title{margin:0 0 12px;font-size:clamp(34px,4.2vw,60px);font-weight:700;line-height:1;letter-spacing:-.05em}
+.os-sub{margin:0 0 34px;color:var(--muted);font-size:clamp(16px,2vw,20px)}
+.os-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.os-card{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:18px;padding:28px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:#14110e;color:#fff;text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+.os-card:hover{border-color:var(--amber);transform:translateY(-2px)}
+.os-card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.os-card>svg,.os-card>img{width:44px;height:44px;object-fit:contain}
+.os-card span{display:grid;gap:3px}
+.os-card b{font-size:24px;letter-spacing:-.02em}
+.os-card small{color:var(--muted);font-size:14.5px}
+.os-card em{font-style:normal;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:#f4eee8;color:#140c05;white-space:nowrap}
+@media (max-width:760px){.os-cards{grid-template-columns:1fr}.os-card{grid-template-columns:44px 1fr;padding:22px}.os-card em{grid-column:1/-1;text-align:center}}
+</style>
+
+
+
 
   <!-- Wallpapers used in Grump's previews, free to download -->
   <section id="wallpapers" class="release-section wp-section" aria-labelledby="wp-title">
@@ -2755,7 +2529,7 @@ addEventListener('DOMContentLoaded', () => {
 </style>
 
     <!-- Creator notes & Feedback Section -->
-    <section class="testimonials-section" aria-labelledby="testimonials-heading">
+    <section class="testimonials-section" aria-labelledby="faq-heading">
       <div class="wrap testimonial-wrap">
 
           <section class="spec-stage" id="specifications" aria-labelledby="spec-title">
@@ -2788,77 +2562,64 @@ addEventListener('DOMContentLoaded', () => {
 
           <div class="stage-divider" aria-hidden="true"></div>
 
-          <!-- Left Column: Creator Notes Stage (Azka) -->
-          <div class="testimonial-card-container" id="testimonials">
-            <div class="oversized-number" id="testi-big-num" aria-hidden="true">01</div>
-
-            <div class="testi-layout">
-              <!-- Left column: vertical title & vertical progress bar -->
-              <div class="testi-left-col">
-                <span id="testimonials-heading" class="testi-vertical-label" data-i18n="testi-section-label">CREATOR'S NOTE</span>
-                <div class="testi-progress-track">
-                  <div class="testi-progress-fill" id="testi-progress-bar" style="height: 33.33%;"></div>
-                </div>
-              </div>
-
-              <!-- Center column: main content -->
-              <div class="testi-main-col">
-                <!-- Company / Role Badge -->
-                <div class="testi-company-row">
-                  <span class="testi-company-badge">
-                    <span class="testi-badge-dot" aria-hidden="true"></span>
-                    <span id="testi-company">Creator</span>
-                  </span>
-                </div>
-
-                <!-- Big Typography Quote -->
-                <div class="testi-quote-wrap">
-                  <blockquote id="testi-quote" class="testi-quote-text">
-                    &ldquo;I built Grump because desktop notches shouldn't be boring. Built its expressions, music controls, and little reactions at night. Hope you all love using it!&rdquo;
-                  </blockquote>
-                </div>
-
-                <!-- Author & Navigation Row -->
-                <div class="testi-author-nav-row">
-                  <div class="testi-author-info">
-                    <div class="testi-author-line" aria-hidden="true"></div>
-                    <div>
-                      <h3 id="testi-author" class="testi-author-name">Azka</h3>
-                      <p id="testi-role" class="testi-author-role">Creator of Grump</p>
-                    </div>
-                    <a
-                      href="https://trakteer.id/sewelaspixel/tip"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="testi-trakteer-btn"
-                      title="Dukung Sewelas Pixel di Trakteer"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#f57a12" aria-hidden="true">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                      </svg>
-                      <span data-i18n="testi-trakteer">Traktir Kopi</span>
-                    </a>
-                  </div>
-
-                  <!-- Navigation Buttons -->
-                  <div class="testi-nav-group" role="group" aria-label="Testimonial navigation">
-                    <button type="button" class="testi-nav-btn" id="testi-prev-btn" onclick="prevTestimonial()" aria-label="Previous testimonial">
-                      <span class="testi-btn-fill" aria-hidden="true"></span>
-                      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" class="testi-nav-icon">
-                        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </button>
-                    <button type="button" class="testi-nav-btn" id="testi-next-btn" onclick="nextTestimonial()" aria-label="Next testimonial">
-                      <span class="testi-btn-fill" aria-hidden="true"></span>
-                      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" class="testi-nav-icon">
-                        <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
+          <div class="faq" id="faq">
+            <div class="faq-intro">
+              <span class="faq-eyebrow">FAQ</span>
+              <h3 class="fb-hero-title" id="faq-heading" data-i18n="faq-title">Questions, answered.</h3>
+              <p class="fb-hero-sub" data-i18n="faq-sub">The things people ask most. Still stuck? <a href="#feedback-container">Tell us</a> and we'll help.</p>
+            </div>
+            <div class="faq-list">
+              <details class="faq-item" name="faq" open>
+                <summary data-i18n="faq-q1">Privacy and terms: what does Grump do with my data?</summary>
+                <p data-i18n="faq-a1">Your notes, tasks, reminders and files stay on your PC. Grump has no ads and no account. It sends anonymous diagnostics when it closes unexpectedly, and you can turn that off in Preferences.</p>
+                <p class="faq-links"><a href="privacy.html" data-i18n="faq-privacy">Read the privacy policy</a><a href="terms.html" data-i18n="faq-terms">Read the terms</a></p>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary data-i18n="faq-q2">Is Grump free?</summary>
+                <p data-i18n="faq-a2">Yes, Grump is free to use.</p>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary data-i18n="faq-q3">Which computers can run it?</summary>
+                <p data-i18n="faq-a3">Windows 10 or 11 (64-bit) with at least 4 GB of RAM. There is also a Mac preview and a Linux beta.</p>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary data-i18n="faq-q4">Why does Windows show a warning when I install it?</summary>
+                <p data-i18n="faq-a4">The installer from GitHub isn't code-signed yet, so Windows may warn you. Download it only from this site or the official GitHub releases, or get Grump from the Microsoft Store.</p>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary data-i18n="faq-q5">How do I update Grump?</summary>
+                <p data-i18n="faq-a5">The setup version checks GitHub for updates by itself, and the Microsoft Store version updates through the Store. On Mac, download the new DMG and replace Grump in Applications.</p>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary data-i18n="faq-q6">I found a bug. Where do I tell you?</summary>
+                <p data-i18n="faq-a6">Use the form below, or join us on Discord or Telegram.</p>
+              </details>
             </div>
           </div>
+<style>
+/* Two columns in one ruled frame: the title on the left, one open answer at a time on the right. */
+.faq{--rule:rgba(255,255,255,.14);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1140px;margin:0 auto;border:1px solid var(--rule);interpolate-size:allow-keywords;scroll-margin-top:90px}
+.faq-intro{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:64px 40px;border-right:1px solid var(--rule)}
+.faq-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:#fff}
+.faq-intro .fb-hero-title{margin:0}
+.faq-intro .fb-hero-sub{max-width:36ch;font-size:15px}
+.faq-intro a{color:#f4eee8;font-weight:700}
+.faq-list{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:16px 32px}
+.faq-item+.faq-item{border-top:1px solid var(--rule)}
+.faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 0;cursor:pointer;font-size:15.5px;font-weight:600;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{text-decoration:underline;text-underline-offset:4px}
+.faq-item summary::after{content:"";flex:none;width:7px;height:7px;margin-right:4px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+.faq-item[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.faq-item::details-content{block-size:0;overflow:hidden;transition:block-size .25s ease,content-visibility .25s allow-discrete}
+.faq-item[open]::details-content{block-size:auto}
+.faq-item p{margin:0 0 18px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.faq-links{display:flex;flex-wrap:wrap;gap:22px}
+.faq-links a{color:#f4eee8;font-weight:700}
+@media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr);margin:0;border-left:0;border-right:0}.faq-intro{padding:44px 8px 24px;border-right:0;border-bottom:1px solid var(--rule)}.faq-list{padding:8px}}
+@media (prefers-reduced-motion:reduce){.faq-item::details-content,.faq-item summary::after{transition:none}}
+</style>
 
           <!-- Stage Divider -->
           <div class="stage-divider" aria-hidden="true"></div>
@@ -3055,10 +2816,12 @@ addEventListener('DOMContentLoaded', () => {
           <li><a href="https://github.com/yeazka/Grump" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="terms.html">Terms</a></li>
+          <li><a href="install.html">Mac &amp; Linux</a></li>
+          <li><a href="creator-notes.html">Creator notes</a></li>
         </ul>
       </nav>
     </div>
-    <div class="hwf-rule"><a class="hwf-up" href="#overview" data-i18n="footer-top">Back to top &uarr;</a></div>
+    <div class="hwf-rule"><a class="hwf-up" href="#whats-new" data-i18n="footer-top">Back to top &uarr;</a></div>
   </footer>
   <script src="assets/halftone-footer.js" defer></script>
 
@@ -3069,8 +2832,8 @@ addEventListener('DOMContentLoaded', () => {
         "page-description": "Grump is a Dynamic Island look-alike for Windows 10 and 11, with a Dock too. Music, synced lyrics and notifications that make your desktop cleaner. Free download.",
         "nav-overview": "Overview",
         "nav-features": "Features",
-      "update-kicker": "LATEST UPDATE",
-      "update-summary": "Vice Afterglow sunset eyes, global Always on mode, Stay on in browsers, and 12/24-hour clock format.",
+      "update-kicker": "COMING SOON",
+      "update-summary": "We're working on the next Grump. Check back soon.",
       "update-download": "Get Grump",
         "nav-whats-new": "What's new",
         "nav-wallpapers": "Wallpapers",
@@ -3212,8 +2975,8 @@ addEventListener('DOMContentLoaded', () => {
         "page-description": "Grump mirip Dynamic Island untuk Windows 10 dan 11, lengkap dengan Dock. Musik, lirik sinkron, dan notifikasi biar desktop lebih rapi. Gratis diunduh.",
         "nav-overview": "Ringkasan",
         "nav-features": "Fitur",
-      "update-kicker": "UPDATE TERBARU",
-      "update-summary": "Mata baru Vice Afterglow, mode Selalu tampil, Tetap tampil di browser, dan pilihan jam 12/24 jam.",
+      "update-kicker": "SEGERA HADIR",
+      "update-summary": "Grump berikutnya lagi kami kerjakan. Tunggu, ya!",
       "update-download": "Unduh Grump",
         "nav-whats-new": "Yang baru",
         "nav-wallpapers": "Wallpaper",
@@ -3352,6 +3115,9 @@ addEventListener('DOMContentLoaded', () => {
       }
     };
 
+    Object.assign(translations.en, {"nav-overview": "Download", "nav-mac": "Mac & Linux", "nav-faq": "FAQ", "os-title": "Grump on Mac and Linux", "os-sub": "Pick your system and follow the install steps.", "os-mac": "Free preview for macOS 13 or newer", "os-linux": "Beta, AppImage for 64-bit PCs", "os-go": "How to install", "faq-sub": "The things people ask most. Still stuck? <a href=\"#feedback-container\">Tell us</a> and we'll help.", "faq-q1": "Privacy and terms: what does Grump do with my data?", "faq-a1": "Your notes, tasks, reminders and files stay on your PC. Grump has no ads and no account. It sends anonymous diagnostics when it closes unexpectedly, and you can turn that off in Preferences.", "faq-privacy": "Read the privacy policy", "faq-terms": "Read the terms", "faq-q2": "Is Grump free?", "faq-a2": "Yes, Grump is free to use.", "faq-q3": "Which computers can run it?", "faq-a3": "Windows 10 or 11 (64-bit) with at least 4 GB of RAM. There is also a Mac preview and a Linux beta.", "faq-q4": "Why does Windows show a warning when I install it?", "faq-a4": "The installer from GitHub isn't code-signed yet, so Windows may warn you. Download it only from this site or the official GitHub releases, or get Grump from the Microsoft Store.", "faq-q5": "How do I update Grump?", "faq-a5": "The setup version checks GitHub for updates by itself, and the Microsoft Store version updates through the Store. On Mac, download the new DMG and replace Grump in Applications.", "faq-q6": "I found a bug. Where do I tell you?", "faq-a6": "Use the form below, or join us on Discord or Telegram.", "faq-title": "Questions, answered."});
+    Object.assign(translations.id, {"nav-overview": "Unduh", "nav-mac": "Mac & Linux", "nav-faq": "FAQ", "os-title": "Grump di Mac dan Linux", "os-sub": "Pilih sistemmu, lalu ikuti cara pasangnya.", "os-mac": "Preview gratis untuk macOS 13 atau lebih baru", "os-linux": "Beta, AppImage untuk PC 64-bit", "os-go": "Cara pasang", "faq-sub": "Yang paling sering ditanyakan. Masih bingung? <a href=\"#feedback-container\">Kasih tahu kami</a>, nanti kami bantu.", "faq-q1": "Privasi dan syarat: datamu diapakan oleh Grump?", "faq-a1": "Catatan, tugas, pengingat, dan file-mu tetap ada di PC-mu. Grump tidak punya iklan atau akun. Grump mengirim diagnostik anonim saat tertutup tidak wajar, dan itu bisa kamu matikan di Preferences.", "faq-privacy": "Baca kebijakan privasi", "faq-terms": "Baca syarat", "faq-q2": "Apakah Grump gratis?", "faq-a2": "Iya, Grump gratis dipakai.", "faq-q3": "Komputer apa saja yang bisa?", "faq-a3": "Windows 10 atau 11 (64-bit) dengan RAM minimal 4 GB. Ada juga preview untuk Mac dan versi beta untuk Linux.", "faq-q4": "Kenapa Windows memberi peringatan saat memasang?", "faq-a4": "Installer dari GitHub belum punya tanda tangan kode, jadi Windows bisa memberi peringatan. Unduh hanya dari situs ini atau rilis resmi di GitHub, atau ambil Grump dari Microsoft Store.", "faq-q5": "Bagaimana cara update Grump?", "faq-a5": "Versi setup mengecek update di GitHub sendiri, dan versi Microsoft Store diperbarui lewat Store. Di Mac, unduh DMG terbaru lalu ganti Grump di Applications.", "faq-q6": "Aku menemukan bug. Lapor ke mana?", "faq-a6": "Pakai formulir di bawah, atau gabung ke Discord atau Telegram kami.", "faq-title": "Pertanyaanmu, kami jawab."});
+
     const captions = {
       en: {
         anchored: "Anchored mode: Grump merges directly into the top bezel of your screen like a native MacBook notch.",
@@ -3420,6 +3186,12 @@ addEventListener('DOMContentLoaded', () => {
       const hero = document.getElementById('overview');
       if (!hero) return;
       buildHeroWords(lang);
+      if (!instant && !heroReduced() && 'IntersectionObserver' in window && hero.getBoundingClientRect().top > window.innerHeight * .75) {
+        hero.classList.add('is-prep');
+        const seen = new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) { seen.disconnect(); startHeroReveal(currentLang, false); } }, { threshold: .25 });
+        seen.observe(hero);
+        return;
+      }
       hero.classList.remove('is-prep');
       if (instant || heroReduced()) { hero.classList.remove('is-revealing'); return; }
       hero.classList.remove('is-revealing'); void hero.offsetWidth; hero.classList.add('is-revealing');
@@ -3497,7 +3269,11 @@ addEventListener('DOMContentLoaded', () => {
       if (!window.__introHold) startHeroReveal(lang, heroRevealed); else prepHero(lang);
       heroRevealed = true;
       updateCaption();
-      renderTestimonial(activeTestiIndex);
+      // the other pages open in the same language
+      document.querySelectorAll('a[href^="install.html"], a[href^="creator-notes.html"]').forEach(a => {
+        const [path, hash] = a.getAttribute('href').split('#');
+        a.setAttribute('href', path.split('?')[0] + (lang === 'id' ? '?lang=id' : '') + (hash ? '#' + hash : ''));
+      });
 
     }
 
@@ -3613,51 +3389,6 @@ addEventListener('DOMContentLoaded', () => {
 
     // Grump for Mac: the two buttons stay off until a public release carries the dmg files.
 
-
-    // The Mac walkthrough: four scenes, one pass of motion each, Back / Next / numbered steps / arrow keys.
-    (function () {
-      const root = document.getElementById('mac-tut');
-      if (!root) return;
-      const scenes = [...root.querySelectorAll('.mt-scene')], caps = [...root.querySelectorAll('.mt-caps p')], dots = [...root.querySelectorAll('.mt-dot')];
-      const prev = document.getElementById('mt-prev'), next = document.getElementById('mt-next');
-      const stage = document.getElementById('mt-stage'), canvas = document.getElementById('mt-canvas');
-      let step = 0;
-      const fit = () => canvas.style.setProperty('--k', String(stage.clientWidth / 480));
-      if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else window.addEventListener('resize', fit);
-      fit();
-      function show(n) {
-        step = Math.max(0, Math.min(scenes.length - 1, n));
-        scenes.forEach((s, i) => { s.hidden = i !== step; s.classList.remove('play'); });
-        void scenes[step].offsetWidth;
-        scenes[step].classList.add('play');
-        caps.forEach((c, i) => { c.hidden = i !== step; });
-        dots.forEach((d, i) => { if (i === step) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
-        prev.disabled = step === 0; next.disabled = step === scenes.length - 1;
-      }
-      prev.addEventListener('click', () => show(step - 1));
-      next.addEventListener('click', () => show(step + 1));
-      dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
-      root.addEventListener('keydown', (e) => {
-        if (e.target.closest && e.target.closest('details')) return;
-        if (e.key === 'ArrowRight') { e.preventDefault(); show(step + 1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); show(step - 1); }
-      });
-      // play the first scene when the walkthrough comes into view, once
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) { show(step); io.disconnect(); } }, { threshold: .4 });
-        io.observe(stage);
-      } else show(0);
-      scenes.forEach(s => s.classList.remove('play')); scenes[0].classList.add('play');
-      // copy the Terminal command
-      const copy = document.getElementById('mt-copy'), cmd = document.getElementById('mt-cmd');
-      let label = copy.textContent;
-      copy.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(cmd.textContent.trim()); }
-        catch (_) { const r = document.createRange(); r.selectNodeContents(cmd); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); } catch (__) {} }
-        const done = (typeof translations === 'object' && translations[currentLang] && translations[currentLang]['mt-copied']) || 'Copied';
-        copy.textContent = done; setTimeout(() => { copy.textContent = (typeof translations === 'object' && translations[currentLang] && translations[currentLang]['mt-copy']) || label; }, 1600);
-      });
-    })();
 
     async function refreshDownloadCount() {
       try {
@@ -4049,9 +3780,7 @@ addEventListener('DOMContentLoaded', () => {
       setLang(requestedLang === 'id' ? 'id' : 'en');
       initHeroEffects();
       initMobileMenu();
-      initTestiParallax();
       checkHeaderScroll();
-      resetTestiTimer();
     });
 
   </script>
@@ -4064,25 +3793,15 @@ addEventListener('DOMContentLoaded', () => {
       if (!root.classList.contains('intro-on') || !intro) return;
       var canvas = document.getElementById('intro-canvas'), ctx = canvas.getContext('2d');
       var skip = document.getElementById('intro-skip');
-      var DATA = {"w": 970, "h": 320, "scale": 1.0, "eyes": [{"G": [238.94, 152.22], "R": 185.19, "c": [279.0, 153.75], "rx": 51.0, "ry": 89.25, "ang": 0.0, "color": [23, 7, 0], "safe": [[358.0, 237.0], [322.0, 253.0], [268.0, 256.0], [235.0, 250.0], [183.0, 226.0], [153.0, 200.0], [132.0, 172.0], [114.0, 135.0], [102.0, 87.0], [195.0, 136.0]]}, {"G": [728.5, 158.5], "R": 184.51, "c": [688.0, 153.75], "rx": 51.0, "ry": 89.25, "ang": 0.0, "color": [27, 10, 0], "safe": [[863.0, 87.0], [853.0, 131.0], [834.0, 171.0], [806.0, 206.0], [775.0, 230.0], [734.0, 249.0], [689.0, 256.0], [647.0, 253.0], [608.0, 237.0]]}]};
-      var base = new Image(), mask = new Image(), brow = new Image(), loaded = 0;
-      var face = document.createElement('canvas'), eyes = document.createElement('canvas'), glow = document.createElement('canvas');
+      /* The eyes are 93 pictures rendered from a 3D model, one for each step of the look path: centre to left (0-26), left to right (26-66), then back to the centre while looking down (66-92). */
+      var FRAMES = 93, FW = 1280, FH = 636, imgs = new Array(FRAMES), ready = false;
+      var eyes = document.createElement('canvas'), glow = document.createElement('canvas');
       var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
       var lerp = function (a, b, t) { return a + (b - a) * t; };
       var ease = function (t) { t = clamp(t, 0, 1); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
       var rad = function (d) { return d * Math.PI / 180; };
-      var state = { open: -1, lx: 9, ly: 9, dirty: true }, handed = false, finished = false, raf = 0, last = null;
+      var state = { open: -1, frame: -1, dirty: true }, handed = false, finished = false, raf = 0, last = null;
 
-      /* sphere pose of one pupil, the same maths as the app's glow eyes: the pupil rides a globe, narrows toward the edge, and stays inside the eye */
-      function inPoly(poly, x, y) { var inside = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) { var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside; } return inside; }
-      function nearest(poly, x, y) { var best = null, bd = Infinity; for (var i = 0; i < poly.length; i++) { var a = poly[i], b = poly[(i + 1) % poly.length], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1, t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / l2, 0, 1), px = a[0] + t * dx, py = a[1] + t * dy, d = (px - x) * (px - x) + (py - y) * (py - y); if (d < bd) { bd = d; best = [px, py]; } } return best; }
-      DATA.eyes.forEach(function (e) { e.thy0 = Math.asin(clamp((e.c[1] - e.G[1]) / e.R, -.95, .95)); e.thx0 = Math.asin(clamp((e.c[0] - e.G[0]) / e.R / Math.cos(e.thy0), -.95, .95)); });
-      function pose(e, gx, gy) {
-        var thx = e.thx0 + gx * rad(50), thy = e.thy0 + gy * rad(26);
-        var px = e.G[0] + e.R * Math.sin(thx) * Math.cos(thy), py = e.G[1] + e.R * Math.sin(thy);
-        if (!inPoly(e.safe, px, py)) { var n = nearest(e.safe, px, py); px = n[0]; py = n[1]; }
-        return { px: px, py: py, sx: Math.max(.32, Math.cos(thx) / Math.cos(e.thx0)), sy: Math.max(.4, Math.cos(thy) / Math.cos(e.thy0)) };
-      }
       /* stage canvas at the screen's real pixels (capped at 2x) */
       var dpr = 1;
       function size() {
@@ -4091,70 +3810,33 @@ addEventListener('DOMContentLoaded', () => {
         if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; glow.width = w; glow.height = h; }
         state.dirty = true;
       }
-      /* The picture is glow on black. Its black becomes transparency (alpha = the brightest channel), so no rectangle shows and the pupils stay truly dark. Once. */
-      function keyFace() {
-        var W = base.naturalWidth, H = base.naturalHeight;
-        face.width = W; face.height = H; eyes.width = W; eyes.height = H;
-        var x = face.getContext('2d', { willReadFrequently: true });
-        x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.drawImage(base, 0, 0);
-        var im = x.getImageData(0, 0, W, H), d = im.data;
-        for (var i = 0; i < d.length; i += 4) {
-          var a = Math.max(d[i], d[i + 1], d[i + 2]);
-          if (!a) { d[i + 3] = 0; continue; }
-          d[i] = Math.min(255, Math.round(d[i] * 255 / a)); d[i + 1] = Math.min(255, Math.round(d[i + 1] * 255 / a)); d[i + 2] = Math.min(255, Math.round(d[i + 2] * 255 / a)); d[i + 3] = a;
-        }
-        x.putImageData(im, 0, 0);
-      }
-      /* the eyes at the picture's own resolution: face, live pupils clipped by the eye opening, then the opening slit (lids) and feathered sides */
-      function paintEyes(gx, gy, open) {
-        var W = eyes.width, H = eyes.height, s = W / DATA.w, lx = eyes.getContext('2d');
-        lx.globalCompositeOperation = 'source-over'; lx.clearRect(0, 0, W, H);
-        DATA.eyes.forEach(function (e) {
-          var p = pose(e, gx, gy); lx.save(); lx.translate(p.px * s, p.py * s); lx.rotate(rad(e.ang)); lx.scale(e.rx * p.sx * s, e.ry * p.sy * s);
-          /* depth: an almost black core, the picture's dark brown, a warmer rim lit by the glowing eye; crisp edge */
-          var col = e.color[0] + ',' + e.color[1] + ',' + e.color[2], rim = Math.min(255, e.color[0] + 34) + ',' + Math.min(255, e.color[1] + 14) + ',' + Math.min(255, e.color[2] + 4);
-          var g = lx.createRadialGradient(-.12, -.18, 0, 0, 0, 1.012);
-          g.addColorStop(0, 'rgba(4,2,1,1)'); g.addColorStop(.55, 'rgba(' + col + ',1)'); g.addColorStop(.9, 'rgba(' + col + ',1)'); g.addColorStop(.972, 'rgba(' + rim + ',1)'); g.addColorStop(1, 'rgba(' + rim + ',0)');
-          lx.fillStyle = g; lx.beginPath(); lx.arc(0, 0, 1.012, 0, Math.PI * 2); lx.fill();
-          /* reflections on the wet surface: a soft catchlight up left, a small glint low right; the lid cuts them like the pupil */
-          var sp = lx.createRadialGradient(-.34, -.46, 0, -.34, -.46, .27);
-          sp.addColorStop(0, 'rgba(255,248,236,.92)'); sp.addColorStop(.45, 'rgba(255,236,206,.55)'); sp.addColorStop(1, 'rgba(255,226,190,0)');
-          lx.fillStyle = sp; lx.beginPath(); lx.arc(-.34, -.46, .27, 0, Math.PI * 2); lx.fill();
-          var gl = lx.createRadialGradient(.3, .42, 0, .3, .42, .11);
-          gl.addColorStop(0, 'rgba(255,240,220,.5)'); gl.addColorStop(1, 'rgba(255,240,220,0)');
-          lx.fillStyle = gl; lx.beginPath(); lx.arc(.3, .42, .11, 0, Math.PI * 2); lx.fill(); lx.restore();
-        });
-        lx.globalCompositeOperation = 'destination-in'; lx.drawImage(mask, 0, 0, W, H);          /* the pupils only exist inside the eye opening */
-        lx.globalCompositeOperation = 'destination-over'; lx.drawImage(face, 0, 0);               /* the face goes under the pupils */
+      /* the picture closest to the wanted one that has arrived, so the eyes never blank while the rest is still loading */
+      function pick(i) { for (var d = 0; d < FRAMES; d++) { if (imgs[i - d] && imgs[i - d].ok) return imgs[i - d]; if (imgs[i + d] && imgs[i + d].ok) return imgs[i + d]; } return null; }
+      /* the eyes at the picture's own resolution, then the opening slit (lids) and feathered sides */
+      function paintEyes(i, open) {
+        var img = pick(i); if (!img) return;
+        var W = eyes.width, H = eyes.height, lx = eyes.getContext('2d');
+        lx.globalCompositeOperation = 'source-over'; lx.clearRect(0, 0, W, H); lx.drawImage(img, 0, 0, W, H);
         /* the eyes open from a thin slit: a soft window that grows from the middle line; the sides are feathered so no rectangle shows */
         var half = open * .5, soft = Math.min(.14, half), v = lx.createLinearGradient(0, 0, 0, H);
         v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(clamp(.5 - half, 0, 1), 'rgba(0,0,0,0)'); v.addColorStop(clamp(.5 - half + soft, 0, 1), '#000');
         v.addColorStop(clamp(.5 + half - soft, 0, 1), '#000'); v.addColorStop(clamp(.5 + half, 0, 1), 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0)');
         lx.globalCompositeOperation = 'destination-in'; lx.fillStyle = v; lx.fillRect(0, 0, W, H);
         var sd = lx.createLinearGradient(0, 0, W, 0);
-        sd.addColorStop(0, 'rgba(0,0,0,0)'); sd.addColorStop(.09, '#000'); sd.addColorStop(.91, '#000'); sd.addColorStop(1, 'rgba(0,0,0,0)');
+        sd.addColorStop(0, 'rgba(0,0,0,0)'); sd.addColorStop(.05, '#000'); sd.addColorStop(.95, '#000'); sd.addColorStop(1, 'rgba(0,0,0,0)');
         lx.fillStyle = sd; lx.fillRect(0, 0, W, H); lx.globalCompositeOperation = 'source-over';
       }
-      /* one frame of the stage: the warm glow behind the face (the furry brow hides it, and the brow continues above the picture so no edge shows), then the eyes */
-      function render(open, zoom, zoomT, glowA, glowScale, eyesA) {
+      /* one frame of the stage: the eyes (they carry their own soft light), plus a warm glow that grows while the camera falls in. The picture is light on black, so it is added onto the glow and its black stays invisible. */
+      function render(zoom, glowA, glowScale, eyesA) {
         var CW = canvas.width, CH = canvas.height, cx = CW / 2, cy = CH / 2;
-        var fw = Math.min(.86 * canvas.clientWidth, 980) * dpr * zoom, fh = fw * DATA.h / DATA.w, fx = cx - fw / 2, fy = cy - fh / 2;
-        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, CW, CH);
-        var gx = glow.getContext('2d'); gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, CW, CH);
+        var fw = Math.min(.86 * canvas.clientWidth, 980) * dpr * zoom, fh = fw * FH / FW, fx = cx - fw / 2, fy = cy - fh / 2;
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, CW, CH);
         if (glowA > .001) {
-          var R = .78 * Math.min(.86 * canvas.clientWidth, 980) * dpr * glowScale, g = gx.createRadialGradient(cx, cy, 0, cx, cy, R);   /* sized by the eyes, not the screen, so a tall phone gets the same glow */
+          var R = .78 * Math.min(.86 * canvas.clientWidth, 980) * dpr * glowScale, g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);   /* sized by the eyes, not the screen, so a tall phone gets the same glow */
           g.addColorStop(0, 'rgba(245,122,18,.55)'); g.addColorStop(.45, 'rgba(245,122,18,.22)'); g.addColorStop(.72, 'rgba(245,122,18,0)'); g.addColorStop(1, 'rgba(245,122,18,0)');
-          gx.globalAlpha = glowA; gx.fillStyle = g; gx.fillRect(0, 0, CW, CH); gx.globalAlpha = 1;
-          var hide = 1;                                                  /* the brow hides the glow in every phase, also while the camera falls in */
-          if (hide > .001) {
-            gx.globalCompositeOperation = 'destination-out'; gx.globalAlpha = hide; gx.imageSmoothingEnabled = true;
-            gx.drawImage(brow, fx - fw / 2, fy, fw * 2, fh);                                   /* the brow map is twice the picture's width and fades out at its sides */
-            if (fy > 0) gx.drawImage(brow, 0, 0, brow.naturalWidth, 1, fx - fw / 2, 0, fw * 2, fy + 1);   /* its top row carries on to the top of the screen */
-            gx.globalAlpha = 1; gx.globalCompositeOperation = 'source-over';
-          }
-          ctx.drawImage(glow, 0, 0);
+          ctx.globalAlpha = glowA; ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH); ctx.globalAlpha = 1;
         }
-        if (eyesA > .001) { ctx.globalAlpha = eyesA; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(eyes, fx, fy, fw, fh); ctx.globalAlpha = 1; }
+        if (eyesA > .001) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = eyesA; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(eyes, fx, fy, fw, fh); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
       }
       function finish(jump) {
         if (finished) return; finished = true;
@@ -4170,29 +3852,37 @@ addEventListener('DOMContentLoaded', () => {
         var vh = window.innerHeight, s = -intro.getBoundingClientRect().top / vh;      /* 0 at the top of the page, 3 when the intro hands over */
         /* timeline (scroll units, 3 = the overview; autoplay runs it in about 4 s): open, look left (hold), look right (hold), look down, fall in */
         var open = ease((s - .1) / .6);                                                  /* 0.1 .. 0.7: the eyes open */
-        var gx = 0, gy = .15, t;
-        if (s >= .7 && s < 1.2) { t = ease((s - .7) / .35); gx = lerp(0, -.85, t); }        /* 0.7 .. 1.05 look left, hold to 1.2 */
-        else if (s >= 1.2 && s < 1.8) { t = ease((s - 1.2) / .45); gx = lerp(-.85, .85, t); }  /* 1.2 .. 1.65 look right, hold to 1.8 */
-        else if (s >= 1.8) { t = ease((s - 1.8) / .35); gx = lerp(.85, 0, t); gy = lerp(.15, .8, t); }   /* 1.8 .. 2.15 look down, hold to 2.25 */
+        var at = 0;
+        if (s >= .7 && s < 1.2) at = ease((s - .7) / .35) * 26;                  /* 0.7 .. 1.05 look left, hold to 1.2 */
+        else if (s >= 1.2 && s < 1.8) at = 26 + ease((s - 1.2) / .45) * 40;      /* 1.2 .. 1.65 look right, hold to 1.8 */
+        else if (s >= 1.8) at = 66 + ease((s - 1.8) / .35) * 26;                 /* 1.8 .. 2.15 look down, hold to 2.25 */
+        at = Math.round(at);
         var zoomT = clamp((s - 2.25) / .75, 0, 1), zoom = 1 + Math.pow(zoomT, 3) * 17;  /* 2.25 .. 3.0: the camera falls into the eyes */
         var stage = 1 - clamp((s - 2.55) / .4, 0, 1);                                    /* 2.55 .. 2.95: the overview shows through */
         intro.style.setProperty('--stage', stage);
         intro.style.setProperty('--hint', s < .12 ? 1 : 0);
-        if (loaded >= 3) {
-          if (state.dirty || Math.abs(open - state.open) > .002 || Math.abs(gx - state.lx) > .003 || Math.abs(gy - state.ly) > .003) { paintEyes(gx, gy, open); state.open = open; state.lx = gx; state.ly = gy; state.dirty = false; last = null; }
+        if (ready) {
+          if (state.dirty || Math.abs(open - state.open) > .002 || at !== state.frame) { paintEyes(at, open); state.open = open; state.frame = at; state.dirty = false; last = null; }
           var key = [open, zoom, zoomT].join();
-          if (key !== last) { render(open, zoom, zoomT, clamp(open * .9 + zoomT * .6, 0, 1), .12 + open * .5 + zoomT * 2.2, clamp(open * 1.4, 0, 1)); last = key; }
+          if (key !== last) { render(zoom, clamp(zoomT * 1.2, 0, 1), .62 + zoomT * 2.2, clamp(open * 1.4, 0, 1)); last = key; }
         }
         if (s > 2.4 && !handed) handoff();
         root.classList.toggle('intro-late', s > 2.6);
         if (s >= 3.02) { try { sessionStorage.setItem('grumpIntroSeen', '1'); } catch (e) {} }
       }
       function request() { if (!raf) raf = requestAnimationFrame(frame); }
-      function onload() { if (++loaded === 3) { keyFace(); size(); request(); } }
-      base.onload = mask.onload = brow.onload = onload;
-      /* two sizes of the same picture (AI-upscaled from the original): the 4K one only for big or sharp screens */
-      var big = window.innerWidth * (window.devicePixelRatio || 1) > 1500;
-      base.src = big ? 'assets/intro-eyes-base-4k.webp' : 'assets/intro-eyes-base-2k.webp'; mask.src = 'assets/intro-eyes-mask.webp?v=2'; brow.src = 'assets/intro-eyes-brow.webp?v=6';
+      /* two sizes: the large one only for big or sharp screens. The first picture starts the intro; the others arrive while the eyes open. */
+      var folder = window.innerWidth * (window.devicePixelRatio || 1) > 900 ? '1280' : '768';
+      function load(i) {
+        var im = new Image(); imgs[i] = im;
+        im.onload = function () {
+          im.ok = true;
+          if (!ready) { ready = true; eyes.width = im.naturalWidth; eyes.height = im.naturalHeight; size(); for (var k = 1; k < FRAMES; k++) load(k); }
+          state.dirty = true; request();
+        };
+        im.src = 'assets/intro-eyes/' + folder + '/' + (i < 10 ? '0' : '') + i + '.webp';
+      }
+      load(0);
       window.addEventListener('scroll', request, { passive: true });
       window.addEventListener('resize', function () { size(); last = null; request(); });
       skip.addEventListener('click', function () { finish(true); });

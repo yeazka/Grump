@@ -1,22 +1,40 @@
-/* The Dock demo on the welcome screen: dock.css does the real styling, this only lays the icons out in a row (the real dock places
-   them with JS) and gives the translucent capsule something to blur. */
-html { background: #172018 url('../assets/wallpapers/grump-wallpaper-meadow-lookout.png') center bottom -100px / auto 666px no-repeat !important; }
-body { background: transparent !important; }
-.demo { pointer-events: auto; }
-.demo-wrapper { bottom: 20px; }
-.demo .dock-capsule { backdrop-filter: blur(18px) saturate(1.7); -webkit-backdrop-filter: blur(18px) saturate(1.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); color: #fff; }
-.demo-wrapper { width: max-content; }
-.demo .dock-capsule { width: max-content; }
-.demo { --dock-icon: 46px; }
-.demo-stage { display: flex; align-items: flex-end; gap: 5px; width: 403px; flex: none; height: 52px; margin: 0 auto 7px; }
-.demo-stage .dock-item { position: relative; width: 46px; height: 46px; flex: none; }
-.demo-stage .dock-icon-wrapper { transition: transform .12s ease-out; }
-.demo .dock-status svg, .demo .dock-show-desktop svg, .demo .dock-start-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.demo .dock-start-button { display: grid; place-items: center; width: 32px; height: 34px; }
-.demo .dock-show-desktop { display: grid; place-items: center; width: 32px; height: 34px; }
-.demo .dock-status-button { cursor: default; }
-@media (prefers-reduced-motion: reduce) { .demo-stage .dock-icon-wrapper { transition: none; } }
-@media (max-width: 600px) { .demo-wrapper { transform: translateX(-50%) scale(.43); transform-origin: center bottom; } }
-/* ?np=1 (what's new): five icons and the song card, with a purple cover */
-.demo .dock-np { background: linear-gradient(145deg, #a78bfa 0%, #6d28d9 55%, #2e1065 100%); }
-.demo-wrapper { transform-origin: 50% 100%; }
+/* The dock demo of the website: the Grump dock as it looks today. All numbers are the app's own units on a 588 x 50 bar. */
+html { background: #172018 url('../assets/wallpapers/grump-red-hills.webp') center bottom -100px / auto 666px no-repeat; overflow: hidden; height: 100%; }
+body { margin: 0; height: 100%; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: #fff; user-select: none; }
+#dock {
+  position: absolute; left: 50%; bottom: 20px; width: 588px; height: 50px; border-radius: 15px;
+  transform: translateX(-50%) scale(var(--k, 1.35)); transform-origin: 50% 100%;
+  background: linear-gradient(180deg, rgba(80, 81, 85, .94), rgba(76, 77, 81, .94) 45%, rgba(52, 53, 57, .95));
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+}
+/* the glass rim: brightest top left and bottom right, as the app draws it */
+#dock::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; pointer-events: none;
+  background: linear-gradient(168deg, rgba(255,255,255,.62), rgba(255,255,255,.26) 28%, rgba(255,255,255,.14) 62%, rgba(255,255,255,.46));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+#dock > * { position: absolute; display: block; }
+.start { left: 17.5px; top: 14.5px; width: 21px; height: 21px; fill: #f6f6f6; }
+.rule { top: 12.5px; width: 1px; height: 25px; background: rgba(255, 255, 255, .2); }
+#r1 { left: 57px; } #r2 { left: 256px; } #r3 { left: 510px; }
+.app { top: 7.5px; width: 29px; height: 29px; transform-origin: 50% 100%; }
+#dock > .dot { top: 41px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #fff; }
+#dock > .dot.open { width: 3px; height: 3px; top: 40.5px; margin-left: -2.5px; background: #17181c; border: 1px solid rgba(255, 255, 255, .28); }
+.pill { left: 267px; top: 11px; width: 100px; height: 28px; border-radius: 10px; background: rgba(255, 255, 255, .08); }
+.glyph { background: #fff; opacity: .94; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.glyph.blue { background: #60a5fa; }
+#g-wifi { left: 270.5px; top: 16px; width: 18px; height: 18px; -webkit-mask-image: url(assets/dock-now/wifi.png); mask-image: url(assets/dock-now/wifi.png); }
+#g-speaker { left: 295.5px; top: 16px; width: 18px; height: 18px; opacity: .94; }
+#g-bluetooth { left: 321px; top: 16.5px; width: 17px; height: 17px; -webkit-mask-image: url(assets/dock-now/bluetooth.png); mask-image: url(assets/dock-now/bluetooth.png); }
+#g-tray { left: 347px; top: 17.5px; width: 15px; height: 15px; -webkit-mask-image: url(assets/dock-now/tray.png); mask-image: url(assets/dock-now/tray.png); }
+.battery { left: 374px; top: 16.5px; width: 25px; height: 17px; overflow: visible; }
+.percent { left: 402px; top: 17.5px; font-size: 11px; font-weight: 600; line-height: 15px; }
+.time, .date { right: 91.5px; white-space: nowrap; }
+.time { top: 12px; font-size: 11px; font-weight: 600; line-height: 15px; opacity: .94; }
+.date { top: 26.5px; font-size: 8.5px; font-weight: 500; line-height: 12px; opacity: .65; }
+#g-taskmgr { left: 524.75px; top: 17.75px; width: 14.5px; height: 14.5px; -webkit-mask-image: url(assets/dock-now/taskmgr.png); mask-image: url(assets/dock-now/taskmgr.png); }
+#g-desktop { left: 556.75px; top: 17.75px; width: 14.5px; height: 14.5px; -webkit-mask-image: url(assets/dock-now/desktop.png); mask-image: url(assets/dock-now/desktop.png); }
+/* as in the app, the bar grows with the wave and everything right of the icons moves along */
+#dock { width: calc(588px + var(--grow, 0px)); }
+#dock > #r2, #dock > #r2 ~ :not(.time):not(.date):not(.dot) { margin-left: var(--grow, 0px); }

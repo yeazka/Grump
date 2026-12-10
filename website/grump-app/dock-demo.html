@@ -5,35 +5,37 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'">
 <title>Grump Dock demo</title>
-<link rel="stylesheet" href="dock.css">
-<link rel="stylesheet" href="dock-demo.css">
+<link rel="stylesheet" href="dock-demo.css?v=20261210-exact4">
 </head>
-<body class="dock-body demo">
-  <!-- The real dock styles (dock.css) on static demo content: same capsule, icons, status area and magnification wave. -->
-  <div class="dock-wrapper demo-wrapper">
-    <nav id="dock-capsule" class="dock-capsule" aria-hidden="true">
-      <span class="dock-status-button dock-start-button"><svg viewBox="0 0 24 24"><path class="windows-pane" d="M3 4.2 10.7 3v8.3H3zM12 2.8 21 1.5v9.8h-9zM3 12.7h7.7V21L3 19.8zM12 12.7h9v9.8L12 21.2z"/></svg></span>
-      <div class="dock-status-divider dock-start-divider"></div>
-      <div id="stage" class="dock-items-stage demo-stage"></div>
-      <div class="dock-status-divider" id="np-div" hidden></div>
-      <div class="dock-np" id="np" hidden>
-        <button class="dock-np-btn" type="button" tabindex="-1"><svg class="dock-np-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12l-8.5-6zM8 6H5.8v12H8z"/></svg></button>
-        <button class="dock-np-btn" type="button" tabindex="-1"><svg class="dock-np-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3.4v14H8zM12.6 5H16v14h-3.4z"/></svg></button>
-        <button class="dock-np-btn" type="button" tabindex="-1"><svg class="dock-np-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12l8.5-6zM16 6h2.2v12H16z"/></svg></button>
-      </div>
-      <div class="dock-status-divider"></div>
-      <div class="dock-status">
-        <div class="dock-radio-group">
-          <span class="dock-status-button" data-on="1"><svg viewBox="0 0 24 24"><path d="M3.5 9.5a13.2 13.2 0 0 1 17 0M6.8 13a8 8 0 0 1 10.4 0M10.1 16.5a3 3 0 0 1 3.8 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></span>
-          <span class="dock-status-button" data-on="1"><svg viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg></span>
-        </div>
-        <span class="dock-status-button dock-tray-button"><svg viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></svg></span>
-        <span class="dock-clock" id="clock"></span>
-      </div>
-      <div class="dock-status-divider"></div>
-      <span class="dock-show-desktop"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg></span>
-    </nav>
-  </div>
-  <script src="js/dock-demo.js"></script>
+<body>
+  <!-- A copy of the Grump dock: every position and size is the app's own (rust-lab/src/dock.rs), on a 588 x 50 bar that is scaled to fit. -->
+  <nav id="dock" aria-hidden="true">
+    <svg class="start" viewBox="0 0 21 21"><rect x="0" y="0" width="9.3" height="9.3" rx="2.6"/><rect x="11.7" y="0" width="9.3" height="9.3" rx="2.6"/><rect x="0" y="11.7" width="9.3" height="9.3" rx="2.6"/><rect x="11.7" y="11.7" width="9.3" height="9.3" rx="2.6"/></svg>
+    <i class="rule" id="r1"></i>
+    <img class="app" data-x="84" data-dot="front" src="assets/dock-now/app-brave.png" alt="">
+    <img class="app" data-x="120" src="assets/dock-now/app-explorer.png" alt="">
+    <img class="app" data-x="156" data-dot="open" src="assets/dock-now/app-claude.png" alt="">
+    <img class="app" data-x="192" data-dot="open" src="assets/dock-now/app-terminal.png" alt="">
+    <img class="app" data-x="228" data-dot="open" src="assets/dock-now/app-spotify.png" alt="">
+    <i class="rule" id="r2"></i>
+    <i class="pill"></i>
+    <span class="glyph blue" id="g-wifi"></span>
+    <svg id="g-speaker" viewBox="0 0 18 18"><path d="M2.6 6.6h2.5L9 3.4c.5-.4 1.1-.1 1.1.5v10.2c0 .6-.6.9-1.1.5l-3.9-3.2H2.6c-.4 0-.7-.3-.7-.7V7.3c0-.4.3-.7.7-.7z" fill="#fff"/><path d="M12.6 6.3a3.9 3.9 0 0 1 0 5.4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="glyph blue" id="g-bluetooth"></span>
+    <span class="glyph" id="g-tray"></span>
+    <svg class="battery" viewBox="-1 -3 25 17">
+      <rect x=".8" y=".7" width="19.4" height="9.6" rx="2.8" fill="none" stroke="#fff" stroke-opacity=".9"/>
+      <rect x="2.4" y="2.3" width="9.7" height="6.4" rx="1.4" fill="#34d366"/>
+      <rect x="21.6" y="3.8" width="1.5" height="3.4" rx=".75" fill="#fff" fill-opacity=".9"/>
+      <path d="M11.6-.7 7 6h4.1zM9.9 5H14L9.4 11.7z" fill="#fff" stroke="#12141a" stroke-width="2" paint-order="stroke" stroke-linejoin="round"/>
+    </svg>
+    <span class="percent">60%</span>
+    <span class="time" id="time"></span>
+    <span class="date" id="date"></span>
+    <i class="rule" id="r3"></i>
+    <span class="glyph" id="g-taskmgr"></span>
+    <span class="glyph" id="g-desktop"></span>
+  </nav>
+  <script src="js/dock-demo.js?v=20261210-exact4"></script>
 </body>
 </html>

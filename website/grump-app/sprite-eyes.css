@@ -3,7 +3,7 @@
    transparency (alpha keying), so only the glow lands on the notch, plain or Liquid Glass. */
 .sprite-eyes { display: none; pointer-events: none; }
 #sprite-eyes {
-  position: absolute; left: 50%; top: 50%; width: 84px; height: 27.7px; margin-top: -14px;
+  position: absolute; left: 50%; top: 50%; width: 67.2px; height: 23.1px; margin-top: -11.5px;
   transform: translateX(-50%) scale(var(--eye-scale, 1));
   translate: var(--look-x, 0px) var(--look-y, 0px);
   transition: transform .12s cubic-bezier(.22, 1, .36, 1);
@@ -17,7 +17,7 @@
 
 /* near the pointer: the eyes tremble */
 #sprite-eyes[data-angry="1"] { animation: spTremble .42s steps(2, end) infinite; }
-@keyframes spTremble { 0%, 100% { margin-left: 0; margin-top: -14px; } 25% { margin-left: .5px; margin-top: -14.3px; } 50% { margin-left: -.4px; margin-top: -13.7px; } 75% { margin-left: .3px; margin-top: -13.8px; } }
+@keyframes spTremble { 0%, 100% { margin-left: 0; margin-top: -11.5px; } 25% { margin-left: .4px; margin-top: -11.8px; } 50% { margin-left: -.3px; margin-top: -11.2px; } 75% { margin-left: .2px; margin-top: -11.3px; } }
 
 /* the welcome greeting: the eyes glow brighter in two pulses while they wake up */
 #sprite-eyes.greet { animation: spGlow 1.7s ease-in-out 2; }

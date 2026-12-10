@@ -4145,3 +4145,12 @@ html[data-platform="linux"] #h-sliders{display:none}
   #island[data-bm-zone="saved"] #v-bmdrop .bd-ok path { stroke-dashoffset: 0; }
   #island[data-bm-zone="saved"] #v-bmdrop::after { display: none; }
 }
+
+/* Web demo: the battery ring sat in the notch's round corner, so it is a little smaller and further from the edge. No number inside:
+   the ring shows the level, and the bolt in the middle shows it is charging. */
+.idle-side-info.left[data-kind="battery"],.idle-side-info.left[data-kind="todo"] { left: 12px; }
+.idle-side-info.right[data-kind="battery"],.idle-side-info.right[data-kind="todo"] { right: 12px; }
+.idle-progress-ring, .idle-progress-ring svg { width: 23px; height: 23px; }
+.idle-battery-value { display: none; }
+.idle-battery-charge { margin-left: 0; }
+.idle-progress-ring .idle-battery-charge svg { position: static; width: 11px; height: 11px; }
