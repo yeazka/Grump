@@ -2173,7 +2173,31 @@
     <section id="whats-new" class="soon-hero" aria-labelledby="update-title">
       <span class="release-kicker" data-i18n="update-kicker">COMING SOON</span>
       <h2 class="release-title" id="update-title">Grump 2.0</h2>
-      <p class="release-sub" data-i18n="update-summary">We're working on the next Grump. Check back soon.</p>
+      <p class="release-sub" data-i18n="update-summary">The next Grump arrives on December 25, 2026.</p>
+      <div class="countdown" id="countdown" role="timer" aria-label="Grump 2.0">
+        <div class="countdown-grid" id="countdown-grid">
+          <span><b data-unit="d">00</b><small data-i18n="count-d">days</small></span>
+          <span><b data-unit="h">00</b><small data-i18n="count-h">hours</small></span>
+          <span><b data-unit="m">00</b><small data-i18n="count-m">minutes</small></span>
+          <span><b data-unit="s">00</b><small data-i18n="count-s">seconds</small></span>
+        </div>
+        <p class="countdown-done" id="countdown-done" data-i18n="count-done" hidden>It's Grump 2.0 time!</p>
+      </div>
+      <script>
+        // Counts down to the Grump 2.0 release, midnight in Jakarta on December 25.
+        (function () {
+          var at = Date.parse('2026-12-25T00:00:00+07:00'), grid = document.getElementById('countdown-grid');
+          function tick() {
+            var left = Math.max(0, Math.floor((at - Date.now()) / 1000));
+            var value = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+            for (var unit in value) grid.querySelector('[data-unit="' + unit + '"]').textContent = (value[unit] < 10 ? '0' : '') + value[unit];
+            grid.hidden = !left;
+            document.getElementById('countdown-done').hidden = !!left;
+          }
+          tick();
+          setInterval(tick, 1000);
+        })();
+      </script>
       <a class="scroll-cue" href="#features" aria-label="Scroll down">
         <span class="mouse" aria-hidden="true"><i></i></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -2196,8 +2220,17 @@
 @media (prefers-reduced-motion:reduce){.scroll-cue .mouse i,.scroll-cue svg{animation:none}}
 .soon-hero .release-title{font-size:clamp(56px,10vw,128px);line-height:1.02;margin:14px 0 18px}
 .soon-hero .release-sub{margin:0 auto;font-size:clamp(17px,1.6vw,22px)}
+.countdown{margin-top:26px}
+/* one clear pane of glass: blur of the hills behind, a bright rim that catches the light at the top and bottom */
+.countdown-grid{display:inline-grid;grid-template-columns:repeat(4,clamp(70px,8vw,96px));padding:clamp(10px,1.1vw,14px) clamp(6px,.8vw,12px);border-radius:999px;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 18px rgba(255,255,255,.08),0 16px 36px -18px rgba(20,6,6,.6)}
+.countdown-grid[hidden]{display:none}
+.countdown-grid span{display:grid;gap:1px}
+.countdown-grid span+span{border-left:1px solid rgba(255,255,255,.18)}
+.countdown-grid b{font-size:clamp(24px,2.8vw,34px);line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(30,10,10,.35)}
+.countdown-grid small{font-size:clamp(10.5px,.9vw,12px);font-weight:500;color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(30,10,10,.45)}
+.countdown-done{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:800;color:#fff}
 @media (max-width:700px){.soon-hero{background-position:center bottom,74% bottom}}
-@media (max-height:640px){.soon-hero{padding-top:96px}.soon-hero .scroll-cue{margin-top:16px}}
+@media (max-height:640px){.soon-hero{padding-top:96px}.soon-hero .scroll-cue{margin-top:16px}.countdown{margin-top:14px}.countdown-grid{padding-block:7px}}
 </style>
 
     <section id="features" class="features-section" aria-labelledby="demo-heading">
@@ -2833,7 +2866,8 @@
         "nav-overview": "Overview",
         "nav-features": "Features",
       "update-kicker": "COMING SOON",
-      "update-summary": "We're working on the next Grump. Check back soon.",
+      "update-summary": "The next Grump arrives on December 25, 2026.",
+      "count-d": "days", "count-h": "hours", "count-m": "minutes", "count-s": "seconds", "count-done": "It's Grump 2.0 time!",
       "update-download": "Get Grump",
         "nav-whats-new": "What's new",
         "nav-wallpapers": "Wallpapers",
@@ -2976,7 +3010,8 @@
         "nav-overview": "Ringkasan",
         "nav-features": "Fitur",
       "update-kicker": "SEGERA HADIR",
-      "update-summary": "Grump berikutnya lagi kami kerjakan. Tunggu, ya!",
+      "update-summary": "Grump berikutnya datang 25 Desember 2026.",
+      "count-d": "hari", "count-h": "jam", "count-m": "menit", "count-s": "detik", "count-done": "Grump 2.0 sudah waktunya!",
       "update-download": "Unduh Grump",
         "nav-whats-new": "Yang baru",
         "nav-wallpapers": "Wallpaper",
