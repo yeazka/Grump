@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,14 +17,26 @@
     h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:1;letter-spacing:-.055em;margin:0 0 18px}
     h2{font-size:1.2rem;margin:44px 0 10px}p,li{color:#b9b9b9}strong{color:#f5f5f5}ul{padding-left:20px}
     .meta{color:#777;margin-bottom:52px}.lang{border-top:1px solid #242424;margin-top:64px;padding-top:64px}
-  h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif}</style>
+  h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
+    .brand{display:flex;align-items:center;gap:10px;color:#f5f5f5;text-decoration:none;font-weight:700;font-size:14px}
+    .brand:hover{color:#f5f5f5}.brand img{border-radius:9px;display:block}
+    .langs{display:flex;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+    .langs button{border:0;border-radius:999px;padding:7px 14px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .langs button[aria-pressed="true"]{background:#f57a12;color:#1d0c00}
+    .langs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    [data-l="en"]{display:none}html[data-shown="en"] [data-l="en"]{display:revert}html[data-shown="en"] [data-l="id"]{display:none}</style>
 </head>
 <body>
 <!-- DRAFT: written from what Grump does today. The owner reads and changes it before it is published; it is not legal advice. -->
 <main>
-  <a class="back" href="index.html">← Back to Grump</a>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/grump-logo.jpg" alt="" width="34" height="34"><span data-l="en">Back to Grump</span><span data-l="id">Kembali ke Grump</span></a>
+    <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="id" aria-pressed="true">ID</button></div>
+  </header>
+  <section data-l="en" lang="en">
   <h1>The terms, in plain words.</h1>
-  <p class="meta">Grump Notch terms. Updated December 12, 2026.</p>
+  <p class="meta">Grump Notch terms. Updated December 14, 2026.</p>
 
   <h2>Using Grump</h2>
   <p>Grump is free to use. It is provided as it is, without a warranty, and it is made by one person. We do our best to keep it working, and we may change or remove features as the app grows.</p>
@@ -36,40 +48,60 @@
   <p>Weather, lyrics, prayer times, updates and similar features rely on services run by others. They can change or stop working, and their own terms and privacy policies apply to them.</p>
 
   <h2>Anonymous diagnostics</h2>
-  <p>By pressing Next on the first page of the welcome screen, you agree to these terms and to the <a href="privacy.html">privacy policy</a>, including anonymous diagnostics that help us fix bugs. You can turn the reports off at any time in Preferences.</p>
+  <p>By pressing Next on the first page of the welcome screen, or by sliding to agree on the terms screen, you agree to these terms and to the <a href="privacy.html">privacy policy</a>, including anonymous diagnostics that help us fix bugs. You can turn the reports off at any time in Preferences.</p>
 
   <h2>Buying Pro or Ultra, and refunds</h2>
   <p>Pro and Ultra are bought once and cannot be refunded, so try Free or the free month of Ultra before you buy. If you pay twice for the same order, or your payment goes through but the plan does not turn on and we cannot fix it, we refund you. Send your order number to <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>. This does not limit any consumer rights you have under the law.</p>
 
   <h2>Changes</h2>
-  <p>We may update these terms. The date at the top shows the latest version, and Grump may show the welcome screen again when something important changes.</p>
+  <p>We may update these terms. The date at the top shows the latest version, and Grump may show the welcome screen or the terms screen again when something important changes.</p>
 
   <p>Questions can be sent to <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>.</p>
+  </section>
 
-  <section class="lang" lang="id">
-    <h1>Syarat, dengan bahasa biasa.</h1>
-    <p class="meta">Syarat Grump Notch. Diperbarui 12 Desember 2026.</p>
+  <section data-l="id" lang="id">
+    <h1>Syarat pakai Grump, bahasa santai aja.</h1>
+    <p class="meta">Syarat Grump Notch. Diperbarui 14 Desember 2026.</p>
 
-    <h2>Memakai Grump</h2>
-    <p>Grump gratis dipakai. Aplikasi ini diberikan apa adanya, tanpa garansi, dan dibuat oleh satu orang. Kami berusaha menjaganya tetap berjalan, dan fitur bisa berubah atau dihapus seiring aplikasi berkembang.</p>
+    <h2>Soal pakai Grump</h2>
+    <p>Grump bisa kamu pakai gratis. Grump dibuat oleh satu orang, jadi kami berikan apa adanya, tanpa garansi. Kami usahakan selalu jalan dengan baik. Seiring Grump berkembang, ada fitur yang bisa berubah atau hilang.</p>
 
-    <h2>Isi milikmu</h2>
-    <p>Catatan, tugas, pengingat, riwayat clipboard, dan file-mu tetap ada di PC-mu. Tidak ada yang kamu buat di Grump yang diunggah ke kami. <a href="privacy.html">Kebijakan privasi</a> menjelaskan layanan online yang dihubungi Grump dan apa yang dikirim.</p>
+    <h2>Punyamu tetap punyamu</h2>
+    <p>Catatan, tugas, pengingat, riwayat clipboard, dan file-mu tetap di PC-mu. Apa pun yang kamu buat di Grump tidak kami unggah. Layanan online apa saja yang dihubungi Grump, dan data apa yang dikirim, ada di <a href="privacy.html">kebijakan privasi</a>.</p>
 
-    <h2>Layanan pihak ketiga</h2>
-    <p>Cuaca, lirik, jadwal sholat, pembaruan, dan fitur serupa memakai layanan yang dijalankan pihak lain. Layanan itu bisa berubah atau berhenti bekerja, dan syarat serta kebijakan privasi mereka berlaku untuk layanan tersebut.</p>
+    <h2>Layanan dari pihak lain</h2>
+    <p>Cuaca, lirik, jadwal sholat, update, dan fitur sejenisnya numpang di layanan milik pihak lain. Layanan itu bisa berubah atau mati kapan saja, dan syarat serta kebijakan privasi mereka juga berlaku.</p>
 
-    <h2>Diagnostik anonim</h2>
-    <p>Dengan menekan Lanjut di halaman pertama layar welcome, kamu menyetujui syarat ini dan <a href="privacy.html">kebijakan privasi</a>, termasuk diagnostik anonim yang membantu kami memperbaiki bug. Laporan itu bisa kamu matikan kapan saja di Preferences.</p>
+    <h2>Laporan diagnostik (anonim)</h2>
+    <p>Waktu kamu klik Lanjut di halaman pertama layar welcome, atau geser untuk setuju di layar syarat, artinya kamu setuju dengan syarat ini dan <a href="privacy.html">kebijakan privasi</a> kami. Termasuk laporan diagnostik anonim yang bantu kami membereskan bug. Kapan pun mau, laporan itu bisa kamu matikan di Preferences.</p>
 
-    <h2>Membeli Pro atau Ultra, dan pengembalian dana</h2>
-    <p>Pro dan Ultra dibeli sekali dan tidak bisa dikembalikan dananya, jadi coba dulu Free atau Ultra gratis sebulan sebelum membeli, ya. Kalau kamu membayar dua kali untuk pesanan yang sama, atau pembayaranmu berhasil tapi paketnya tidak menyala dan kami tidak bisa memperbaikinya, kami kembalikan dananya. Kirim nomor pesananmu ke <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>. Ketentuan ini tidak membatasi hak konsumen yang kamu punya menurut hukum.</p>
+    <h2>Beli Pro atau Ultra, dan soal refund</h2>
+    <p>Pro dan Ultra cukup dibeli sekali, dan uangnya tidak bisa diminta kembali. Jadi coba dulu versi Free atau Ultra gratis sebulan sebelum beli, ya. Uangmu kami kembalikan kalau kamu kebayar dua kali untuk pesanan yang sama, atau pembayaranmu masuk tapi paketnya tidak aktif dan kami tidak bisa membereskannya. Tinggal kirim nomor pesananmu ke <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>. Hak kamu sebagai konsumen menurut hukum tetap berlaku.</p>
 
-    <h2>Perubahan</h2>
-    <p>Syarat ini bisa kami perbarui. Tanggal di bagian atas menunjukkan versi terbaru, dan Grump bisa menampilkan layar welcome lagi saat ada perubahan penting.</p>
+    <h2>Kalau syaratnya berubah</h2>
+    <p>Syarat ini sewaktu-waktu bisa kami ubah. Tanggal di atas menunjukkan versi terbarunya. Kalau ada perubahan penting, Grump bisa menampilkan layar welcome atau layar syarat lagi.</p>
 
-    <p>Pertanyaan bisa dikirim ke <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>.</p>
+    <p>Ada yang mau ditanyakan? Kirim ke <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>.</p>
   </section>
 </main>
+<script>
+(function () {
+  // As on plans.html: Indonesian unless the address asks for English (?lang=en), and links to the other pages keep the choice.
+  var titles = {en: 'Terms | Grump Notch', id: 'Syarat | Grump Notch'};
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute('data-shown', lang);
+    document.title = titles[lang];
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    document.querySelectorAll('a[href^="index.html"], a[href^="terms.html"], a[href^="privacy.html"]').forEach(function (a) {
+      var parts = a.getAttribute('href').split('#'), page = parts[0].split('?')[0];
+      var query = page === 'index.html' ? (lang === 'id' ? '?lang=id' : '') : (lang === 'en' ? '?lang=en' : '');
+      a.setAttribute('href', page + query + (parts[1] ? '#' + parts[1] : ''));
+    });
+  }
+  document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  setLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'id');
+})();
+</script>
 </body>
 </html>

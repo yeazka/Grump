@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,13 +17,25 @@
     h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:1;letter-spacing:-.055em;margin:0 0 18px}
     h2{font-size:1.2rem;margin:44px 0 10px}p,li{color:#b9b9b9}strong{color:#f5f5f5}ul{padding-left:20px}
     .meta{color:#777;margin-bottom:52px}.lang{border-top:1px solid #242424;margin-top:64px;padding-top:64px}
-  h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif}</style>
+  h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
+    .brand{display:flex;align-items:center;gap:10px;color:#f5f5f5;text-decoration:none;font-weight:700;font-size:14px}
+    .brand:hover{color:#f5f5f5}.brand img{border-radius:9px;display:block}
+    .langs{display:flex;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+    .langs button{border:0;border-radius:999px;padding:7px 14px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .langs button[aria-pressed="true"]{background:#f57a12;color:#1d0c00}
+    .langs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    [data-l="en"]{display:none}html[data-shown="en"] [data-l="en"]{display:revert}html[data-shown="en"] [data-l="id"]{display:none}</style>
 </head>
 <body>
 <main>
-  <a class="back" href="index.html">← Back to Grump</a>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="assets/grump-logo.jpg" alt="" width="34" height="34"><span data-l="en">Back to Grump</span><span data-l="id">Kembali ke Grump</span></a>
+    <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="id" aria-pressed="true">ID</button></div>
+  </header>
+  <section data-l="en" lang="en">
   <h1>Privacy, without the vague stuff.</h1>
-  <p class="meta">Grump Notch privacy policy. Updated December 12, 2026.</p>
+  <p class="meta">Grump Notch privacy policy. Updated December 14, 2026.</p>
 
   <h2>What stays on your PC</h2>
   <p>Grump stores preferences, timers, notes, tasks, reminders, and stashed-file references on your device. Clipboard history is off by default. When you enable it, recent clipboard items stay in local memory and pinned clipboard images are stored locally. Grump does not upload this content to us.</p>
@@ -38,7 +50,7 @@
   <p>Those providers receive ordinary network information, including your IP address, when your device contacts them. Their own privacy policies govern their handling of that information.</p>
 
   <h2>Anonymous diagnostics</h2>
-  <p>When you press Next on the first page of the welcome screen, you agree to Grump's <a href="terms.html">Terms</a> and this privacy policy, including anonymous diagnostics. Grump then sends a report when it closes unexpectedly, and when you press Send report in Preferences. A report may include Grump's version, Windows and Electron versions, display dimensions, feature-state flags, process memory measurements, crash status, and sanitized technical events. Those events can name the apps you click in the Dock, and the app in front while the optional FPS counter runs. Reports go through our Cloudflare Worker to a private Discord channel used for support. The Worker also keeps the latest reports for up to 30 days (at most 300) so we can look into a problem, then deletes them. They do not include notes, tasks, clipboard content, screenshots, filenames, song titles, lyrics, Wi-Fi names, Bluetooth device names, precise location, or any identifier taken from your hardware or account. From Grump 1.2.5, each report carries a random debug code that Grump makes once on your computer, so the reports from one computer can be found together when you share the code with us. You can replace it with a new one in Preferences at any time. File paths, email addresses and your Windows user name are removed before sending. Your network address is used transiently for rate limiting and is not included in the report. You can preview a report before sending it, turn sharing off at any time, open the local log folder, or delete local diagnostic logs in Preferences.</p>
+  <p>When you press Next on the first page of the welcome screen, or slide to agree on the terms screen, you agree to Grump's <a href="terms.html">Terms</a> and this privacy policy, including anonymous diagnostics. Grump then sends a report when it closes unexpectedly, and when you press Send report in Preferences. A report may include Grump's version, Windows and Electron versions, display dimensions, feature-state flags, process memory measurements, crash status, and sanitized technical events. Those events can name the apps you click in the Dock, and the app in front while the optional FPS counter runs. Reports go through our Cloudflare Worker to a private Discord channel used for support. The Worker also keeps the latest reports for up to 30 days (at most 300) so we can look into a problem, then deletes them. They do not include notes, tasks, clipboard content, screenshots, filenames, song titles, lyrics, Wi-Fi names, Bluetooth device names, precise location, or any identifier taken from your hardware or account. From Grump 1.2.5, each report carries a random debug code that Grump makes once on your computer, so the reports from one computer can be found together when you share the code with us. You can replace it with a new one in Preferences at any time. File paths, email addresses and your Windows user name are removed before sending. Your network address is used transiently for rate limiting and is not included in the report. You can preview a report before sending it, turn sharing off at any time, open the local log folder, or delete local diagnostic logs in Preferences.</p>
 
   <h2>Grump account (optional)</h2>
   <p>You can use Grump without signing in. From Grump 1.2.9 you can sign in with Google. We then store your email address, when you first signed in and were last active, when you claimed Ultra or started a trial, and the Grump version you claimed with. We use this to give your plan to your email. We never receive your Google password, your contacts, or anything else in your Google account. Sign-in goes through Google, and your account is kept on our Cloudflare Worker.</p>
@@ -63,50 +75,74 @@
 
   <h2>Contact</h2>
   <p>Questions about this policy can be sent to <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>.</p>
+  </section>
 
-  <section class="lang" lang="id">
-    <h1>Privasi, tanpa kalimat ngambang.</h1>
-    <p class="meta">Kebijakan privasi Grump Notch. Diperbarui 12 Desember 2026.</p>
+  <section data-l="id" lang="id">
+    <h1>Privasi, dijelaskan apa adanya.</h1>
+    <p class="meta">Kebijakan privasi Grump Notch. Diperbarui 14 Desember 2026.</p>
 
-    <h2>Data yang tetap ada di PC kamu</h2>
-    <p>Grump menyimpan preferensi, timer, catatan, tugas, pengingat, dan referensi file Stash di perangkatmu. Riwayat clipboard mati secara default. Kalau kamu mengaktifkannya, clipboard terbaru disimpan di memori lokal dan gambar yang di-pin disimpan secara lokal. Grump tidak mengunggah isi tersebut kepada kami.</p>
+    <h2>Yang tetap di PC-mu</h2>
+    <p>Pengaturan, timer, catatan, tugas, pengingat, dan daftar file di Stash disimpan di perangkatmu. Riwayat clipboard awalnya mati. Kalau kamu nyalakan, isi clipboard terbaru disimpan sementara di memori, dan gambar yang kamu pin disimpan di PC-mu. Semua itu tidak kami unggah.</p>
 
     <h2>Layanan online yang dipakai Grump</h2>
     <ul>
-      <li><strong>Cuaca:</strong> Grump mengirim koordinat kota pilihanmu ke MET Norway untuk mengambil data cuaca terkini.</li>
-      <li><strong>Lokasi jadwal sholat otomatis:</strong> saat diaktifkan, Grump meminta perkiraan kota dan koordinat dari IPWho atau GeoJS. Lokasi atau kota pilihan tersebut lalu dikirim ke AlAdhan untuk mengambil jadwal sholat.</li>
-      <li><strong>Lirik:</strong> Grump mengirim judul lagu dan nama artis yang sedang diputar ke LRCLIB atau Lyrics.ovh untuk mencari lirik yang tersedia.</li>
-      <li><strong>Pembaruan:</strong> versi setup memeriksa GitHub Releases untuk update Grump. Build Microsoft Store menerima update melalui Store.</li>
+      <li><strong>Cuaca:</strong> Grump mengirim koordinat kota pilihanmu ke MET Norway untuk minta info cuaca.</li>
+      <li><strong>Lokasi sholat otomatis:</strong> kalau kamu nyalakan, Grump minta perkiraan kota dan koordinat ke IPWho atau GeoJS. Lokasi atau kota pilihanmu lalu dikirim ke AlAdhan untuk dapat jadwalnya.</li>
+      <li><strong>Lirik:</strong> Grump mengirim judul lagu dan nama penyanyinya ke LRCLIB atau Lyrics.ovh untuk cari liriknya.</li>
+      <li><strong>Update:</strong> versi installer mengecek update di GitHub Releases. Versi Microsoft Store diperbarui lewat Store.</li>
     </ul>
-    <p>Penyedia tersebut menerima informasi jaringan biasa, termasuk alamat IP, saat perangkatmu menghubungi layanan mereka. Pemrosesan informasi itu mengikuti kebijakan privasi masing-masing penyedia.</p>
+    <p>Waktu perangkatmu menghubungi mereka, layanan itu menerima info jaringan yang biasa, termasuk alamat IP. Cara mereka mengolahnya diatur kebijakan privasi masing-masing.</p>
 
-    <h2>Diagnostik anonim</h2>
-    <p>Saat kamu menekan Lanjut di halaman pertama layar welcome, kamu menyetujui <a href="terms.html">Syarat &amp; Ketentuan</a> Grump dan kebijakan privasi ini, termasuk diagnostik anonim. Grump lalu mengirim laporan saat Grump tertutup tidak wajar, dan saat kamu menekan Kirim laporan di Preferences. Laporan dapat berisi versi aplikasi, versi Windows dan Electron, ukuran layar, status fitur, penggunaan memori proses, status crash, dan kejadian teknis yang sudah dibersihkan. Kejadian itu bisa menyebut nama aplikasi yang kamu klik di Dock, dan aplikasi yang sedang di depan saat penghitung FPS (opsional) berjalan. Laporan dikirim lewat Cloudflare Worker kami ke channel Discord privat untuk dukungan. Worker juga menyimpan laporan terbaru paling lama 30 hari (maksimal 300 laporan) supaya kami bisa menyelidiki masalah, lalu menghapusnya. Laporan tidak menyertakan catatan, tugas, isi clipboard, screenshot, nama file, judul lagu, lirik, nama Wi-Fi, nama perangkat Bluetooth, lokasi presisi, atau ID apa pun yang diambil dari hardware atau akunmu. Mulai Grump 1.2.5, setiap laporan membawa kode debug acak yang dibuat Grump sekali di komputermu, supaya laporan dari satu komputer bisa kami temukan bersama saat kamu membagikan kodenya ke kami. Kamu bisa menggantinya dengan kode baru lewat Preferences kapan saja. Jalur file, alamat email, dan nama pengguna Windows dihapus sebelum dikirim. Alamat jaringan hanya diproses sementara untuk rate limit dan tidak dimasukkan ke laporan. Kamu bisa melihat data sebelum dikirim, mematikan berbagi kapan saja, membuka folder log lokal, atau menghapus log diagnostik lokal lewat Preferences.</p>
+    <h2>Laporan diagnostik (anonim)</h2>
+    <p>Waktu kamu klik Lanjut di halaman pertama layar welcome, atau geser untuk setuju di layar syarat, artinya kamu setuju dengan <a href="terms.html">Syarat &amp; Ketentuan</a> dan kebijakan privasi ini, termasuk laporan diagnostik anonim. Grump mengirim laporan kalau tertutup secara tidak wajar, atau waktu kamu klik Kirim laporan di Preferences.</p>
+    <p><strong>Isinya:</strong> versi Grump, Windows, dan Electron, ukuran layar, fitur yang menyala, pemakaian memori, status crash, dan catatan teknis yang sudah dibersihkan. Catatan itu bisa menyebut nama aplikasi yang kamu klik di Dock, dan aplikasi yang lagi di depan kalau penghitung FPS (opsional) menyala.</p>
+    <p><strong>Yang tidak ikut:</strong> catatan, tugas, isi clipboard, screenshot, nama file, judul lagu, lirik, nama Wi-Fi, nama perangkat Bluetooth, lokasi persis, atau ID apa pun dari hardware atau akunmu. Jalur file, alamat email, dan nama pengguna Windows dihapus sebelum dikirim.</p>
+    <p><strong>Ke mana perginya:</strong> lewat Cloudflare Worker kami ke channel Discord privat untuk bantu pengguna. Laporan terbaru juga disimpan paling lama 30 hari (maksimal 300 laporan) supaya masalahnya bisa kami telusuri, lalu dihapus. Alamat jaringanmu cuma dipakai sebentar untuk membatasi spam, tidak masuk ke laporan.</p>
+    <p>Mulai Grump 1.2.5, tiap laporan membawa kode debug acak yang dibuat sekali di komputermu. Kalau kodenya kamu kasih ke kami, semua laporan dari komputer itu bisa kami temukan. Kode itu bisa kamu ganti kapan saja di Preferences. Di sana kamu juga bisa melihat isi laporan sebelum dikirim, mematikan pengiriman, membuka folder log, atau menghapus log di PC-mu.</p>
 
     <h2>Akun Grump (opsional)</h2>
-    <p>Kamu bisa memakai Grump tanpa login. Mulai Grump 1.2.9 kamu bisa login dengan Google. Kalau kamu login, kami menyimpan alamat email-mu, kapan kamu pertama login dan terakhir aktif, kapan kamu klaim Ultra atau memulai masa coba, dan versi Grump saat kamu klaim. Kami memakainya untuk memberikan paketmu ke email-mu. Kami tidak menerima kata sandi Google-mu, kontakmu, atau isi akun Google-mu yang lain. Login dilakukan lewat Google, dan akunmu disimpan di Cloudflare Worker kami.</p>
-    <p>Mau datamu dihapus? Kirim email ke alamat di bagian Kontak, ya! Kalau dihapus, klaim Ultra-mu ikut hilang.</p>
+    <p>Grump bisa dipakai tanpa login. Mulai versi 1.2.9, kamu bisa login pakai Google. Kalau login, kami menyimpan alamat email-mu, kapan pertama kali login dan terakhir aktif, kapan kamu klaim Ultra atau mulai masa coba, dan versi Grump waktu kamu klaim. Gunanya supaya paketmu bisa dipasang ke email-mu. Kata sandi Google, kontak, dan isi akun Google-mu yang lain tidak kami terima. Loginnya lewat Google, dan akunmu disimpan di Cloudflare Worker kami.</p>
+    <p>Mau datamu dihapus? Kirim email ke alamat di bagian Kontak. Klaim Ultra-mu ikut terhapus, ya.</p>
 
     <h2>Beta tester (Grump 2.0)</h2>
-    <p>Kalau kami mengundang kamu mencoba beta Grump 2.0 dan kamu memasangnya, beta itu menanyakan beta terbaru ke server kami dan memperbarui dirinya sendiri. Selama diagnostik menyala, sekitar tiap 15 menit ia juga mengirim: versi dan nomor beta, lama menyala, apakah sesi sebelumnya tertutup tidak wajar, pemakaian memori dan objek jendela, serta debug code kamu. Data ini disimpan bersama akunmu supaya kami bisa melihat keadaan beta dan membantumu. Matikan diagnostik di Preferensi untuk menghentikan laporannya, atau minta kami menghapusnya.</p>
-    <h2>Membeli Pro atau Ultra (Grump 2.0)</h2>
-    <p>Kamu membeli paket dari dalam Grump, dengan login akun Google-mu. Pembayaran diproses Midtrans, jadi kami tidak pernah melihat atau menyimpan nomor kartu, e-wallet, atau data rekeningmu. Untuk tiap pesanan kami menyimpan nomor pesanan, paket, harga, statusnya, waktunya, dan dari mana link-nya datang (aplikasi Grump atau link lain), supaya paket bisa diberikan ke email-mu dan kami tahu link mana yang berujung pembelian. Selain itu tidak ada yang kami baca atau simpan tentangmu untuk keperluan ini. Kalau pesanan dikembalikan dananya, paketnya dicabut dari akunmu. Harga dalam Rupiah.</p>
+    <p>Kalau kami undang kamu mencoba beta Grump 2.0 dan kamu memasangnya, beta itu akan mengecek versi beta terbaru ke server kami dan memperbarui dirinya sendiri. Selama diagnostik menyala, kira-kira tiap 15 menit ia juga mengirim versi dan nomor beta, sudah berapa lama menyala, apakah sebelumnya tertutup tidak wajar, pemakaian memori dan jendela, serta kode debug-mu. Data ini disimpan bersama akunmu supaya kami bisa memantau beta dan membantumu. Mau berhenti mengirim? Matikan diagnostik di Preferences. Kamu juga bisa minta datanya dihapus.</p>
+    <h2>Beli Pro atau Ultra (Grump 2.0)</h2>
+    <p>Paket dibeli dari dalam Grump, sambil login pakai akun Google-mu. Pembayarannya diurus Midtrans, jadi nomor kartu, e-wallet, dan data rekeningmu tidak pernah kami lihat atau simpan. Untuk tiap pesanan kami menyimpan nomor pesanan, paket, harga, status, waktu, dan asal link-nya (dari aplikasi Grump atau link lain). Gunanya supaya paket masuk ke email-mu dan kami tahu link mana yang berujung pembelian. Selain itu tidak ada yang kami baca atau simpan. Kalau uang pesanan dikembalikan, paketnya dicabut dari akunmu. Harganya dalam Rupiah.</p>
 
-    <h2>Penghitung pencetan (Grump 2.0)</h2>
-    <p>Grump 2.0 bisa menghitung berapa kali tombol keyboard, tombol mouse, atau tombol gamepad ditekan, untuk mengisi bar level. Yang dihitung hanya jumlahnya. Grump tidak mencatat tombol apa yang kamu tekan, dan tidak bisa tahu apa yang kamu ketik. Angkanya tetap di PC-mu dan tidak pernah dikirim ke kami. Kamu bisa mematikannya di Preferences.</p>
+    <h2>Penghitung tekanan tombol (Grump 2.0)</h2>
+    <p>Grump 2.0 bisa menghitung berapa kali tombol keyboard, mouse, atau gamepad ditekan, untuk mengisi bar level. Yang dihitung cuma jumlahnya. Tombol apa yang kamu tekan tidak dicatat, jadi apa yang kamu ketik tidak bisa diketahui. Angkanya tinggal di PC-mu dan tidak pernah dikirim. Kalau tidak mau, matikan di Preferences.</p>
 
     <h2>Hitungan pengguna (anonim)</h2>
-    <p>Supaya kami tahu berapa orang yang memakai Grump, mulai versi 1.2.9 Grump mengirim ini sekali sehari: nomor acak yang dibuat di komputermu, versi Grump, dan jenis sistem (Windows, Mac, atau Linux). Nomor itu tidak terhubung ke nama atau email-mu. Grump yang diam selama 90 hari dikeluarkan dari hitungan. Dengan memakai Grump, kamu setuju dengan pengiriman ini.</p>
+    <p>Supaya kami tahu berapa orang yang memakai Grump, mulai versi 1.2.9 sekali sehari Grump mengirim nomor acak yang dibuat di komputermu, versi Grump, dan jenis sistemnya (Windows, Mac, atau Linux). Nomor itu tidak nyambung ke nama atau email-mu. Grump yang tidak terdengar selama 90 hari tidak dihitung lagi. Dengan memakai Grump, kamu setuju dengan pengiriman ini.</p>
 
     <h2>Yang tidak kami pasang</h2>
-    <p>Grump tidak memiliki SDK iklan atau analytics perilaku di dalam aplikasi. Satu-satunya yang kami catat soal jalan menuju pembelian adalah link mana yang dipakai pesanan (lihat "Membeli Pro atau Ultra"). Kami tidak menjual data pribadi.</p>
+    <p>Di dalam Grump tidak ada SDK iklan atau pelacak perilaku. Soal pembelian, yang kami catat cuma link mana yang dipakai pesanan (lihat "Beli Pro atau Ultra"). Data pribadimu tidak kami jual.</p>
 
-    <h2>Kontrol ada di tanganmu</h2>
-    <p>Kamu bisa mematikan cuaca, lokasi jadwal sholat otomatis, pengingat, dan riwayat clipboard dari Preferences. Mematikan riwayat clipboard akan membersihkan riwayat terbaru dari memori. Catatan, tugas, pin, dan data lokal lain bisa dihapus lewat Grump atau pengaturan aplikasi Windows.</p>
+    <h2>Kamu yang pegang kendali</h2>
+    <p>Cuaca, lokasi sholat otomatis, pengingat, dan riwayat clipboard bisa kamu matikan di Preferences. Kalau riwayat clipboard dimatikan, riwayat di memori ikut dibersihkan. Catatan, tugas, pin, dan data lain di PC bisa kamu hapus lewat Grump atau pengaturan aplikasi Windows.</p>
 
     <h2>Kontak</h2>
-    <p>Pertanyaan soal kebijakan ini bisa dikirim ke <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>.</p>
+    <p>Ada pertanyaan soal kebijakan ini? Kirim ke <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>.</p>
   </section>
 </main>
+<script>
+(function () {
+  // As on plans.html: Indonesian unless the address asks for English (?lang=en), and links to the other pages keep the choice.
+  var titles = {en: 'Privacy Policy | Grump Notch', id: 'Kebijakan Privasi | Grump Notch'};
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute('data-shown', lang);
+    document.title = titles[lang];
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    document.querySelectorAll('a[href^="index.html"], a[href^="terms.html"], a[href^="privacy.html"]').forEach(function (a) {
+      var parts = a.getAttribute('href').split('#'), page = parts[0].split('?')[0];
+      var query = page === 'index.html' ? (lang === 'id' ? '?lang=id' : '') : (lang === 'en' ? '?lang=en' : '');
+      a.setAttribute('href', page + query + (parts[1] ? '#' + parts[1] : ''));
+    });
+  }
+  document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  setLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'id');
+})();
+</script>
 </body>
 </html>
