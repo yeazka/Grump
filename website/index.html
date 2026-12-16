@@ -2339,10 +2339,11 @@
     </section>
 
     <style>
-    /* The MacBook wallpaper from the wallpapers section. It is dimmed behind the words so white text stays easy to read. */
+    /* The Meadow Lookout wallpaper from the wallpapers section. It is dimmed behind the words so white text stays easy to read. */
     #overview.hero-section{background:
-      radial-gradient(ellipse 54% 50% at 50% 48%,rgba(8,4,2,.72) 0%,rgba(8,4,2,.56) 48%,rgba(8,4,2,0) 100%),
-      url(assets/wallpapers/grump-amber-glow-bg.webp) center/cover #0b0704;}
+      linear-gradient(180deg,rgba(3,12,9,0) 52%,rgba(3,12,9,.5) 88%),
+      radial-gradient(ellipse 54% 50% at 50% 48%,rgba(3,12,9,.74) 0%,rgba(3,12,9,.52) 50%,rgba(3,12,9,.12) 100%),
+      url(assets/wallpapers/grump-meadow-lookout-bg.webp) center/cover #0b0704;}
     #overview::before,#overview::after{content:"";position:absolute;left:0;right:0;height:200px;z-index:0;pointer-events:none}
     #overview::before{top:-1px;background:linear-gradient(180deg,#0b0704 0%,rgba(11,7,4,.82) 20%,rgba(11,7,4,.45) 48%,rgba(11,7,4,.14) 76%,rgba(11,7,4,0) 100%)}
     #overview::after{bottom:-1px;background:linear-gradient(0deg,#0b0704 0%,rgba(11,7,4,.82) 20%,rgba(11,7,4,.45) 48%,rgba(11,7,4,.14) 76%,rgba(11,7,4,0) 100%)}
@@ -2352,7 +2353,7 @@
     #overview .hero-kicker,#overview .hero-tagline{color:#f1dcc0;opacity:1}
     #overview .hero-lead,#overview .hero-lead .word{color:#f4eee8}
     /* On a phone the words span the whole width, so the whole picture is dimmed evenly. */
-    @media (max-width:700px){#overview.hero-section{background:linear-gradient(rgba(8,4,2,.56),rgba(8,4,2,.56)),url(assets/wallpapers/grump-amber-glow-bg.webp) center/cover #0b0704}}
+    @media (max-width:700px){#overview.hero-section{background:linear-gradient(rgba(3,12,9,.6),rgba(3,12,9,.6)),url(assets/wallpapers/grump-meadow-lookout-bg.webp) center/cover #0b0704}}
     </style>
     <section id="overview" class="hero-section" aria-labelledby="hero-heading">
       <svg class="hero-grid" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
