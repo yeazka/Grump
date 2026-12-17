@@ -1263,7 +1263,7 @@
     /* Responsive Breakpoints */
     @media (max-width: 1024px) {
       .interactive-split {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);   /* not 1fr: the 1100px laptop would stretch the column and push the panel off the screen */
         gap: 32px;
       }
 
@@ -2275,6 +2275,47 @@
 .countdown-grid small{font-size:clamp(10.5px,.9vw,12px);font-weight:500;color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(30,10,10,.45)}
 .countdown-done{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:800;color:#fff}
 @media (max-width:700px){.soon-hero{background-position:center bottom,74% bottom}}
+/* Tablet band (641 to 1060 px): the full nav, language switch and GitHub link need about 1000 px, so they fold into the same menu button as on a phone */
+@media (min-width:641px) and (max-width:1060px){
+  .header-inner{gap:8px}
+  .header-right{gap:8px;min-width:0}
+  .brand-link{margin-right:auto}
+  .main-nav{position:absolute;top:64px;right:24px;left:auto;width:min(340px,calc(100% - 48px));display:none;grid-template-columns:1fr;padding:8px;background:rgba(14,10,8,.96);border:1px solid rgba(255,255,255,.13);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.48);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+  .site-header.menu-open .main-nav{display:grid}
+  .nav-link{justify-content:flex-start;padding:0 14px;font-size:14px}
+  .mobile-github-link{display:inline-flex}
+  .mobile-menu-toggle{display:inline-flex}
+  .github-link{display:none}
+}
+/* Demo on a phone: the screen stays pinned under the header while the buttons scroll beneath it, so a tap and its result are always on screen together */
+@media (max-width:640px),(min-width:641px) and (max-width:1024px) and (min-height:900px){
+  .interactive-split{display:flex;flex-direction:column;gap:0}
+  .laptop-stage{position:sticky;top:60px;z-index:20;order:-1;margin-bottom:18px;background:var(--bg);box-shadow:0 14px 18px -8px var(--bg)}
+}
+@media (max-width:640px){
+  .laptop-stage{min-height:300px}
+  .laptop{height:300px}
+}
+/* Phone pass: every tap target at least 44 px, nothing under 12 px, and no one-word last line under the countdown */
+.soon-hero .release-sub{text-wrap:balance}
+@media (max-width:700px),(pointer:coarse){
+  .lang-btn{min-width:44px}
+  .lang-btn::after{content:"";position:absolute;inset:-4px 0}
+  .wp-dl{min-height:44px;display:inline-flex;align-items:center}
+  .fb-type-chip{min-height:44px}
+  .faq-links{gap:0 22px}
+  .faq-links a{display:inline-block;padding-block:12px}
+  .hwf-top{font-size:12px}
+  .hwf-col a{display:inline-block;padding:13px 0;background-position:0 calc(100% - 13px)}
+  .hwf-up{display:inline-block;padding:14px 6px;margin-inline:-6px;font-size:12px;background-position:0 calc(100% - 14px)}
+  .hwf-col:last-of-type{grid-column:1/-1}
+  .hwf-col:last-of-type ul{columns:2;column-gap:16px}
+  .hwf-col:last-of-type li{break-inside:avoid}
+  a[href^="plans.html"]{min-height:44px;display:inline-flex;align-items:center}
+  .countdown-grid small{font-size:11.5px}
+  .panel-group-label,span.faq-eyebrow,.hero-kicker,.hero-tagline{font-size:12px}
+  .hero-kicker .word,.hero-kicker b{font-size:12px}
+}
 @media (max-height:640px){.soon-hero{padding-top:96px}.soon-hero .scroll-cue{margin-top:16px}.countdown{margin-top:14px}.countdown-grid{padding-block:7px}}
 </style>
 
@@ -2369,7 +2410,7 @@
                   <iframe
                     id="grump-dock-frame"
                     class="grump-dock-iframe"
-                    src="grump-app/dock-demo.html?v=20261210-exact4"
+                    src="grump-app/dock-demo.html?v=20261217-cover"
                     title="Interactive Grump Dock preview"
                     allowtransparency="true"
                     loading="lazy"
@@ -3204,7 +3245,7 @@
       en: {
         anchored: "Anchored mode: Grump merges directly into the top bezel of your screen like a native MacBook notch.",
         island: "Floating mode: Grump detaches from the top bezel and floats as a sleek rounded floating notch.",
-        berserk: "Grump Eyes: the glowing orange face Move your cursor close and watch the pupils follow it.",
+        berserk: "Grump Eyes: the glowing orange face. Move your cursor close and watch the pupils follow it.",
         whatsapp: "A compact two-line WhatsApp Web preview with adaptive width and the same green beam treatment as media.",
         "compact-music": "The current compact lyric view keeps the song and synced words in the Island, with volume and brightness shown below the lyric row.",
         music: "Full media player with reactive WebGL shader background, album art color extraction, and interactive playback controls.",
@@ -3217,7 +3258,7 @@
       id: {
         anchored: "Mode Menempel: Grump nempel menyatu sama bezel atas layar lu persis kayak notch bawaan MacBook.",
         island: "Mode Melayang: Grump lepas dari bezel atas dan melayang jadi kapsul floating notch.",
-        berserk: "Grump Eyes: wajah oranye menyala Dekatkan kursor dan lihat pupilnya mengikuti.",
+        berserk: "Grump Eyes: wajah oranye menyala. Dekatkan kursor dan lihat pupilnya mengikuti.",
         whatsapp: "Preview WhatsApp Web dua baris dengan lebar adaptif dan beam hijau yang konsisten dengan media.",
         "compact-music": "Compact Lyric terbaru menampilkan lagu dan lirik tersinkronisasi di Island, dengan volume dan kecerahan di bawah baris lirik.",
         music: "Pemutar musik lengkap dengan background WebGL shader reaktif, ekstraksi warna cover lagu, dan kontrol penuh.",

@@ -4,9 +4,14 @@
   const parentScreen = window.parent.document.getElementById('laptop-screen');
   if (parentScreen) {
     const alignWallpaper = () => {
+      // The laptop screen paints the wallpaper as "center / cover"; this frame must paint the same piece of it, or a seam and a flat strip show at the edges.
       const frame = window.frameElement;
-      document.documentElement.style.backgroundSize = `auto ${parentScreen.clientHeight}px`;
-      document.documentElement.style.backgroundPosition = `center bottom -${Math.round(parseFloat(getComputedStyle(frame).bottom))}px`;
+      const W = parentScreen.clientWidth, H = parentScreen.clientHeight;
+      const k = Math.max(W / 1672, H / 941);   // wallpaper size: 1672 x 941
+      const w = 1672 * k, h = 941 * k;
+      const s = document.documentElement.style;
+      s.backgroundSize = `${w}px ${h}px`;
+      s.backgroundPosition = `${(W - w) / 2}px ${(H - h) / 2 - frame.offsetTop}px`;
     };
     alignWallpaper();
     new ResizeObserver(alignWallpaper).observe(parentScreen);
