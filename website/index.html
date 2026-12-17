@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Grump is a Dynamic Island look-alike for Windows 10 and 11, with a Dock too. Music, synced lyrics and notifications that make your desktop cleaner. Free download.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net; frame-src 'self'; connect-src 'self' https://api.github.com https://grump-feedback.azkaatsmara456.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="theme-color" content="#0b0704">
   <script>
     /* Scroll intro switch: runs before first paint so there is no flash. No JavaScript, reduced motion, or a repeat visit in this tab means no intro. */
     (function () {
@@ -2804,6 +2803,10 @@
   .spec-row{font-size:.82rem;padding:5px 0}
   .spec-column h4{font-size:.85rem}
 }
+
+/* Touch screens: the page runs edge to edge under the iOS status bar and toolbar (no theme-color block), and the headline words fade without a blur filter (iOS drew a hard coloured bar beside a half-faded word). */
+@supports (padding:max(0px)){.header-inner{padding-top:env(safe-area-inset-top)}}
+@media (pointer:coarse){@keyframes word-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
 </style>
 
           <!-- Stage Divider -->
