@@ -2807,7 +2807,9 @@
 /* Touch screens: the page runs edge to edge under the iOS status bar and toolbar (no theme-color block), and the headline words fade without a blur filter (iOS drew a hard coloured bar beside a half-faded word). */
 @supports (padding:max(0px)){.header-inner{padding-top:env(safe-area-inset-top)}}
 @media (pointer:coarse){@keyframes word-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
-</style>
+    /* phone: the wordmark is lifted so the tail of the "p" shows (halftone-footer.js); the band grows by the same amount so the top of the word stays where it was */
+    @media (max-width: 760px) { .hwf-band { height: calc(19vw + 128px); } }
+  </style>
 
           <!-- Stage Divider -->
           <div class="stage-divider" aria-hidden="true"></div>

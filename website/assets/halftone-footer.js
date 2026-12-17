@@ -53,7 +53,9 @@
     var warmColor = root.getAttribute('data-warm') || '#f57a12';
     var dotGap = Number(root.getAttribute('data-gap')) || 6;
     var num = function (name, fallback) { var v = root.getAttribute(name); return v !== null && v !== '' && isFinite(Number(v)) ? Number(v) : fallback; };   // 0 is a real value
-    var crop = Math.max(0, Math.min(0.6, num('data-crop', 0.2)));
+    var cropBase = Math.max(-0.5, Math.min(0.6, num('data-crop', 0.2)));
+    var phoneQuery = window.matchMedia('(max-width: 760px)');   // on a phone the bottom crop would cut the tail of the "p" and read as "Grumn": lift the word so the whole p shows
+    var crop = cropBase;
     var grain = Math.max(0, Math.min(1, num('data-grain', 0.5)));
     var radius = Number(root.getAttribute('data-radius')) || 80;
 
@@ -64,6 +66,8 @@
     var dots = new Float32Array(0), count = 0, grainTile = null;   // per dot: x, y, vx, vy, hx, hy, r
 
     function layout() {
+      crop = phoneQuery.matches ? -0.3 : cropBase;
+      var phone = phoneQuery.matches;
       var rect = root.getBoundingClientRect();
       w = Math.max(1, Math.round(rect.width)); h = Math.max(1, Math.round(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -72,13 +76,13 @@
       var mask = document.createElement('canvas'); mask.width = w; mask.height = h;
       var m = mask.getContext('2d', { willReadFrequently: true }); if (!m) return;
       m.font = weight + ' 100px ' + fontFamily;
-      var fit = hwfFitSize(m.measureText(word).width, w * 1.02);
+      var fit = hwfFitSize(m.measureText(word).width, w * (phone ? 0.94 : 1.02));
       m.font = weight + ' ' + fit + 'px ' + fontFamily;
       var box = m.measureText(word), cap = box.actualBoundingBoxAscent || fit * 0.72;
       m.fillStyle = '#000'; m.textBaseline = 'alphabetic';
       m.fillText(word, (w - box.width) / 2, h + cap * crop);
       var img = m.getImageData(0, 0, w, h).data;
-      var gap = Math.max(3, dotGap), cols = Math.ceil(w / gap), rows = Math.ceil(h / gap), tmp = [];
+      var gap = phone ? 3 : Math.max(3, dotGap), cols = Math.ceil(w / gap), rows = Math.ceil(h / gap), tmp = [];
       for (var gy = 0; gy < rows; gy++) {
         for (var gx = 0; gx < cols; gx++) {
           var sum = 0;   // coverage: average alpha over a 3x3 sample of the cell
