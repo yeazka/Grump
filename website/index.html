@@ -2290,11 +2290,13 @@
 /* Demo on a phone: the screen stays pinned under the header while the buttons scroll beneath it, so a tap and its result are always on screen together */
 @media (max-width:640px),(min-width:641px) and (max-width:1024px) and (min-height:900px){
   .interactive-split{display:flex;flex-direction:column;gap:0}
-  .laptop-stage{position:sticky;top:60px;z-index:20;order:-1;margin-bottom:18px;background:var(--bg);box-shadow:0 14px 18px -8px var(--bg)}
+  .laptop-stage{position:sticky;top:84px;z-index:20;order:-1;margin-bottom:18px;background:var(--bg);box-shadow:0 14px 18px -8px var(--bg)}
 }
 @media (max-width:640px){
   .laptop-stage{min-height:300px}
   .laptop{height:300px}
+  /* The dock frame paints its own wallpaper for the glass. On the short phone screen a tall frame covers the open music, to-do and Codex panels, so it shrinks to the bar itself. */
+  .grump-dock-iframe{height:56px}   /* the screen runs 80 px below the visible edge, so the bottom offset stays 100 px */
 }
 /* Phone pass: every tap target at least 44 px, nothing under 12 px, and no one-word last line under the countdown */
 .soon-hero .release-sub{text-wrap:balance}
@@ -2739,6 +2741,36 @@
 .faq-links a{color:#f4eee8;font-weight:700}
 @media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr);margin:0;border-left:0;border-right:0}.faq-intro{padding:44px 8px 24px;border-right:0;border-bottom:1px solid var(--rule)}.faq-list{padding:8px}}
 @media (prefers-reduced-motion:reduce){.faq-item::details-content,.faq-item summary::after{transition:none}}
+/* Phone scale: the page was sized for a laptop, so on a phone every button, title and section gap read too big. They step down together; tap targets stay 44 px. */
+@media (max-width:640px){
+  .soon-hero .release-title{font-size:clamp(44px,13vw,52px);margin:10px 0 12px}
+  .liquid-glass-btn{min-height:46px;padding:11px 18px;font-size:15px;gap:9px}
+  #overview.hero-section{padding-top:118px;padding-bottom:96px;min-height:0}
+  #overview .hero-title{font-size:clamp(24px,7.2vw,28px)}
+  .features-section{padding:20px 0 52px}
+  #demo-heading{font-size:20px}
+  .os-title,.wp-title{font-size:27px}
+  .os-sub{font-size:15px;margin-bottom:22px}
+  .os-cards{gap:12px}
+  .os-card{padding:18px;gap:12px}
+  .os-card b{font-size:20px}
+  .os-card small{font-size:13.5px}
+  .os-card em{padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:13.5px}
+  #mac{padding:36px 0}
+  #wallpapers{padding:50px 0}
+  .wp-grid{gap:14px;margin-top:18px}
+  .wp-card{border-radius:18px}
+  .wp-row{padding:12px 14px}
+  .wp-row h3{font-size:16px}
+  .fb-hero-title{font-size:clamp(24px,7vw,28px)}
+  .fb-hero-sub{font-size:15px}
+  .spec-grid{margin-top:20px;gap:20px}
+  .spec-column h4{margin-bottom:8px}
+  .spec-row{padding:7px 0;font-size:.86rem}
+  .faq-intro{padding:34px 20px}
+  .faq-list{padding:6px 20px}
+  .faq-item summary{padding:15px 0;font-size:14.5px}
+}
 </style>
 
           <!-- Stage Divider -->
