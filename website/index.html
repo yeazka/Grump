@@ -2171,6 +2171,9 @@
 
     <!-- First screen: Grump 2.0 is on the way -->
     <section id="whats-new" class="soon-hero" aria-labelledby="update-title">
+      <video class="soon-bg" autoplay muted loop playsinline preload="auto" poster="assets/wallpapers/grump-red-hills-loop-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+        <source src="assets/wallpapers/grump-red-hills-loop.mp4" type="video/mp4">
+      </video>
       <span class="release-kicker" data-i18n="update-kicker">COMING SOON</span>
       <h2 class="release-title" id="update-title">Grump 2.0</h2>
       <p class="release-sub" data-i18n="update-summary">The next Grump arrives on December 25, 2026.</p>
@@ -2207,6 +2210,12 @@
 .soon-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:clamp(128px,22vh,220px) 20px 40px;background:linear-gradient(180deg,rgba(24,16,18,.58),rgba(24,16,18,.14) 52%,rgba(24,16,18,0) 80%),url(assets/wallpapers/grump-red-hills.webp) center bottom/cover}
 .soon-hero .release-kicker,.soon-hero .release-title,.soon-hero .release-sub{color:#fff}
 .soon-hero>*{position:relative;z-index:1}
+/* the red hills are a looping video (8 s, last frame fades into the first); the old picture stays behind it as the fallback */
+.soon-hero{isolation:isolate}
+.soon-hero>.soon-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:-1;pointer-events:none}
+.soon-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(24,16,18,.58),rgba(24,16,18,.14) 52%,rgba(24,16,18,0) 80%)}
+@media (max-width:700px){.soon-hero>.soon-bg{object-position:74% bottom}}
+@media (prefers-reduced-motion:reduce){.soon-hero>.soon-bg{display:none}}
 /* the picture melts into the dark of the next section: eased stops, so no line shows */
 .soon-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:42%;pointer-events:none;background:linear-gradient(180deg,rgba(11,7,4,0) 0%,rgba(11,7,4,.08) 22%,rgba(11,7,4,.24) 42%,rgba(11,7,4,.48) 62%,rgba(11,7,4,.76) 80%,rgba(11,7,4,.94) 93%,#0b0704 100%)}
 /* the one moving thing on this screen: it says there is more below */
