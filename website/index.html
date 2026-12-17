@@ -2207,9 +2207,19 @@
 
     <!-- First screen: Grump 2.0 is on the way -->
     <section id="whats-new" class="soon-hero" aria-labelledby="update-title">
-      <video class="soon-bg" autoplay muted loop playsinline preload="auto" poster="assets/wallpapers/grump-red-hills-loop-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+      <video class="soon-bg" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/wallpapers/grump-red-hills-loop-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture>
         <source src="assets/wallpapers/grump-red-hills-loop.mp4" type="video/mp4">
       </video>
+      <script>
+        // iOS can refuse autoplay (Low Power Mode) and shows a grey play button. Retry quietly and keep the poster if it still says no.
+        (function () {
+          var v = document.currentScript.previousElementSibling;
+          function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          go();
+          ['touchstart', 'scroll', 'click'].forEach(function (e) { window.addEventListener(e, function once() { window.removeEventListener(e, once); if (v.paused) go(); }, { passive: true }); });
+          document.addEventListener('visibilitychange', function () { if (!document.hidden && v.paused) go(); });
+        })();
+      </script>
       <span class="release-kicker" data-i18n="update-kicker">COMING SOON</span>
       <h2 class="release-title" id="update-title">Grump 2.0</h2>
       <p class="release-sub" data-i18n="update-summary">The next Grump arrives on December 25, 2026.</p>
@@ -2770,6 +2780,29 @@
   .faq-intro{padding:34px 20px}
   .faq-list{padding:6px 20px}
   .faq-item summary{padding:15px 0;font-size:14.5px}
+}
+
+/* Phone two-column: buttons, cards and specs sit two to a row so the page does not run long. Also hide iOS's grey start-playback button on the hero video. */
+.soon-bg::-webkit-media-controls,.soon-bg::-webkit-media-controls-start-playback-button,.soon-bg::-webkit-media-controls-overlay-play-button,.soon-bg::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0;pointer-events:none}
+@media (max-width:640px){
+  #overview .hero-cta-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%}
+  #overview .hero-cta-row>*:last-child:nth-child(odd){grid-column:1/-1}
+  #overview .liquid-glass-btn{min-width:0;max-width:none;min-height:44px;padding:9px 10px;font-size:13px;gap:6px;width:100%;white-space:normal;line-height:1.2}
+  #overview .liquid-glass-btn svg,#overview .liquid-glass-btn img{width:16px;height:16px}
+  .os-cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .os-card{padding:14px 12px;gap:8px}
+  .os-card b{font-size:16px}
+  .os-card small{font-size:12px;line-height:1.35}
+  .os-card em{padding:10px 8px;font-size:12.5px;width:100%;margin-top:auto}
+  .wp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .wp-grid .wp-card:last-child:nth-child(odd){grid-column:1/-1}
+  .wp-card{border-radius:14px}
+  .wp-row{flex-direction:column;align-items:stretch;gap:8px;padding:10px}
+  .wp-row h3{font-size:13.5px}
+  .wp-row p{font-size:11.5px}
+  .wp-dl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:12.5px;padding:0 10px}
+  .spec-row{font-size:.82rem;padding:5px 0}
+  .spec-column h4{font-size:.85rem}
 }
 </style>
 
