@@ -2231,6 +2231,7 @@
         </div>
         <p class="countdown-done" id="countdown-done" data-i18n="count-done" hidden>It's Grump 2.0 time!</p>
       </div>
+      <a id="launch-dl" class="liquid-glass-btn btn-msstore-white launch-dl" data-i18n="launch-download" hidden>Download Grump 2.0</a>
       <script>
         // Counts down to the Grump 2.0 release, midnight in Jakarta on December 25.
         (function () {
@@ -2241,6 +2242,8 @@
             for (var unit in value) grid.querySelector('[data-unit="' + unit + '"]').textContent = (value[unit] < 10 ? '0' : '') + value[unit];
             grid.hidden = !left;
             document.getElementById('countdown-done').hidden = !!left;
+            // at zero, ask GitHub again every 2 minutes so an open page switches by itself
+            if (!left && window.checkRelease && Date.now() - (window.releaseAskedAt || 0) > 120000) window.checkRelease();
           }
           tick();
           setInterval(tick, 1000);
@@ -2282,6 +2285,8 @@
 .countdown-grid span+span{border-left:1px solid rgba(255,255,255,.18)}
 .countdown-grid b{font-size:clamp(24px,2.8vw,34px);line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(30,10,10,.35)}
 .countdown-grid small{font-size:clamp(10.5px,.9vw,12px);font-weight:500;color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(30,10,10,.45)}
+.soon-hero .launch-dl{margin-top:26px;min-height:52px;padding:0 30px;font-size:16px}
+.soon-hero .launch-dl[hidden]{display:none}
 .countdown-done{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:800;color:#fff}
 @media (max-width:700px){.soon-hero{background-position:center bottom,74% bottom}}
 /* Tablet band (641 to 1060 px): the full nav, language switch and GitHub link need about 1000 px, so they fold into the same menu button as on a phone */
@@ -3025,6 +3030,7 @@
         "nav-features": "Features",
       "update-kicker": "COMING SOON",
       "update-summary": "The next Grump arrives on December 25, 2026.",
+      "launch-kicker": "OUT NOW", "launch-summary": "Grump 2.0 is here. Free to download.", "launch-download": "Download Grump 2.0",
       "count-d": "days", "count-h": "hours", "count-m": "minutes", "count-s": "seconds", "count-done": "It's Grump 2.0 time!",
       "update-download": "Get Grump",
         "nav-whats-new": "What's new",
@@ -3169,6 +3175,7 @@
         "nav-features": "Fitur",
       "update-kicker": "SEGERA HADIR",
       "update-summary": "Grump berikutnya datang 25 Desember 2026.",
+      "launch-kicker": "SUDAH RILIS", "launch-summary": "Grump 2.0 sudah hadir. Gratis diunduh.", "launch-download": "Unduh Grump 2.0",
       "count-d": "hari", "count-h": "jam", "count-m": "menit", "count-s": "detik", "count-done": "Grump 2.0 sudah waktunya!",
       "update-download": "Unduh Grump",
         "nav-whats-new": "Yang baru",
@@ -3523,16 +3530,25 @@
       replayDemoState();
     });
 
-    async function resolveInstaller() {
+    // The first screen turns into "out now" only when a 2.x installer is really the latest release, never by the clock alone.
+    function showLaunch(version, url) {
+      const hero = document.getElementById('whats-new');
+      const swap = (selector, key) => { const el = hero.querySelector(selector); el.setAttribute('data-i18n', key); el.textContent = translations[currentLang][key]; };
+      swap('.release-kicker', 'launch-kicker');
+      swap('.release-sub', 'launch-summary');
+      document.getElementById('countdown').hidden = true;
+      const link = document.getElementById('launch-dl');
+      link.href = url;
+      link.hidden = false;
+      if (!FB_VERSIONS.windows.includes(version)) FB_VERSIONS.windows.unshift(version);
+      fillFbVersions();
+    }
+
+    function applyRelease(release) {
       const button = document.getElementById('btn-dl-setup');
-      try {
-        const res = await fetch('https://api.github.com/repos/yeazka/Grump/releases/latest', {
-          headers: { Accept: 'application/vnd.github+json' },signal:AbortSignal.timeout(8000)
-        });
-        if (!res.ok) throw new Error('No public installer available');
-        const release = await res.json();
+        // "Grump-Setup-1.3.4.exe" or "Grump-2-Setup-2.0.2.exe" (the invite build ends in -undangan and is skipped)
         const asset = (release.assets || []).find(item =>
-          /^Grump-Setup-\d+\.\d+\.\d+\.exe$/i.test(item.name || '') &&
+          /^Grump(-2)?-Setup-\d+\.\d+\.\d+\.exe$/i.test(item.name || '') &&
           /^https:\/\/github\.com\//i.test(item.browser_download_url || '')
         );
         if (!asset) throw new Error('Installer asset missing');
@@ -3551,12 +3567,24 @@
         button.querySelector('[data-i18n="btn-dl-setup"]').textContent = translations[currentLang]['btn-dl-setup'];
 
         document.querySelector('[data-i18n="hero-downloads"]').textContent = translations[currentLang]['hero-downloads'];
+        const number = /^v?((\d+)\.\d+\.\d+)/.exec(release.tag_name || '');
+        if (number && Number(number[2]) >= 2) showLaunch(number[1], asset.browser_download_url);
+    }
+
+    async function checkRelease() {
+      window.releaseAskedAt = Date.now();
+      try {
+        const res = await fetch('https://api.github.com/repos/yeazka/Grump/releases/latest', {
+          headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(8000)
+        });
+        if (!res.ok) throw new Error('No public installer available');
+        applyRelease(await res.json());
       } catch (err) {
         // Keep the verified release link when GitHub API is rate-limited.
         console.warn('Installer release unavailable:', err);
       }
     }
-    resolveInstaller();
+    checkRelease();
 
     async function resolveLinuxBeta() {
       const button = document.getElementById('btn-dl-linux');
@@ -3789,7 +3817,7 @@
 
     // The versions people can have, newest first. Mac is a preview and Linux a beta, with their own numbers.
     const FB_VERSIONS = {
-      windows: ['1.2.8', '1.2.7', '1.2.6', '1.2.5', '1.2.4', '1.2.3', '1.2.2', '1.2.1', '1.2.0', '1.1.5', 'older'],   // older = before 1.1.5
+      windows: ['2.0.1', '1.3.4', '1.3.3', '1.3.2', '1.3.1', '1.3.0', '1.2.8', '1.2.7', '1.2.6', '1.2.5', '1.2.4', '1.2.3', '1.2.2', '1.2.1', '1.2.0', '1.1.5', 'older'],   // older = before 1.1.5
       mac: ['1.2.4-mac-preview', '1.2.2-mac-preview', 'older'],
       linux: ['1.2.0-beta.1', '1.1.1-beta.1', 'older']
     };
