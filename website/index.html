@@ -2164,7 +2164,7 @@
           <a href="#mac" class="nav-link" data-i18n="nav-mac">Mac &amp; Linux</a>
           <a href="#wallpapers" class="nav-link" data-i18n="nav-wallpapers">Wallpapers</a>
           <a href="#specifications" class="nav-link" data-i18n="nav-specifications">Specification</a>
-          <a href="plans.html" class="nav-link" data-i18n="nav-plans">Plans</a>
+          <a href="#plans" class="nav-link" data-i18n="nav-plans">Plans</a>
           <a href="#faq" class="nav-link" data-i18n="nav-faq">FAQ</a>
           <a href="https://github.com/yeazka/Grump" class="nav-link mobile-github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
@@ -2438,6 +2438,107 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <style>
+    /* Plans: three equal columns under the demo, same cards and running lights as plans.html */
+    .pl-section{padding:40px 0 110px;scroll-margin-top:80px;text-align:center}
+    .pl-section h2{margin:0;font-size:clamp(34px,5vw,60px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+    .pl-lead{margin:14px auto 0;max-width:46ch;color:#d9d2ca;font-size:17px;text-wrap:balance}
+    .pl-status{margin:12px auto 0;color:#f9b174;font-size:14px;font-weight:700;text-wrap:balance}
+    .pl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1120px;margin:36px auto 0;text-align:left}
+    .pl-card{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:30px 26px;border-radius:28px;background:#14110e;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,235,200,.12)}
+    /* Black cards; Pro and Ultra are lit from the top by a soft beam (owner's reference), with a faint dot mesh in the light */
+    .pl-pro,.pl-ultra{background:#040404}
+    .pl-pro{--lit:#b79bff;box-shadow:inset 0 1px 0 rgba(222,211,255,.65),inset 0 0 0 1px rgba(167,139,250,.42),0 0 46px -10px rgba(150,110,255,.6),0 30px 80px -36px rgba(150,110,255,.75)}
+    .pl-ultra{--lit:#ffa24a;box-shadow:inset 0 1px 0 rgba(255,218,176,.7),inset 0 0 0 1px rgba(245,122,18,.45),0 0 46px -10px rgba(245,122,18,.6),0 30px 80px -36px rgba(245,122,18,.8)}
+    .pl-pro::before,.pl-ultra::before,.pl-pro::after,.pl-ultra::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
+    .pl-pro::before{background:radial-gradient(62% 270px at 50% -50px,rgba(150,100,255,.72),transparent 100%),radial-gradient(55% 230px at 8% -30px,rgba(92,70,220,.55),transparent 100%),radial-gradient(52% 210px at 94% -40px,rgba(210,214,232,.38),transparent 100%);animation:breathe 6s ease-in-out infinite alternate}
+    .pl-ultra::before{background:radial-gradient(62% 270px at 50% -50px,rgba(255,128,20,.72),transparent 100%),radial-gradient(55% 230px at 8% -30px,rgba(196,66,6,.55),transparent 100%),radial-gradient(52% 210px at 94% -40px,rgba(255,196,96,.4),transparent 100%);animation:breathe 6s ease-in-out -3s infinite alternate}
+    .pl-pro::after,.pl-ultra::after{background:radial-gradient(rgba(255,255,255,.22) .8px,transparent 1.3px) 0 0/9px 9px;-webkit-mask-image:linear-gradient(#000,transparent 240px);mask-image:linear-gradient(#000,transparent 240px);opacity:.55}
+    @keyframes breathe{from{opacity:.72}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.pl-pro::before,.pl-ultra::before{animation:none}}
+    .pl-card.pl-pro li::before{border-color:var(--lit)}
+    .pl-free{background:#040404;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+    .pl-card h3{margin:0;font-size:28px;letter-spacing:-.022em}
+    .pl-for{margin:4px 0 0;color:#cfc7be}
+    .pl-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:20px 0 0}
+    .pl-price b{font-size:clamp(36px,3.8vw,48px);line-height:1.1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+    .pl-per{color:#cfc7be;font-size:13.5px}
+    .pl-promo{margin:10px 0 18px;min-height:4.4em;color:#cfc7be;font-size:13.5px;line-height:1.45}
+    .pl-head{margin:28px 0 12px;font-size:14px;font-weight:700}
+    .pl-card ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    .pl-card li{position:relative;padding-left:22px;line-height:1.45;font-size:14.5px}
+    .pl-card li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;border-right:2px solid #f57a12;border-bottom:2px solid #f57a12;transform:rotate(45deg)}
+    .pl-btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:999px;font-size:16px;font-weight:700;text-align:center;text-decoration:none}
+    .pl-btn:active{transform:scale(.97)}
+    .pl-plain{color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(251,198,154,.4)}
+    @property --beam{syntax:"<angle>";inherits:false;initial-value:0deg}
+    @keyframes pl-beam{to{--beam:360deg}}
+    .pl-beam{position:relative;border:2px solid transparent;background:var(--fill) padding-box,conic-gradient(from var(--beam),var(--rim) 0 55%,var(--hot) 72%,#fff 78%,var(--hot) 84%,var(--rim) 96%) border-box;box-shadow:0 0 18px var(--glow),0 0 42px -8px var(--glow);animation:pl-beam 2.8s linear infinite}
+    .pl-beam::before{content:"";position:absolute;inset:-5px;z-index:-1;border-radius:inherit;background:conic-gradient(from var(--beam),transparent 0 58%,var(--hot) 78%,transparent 96%);filter:blur(12px);animation:pl-beam 2.8s linear infinite;pointer-events:none}
+    .pl-fire{color:#1d0c00;--fill:linear-gradient(100deg,#f57a12,#ffab4a 50%,#f57a12);--rim:#c4560a;--hot:#ffb347;--glow:rgba(245,122,18,.7)}
+    .pl-violet{color:#160b33;--fill:linear-gradient(100deg,#a886ff,#e6e4f2 52%,#b9bccb);--rim:#7a5ccc;--hot:#a259ff;--glow:rgba(167,139,250,.62)}
+    .pl-more{margin:26px 0 0}
+    .pl-more a{display:inline-flex;align-items:center;min-height:44px;color:#f9b174;font-weight:700;text-underline-offset:3px}
+    @media (hover:hover) and (pointer:fine){.pl-plain:hover{background:rgba(255,255,255,.14)}.pl-beam:hover{filter:brightness(1.08)}.pl-more a:hover{color:#ffd3ae}}
+    @media (prefers-reduced-motion:reduce){.pl-beam,.pl-beam::before{animation:none}}
+    @media (max-width:900px){.pl-grid{grid-template-columns:minmax(0,1fr);max-width:460px}.pl-promo{min-height:0}.pl-section{padding-bottom:70px}}
+    </style>
+    <section id="plans" class="pl-section" aria-labelledby="pl-title">
+      <div class="wrap">
+        <h2 id="pl-title" data-i18n="pl-h1">Pick your Grump</h2>
+        <p class="pl-lead" data-i18n="pl-lead">Pay once and it's yours for the whole 2.x series. No monthly bill.</p>
+        <p class="pl-status" data-i18n="pl-status">Pro and Ultra can't be bought yet. The waitlist is open.</p>
+        <div class="pl-grid">
+        <article class="pl-card pl-free">
+          <h3>Free</h3>
+          <p class="pl-for" data-i18n="pl-free-for">The core of Grump, no account</p>
+          <p class="pl-price"><b>Rp0</b><span class="pl-per" data-i18n="pl-free-per">forever</span></p>
+          <p class="pl-promo" aria-hidden="true"></p>
+          <a class="pl-btn pl-plain" href="#overview" data-i18n="pl-free-btn">Download Grump</a>
+          <p class="pl-head" data-i18n="pl-free-h">What you get</p>
+          <ul>
+            <li data-i18n="pl-f1">The notch with Grump Eyes</li>
+            <li data-i18n="pl-f2">Music with animated lyrics, line by line and word by word</li>
+            <li data-i18n="pl-f3">Volume, brightness, notifications, battery and headset in the notch</li>
+            <li data-i18n="pl-f4">To-do, Notes, Timer and Weather</li>
+            <li data-i18n="pl-f5">Prayer and water reminders</li>
+          </ul>
+        </article>
+        <article class="pl-card pl-pro">
+          <h3>Pro</h3>
+          <p class="pl-for" data-i18n="pl-pro-for">Make it look the way you like</p>
+          <p class="pl-price"><b>Rp16.000</b><span class="pl-per" data-i18n="pl-once">one-time</span></p>
+          <p class="pl-promo" data-i18n="pl-promo-pro">Intro price until February 11, 2027. After that, Rp29,000.</p>
+          <a class="pl-btn pl-beam pl-violet" href="plans.html?plan=Pro#wait" data-i18n="pl-soon-btn">Join the waitlist</a>
+          <p class="pl-head" data-i18n="pl-pro-h">Everything in Free, plus</p>
+          <ul>
+            <li data-i18n="pl-c1">Liquid Glass</li>
+            <li data-i18n="pl-c2">More eye styles and six expressions</li>
+            <li data-i18n="pl-c3">Floating cards: lyrics, To-do, Notes, Signature</li>
+            <li data-i18n="pl-c4">Lyric translation and romanization</li>
+            <li data-i18n="pl-c5">Bookmarks, Stash, Converter and Signature pages</li>
+          </ul>
+        </article>
+        <article class="pl-card pl-ultra">
+          <h3>Ultra</h3>
+          <p class="pl-for" data-i18n="pl-ultra-for">A work buddy on your screen</p>
+          <p class="pl-price"><b>Rp32.000</b><span class="pl-per" data-i18n="pl-once">one-time</span></p>
+          <p class="pl-promo" data-i18n="pl-promo-ultra">Intro price until February 11, 2027. After that, Rp49,000.</p>
+          <a class="pl-btn pl-beam pl-fire" href="plans.html?plan=Ultra#wait" data-i18n="pl-soon-btn">Join the waitlist</a>
+          <p class="pl-head" data-i18n="pl-ultra-h">Everything in Pro, plus</p>
+          <ul>
+            <li data-i18n="pl-u1">AI status: Claude Code, Codex, Gemini, Cursor, Antigravity</li>
+            <li data-i18n="pl-u2">Meeting mode and privacy dots for mic and camera</li>
+            <li data-i18n="pl-u3">File copy progress in the notch</li>
+            <li data-i18n="pl-u4">Repeating reminders</li>
+            <li data-i18n="pl-u5">Multiple monitors</li>
+          </ul>
+        </article>
+        </div>
+        <p class="pl-more"><a href="plans.html" data-i18n="pl-more">See everything in each plan</a></p>
       </div>
     </section>
 
@@ -3318,6 +3419,8 @@
 
     Object.assign(translations.en, {"nav-plans": "Plans", "nav-overview": "Download", "nav-mac": "Mac & Linux", "nav-faq": "FAQ", "os-title": "Grump on Mac and Linux", "os-sub": "Pick your system and follow the install steps.", "os-mac": "Free preview for macOS 13 or newer", "os-linux": "Beta, AppImage for 64-bit PCs", "os-go": "How to install", "faq-sub": "The things people ask most. Still stuck? <a href=\"#feedback-container\">Tell us</a> and we'll help.", "faq-q1": "Privacy and terms: what does Grump do with my data?", "faq-a1": "Your notes, tasks, reminders and files stay on your PC. Grump has no ads, and you can use it without an account. Signing in with Google is optional and only needed for Pro and Ultra. Grump sends anonymous diagnostics when it closes unexpectedly, plus an anonymous user count once a day. You can turn the diagnostics off in Preferences.", "faq-privacy": "Read the privacy policy", "faq-terms": "Read the terms", "faq-q2": "How much does Grump cost?", "faq-a2": "Grump Free costs nothing and needs no account. Pro and Ultra are one-time purchases with no monthly bill. <a href=\"plans.html\">See what each plan includes</a>.", "faq-q3": "Which computers can run it?", "faq-a3": "Windows 10 or 11 (64-bit) with at least 4 GB of RAM. There is also a Mac preview and a Linux beta.", "faq-q4": "Why does Windows show a warning when I install it?", "faq-a4": "The installer from GitHub isn't code-signed yet, so Windows may warn you. Download it only from this site or the official GitHub releases, or get Grump from the Microsoft Store.", "faq-q5": "How do I update Grump?", "faq-a5": "The setup version checks GitHub for updates by itself, and the Microsoft Store version updates through the Store. On Mac, download the new DMG and replace Grump in Applications.", "faq-q6": "I found a bug. Where do I tell you?", "faq-a6": "Use the form below, or join us on Discord or Telegram.", "faq-title": "Questions, answered."});
     Object.assign(translations.id, {"nav-plans": "Harga", "nav-overview": "Unduh", "nav-mac": "Mac & Linux", "nav-faq": "FAQ", "os-title": "Grump di Mac dan Linux", "os-sub": "Pilih sistemmu, lalu ikuti cara pasangnya.", "os-mac": "Preview gratis untuk macOS 13 atau lebih baru", "os-linux": "Beta, AppImage untuk PC 64-bit", "os-go": "Cara pasang", "faq-sub": "Yang paling sering ditanyakan. Masih bingung? <a href=\"#feedback-container\">Kasih tahu kami</a>, nanti kami bantu.", "faq-q1": "Privasi dan syarat: datamu diapakan oleh Grump?", "faq-a1": "Catatan, tugas, pengingat, dan file-mu tetap ada di PC-mu. Grump tidak punya iklan, dan kamu bisa memakainya tanpa akun. Masuk dengan Google bersifat opsional dan hanya dibutuhkan untuk Pro dan Ultra. Grump mengirim diagnostik anonim saat tertutup tidak wajar, dan hitungan pengguna anonim sekali sehari. Diagnostiknya bisa kamu matikan di Preferences.", "faq-privacy": "Baca kebijakan privasi", "faq-terms": "Baca syarat", "faq-q2": "Berapa harga Grump?", "faq-a2": "Grump Free gratis dan tanpa akun. Pro dan Ultra dibeli sekali bayar, tanpa tagihan bulanan. <a href=\"plans.html\">Lihat isi tiap paket</a>.", "faq-q3": "Komputer apa saja yang bisa?", "faq-a3": "Windows 10 atau 11 (64-bit) dengan RAM minimal 4 GB. Ada juga preview untuk Mac dan versi beta untuk Linux.", "faq-q4": "Kenapa Windows memberi peringatan saat memasang?", "faq-a4": "Installer dari GitHub belum punya tanda tangan kode, jadi Windows bisa memberi peringatan. Unduh hanya dari situs ini atau rilis resmi di GitHub, atau ambil Grump dari Microsoft Store.", "faq-q5": "Bagaimana cara update Grump?", "faq-a5": "Versi setup mengecek update di GitHub sendiri, dan versi Microsoft Store diperbarui lewat Store. Di Mac, unduh DMG terbaru lalu ganti Grump di Applications.", "faq-q6": "Aku menemukan bug. Lapor ke mana?", "faq-a6": "Pakai formulir di bawah, atau gabung ke Discord atau Telegram kami.", "faq-title": "Pertanyaanmu, kami jawab."});
+    Object.assign(translations.en, {"pl-h1":"Pick your Grump","pl-lead":"Pay once and it's yours for the whole 2.x series. No monthly bill.","pl-status":"Pro and Ultra can't be bought yet. The waitlist is open.","pl-free-btn":"Download Grump","pl-free-for":"The core of Grump, no account","pl-free-per":"forever","pl-free-h":"What you get","pl-f1":"The notch with Grump Eyes","pl-f2":"Music with animated lyrics, line by line and word by word","pl-f3":"Volume, brightness, notifications, battery and headset in the notch","pl-f4":"To-do, Notes, Timer and Weather","pl-f5":"Prayer and water reminders","pl-soon-btn":"Join the waitlist","pl-pro-for":"Make it look the way you like","pl-once":"one-time","pl-promo-pro":"Intro price until February 11, 2027. After that, Rp29,000.","pl-pro-h":"Everything in Free, plus","pl-c1":"Liquid Glass","pl-c2":"More eye styles and six expressions","pl-c3":"Floating cards: lyrics, To-do, Notes, Signature","pl-c4":"Lyric translation and romanization","pl-c5":"Bookmarks, Stash, Converter and Signature pages","pl-ultra-for":"A work buddy on your screen","pl-promo-ultra":"Intro price until February 11, 2027. After that, Rp49,000.","pl-ultra-h":"Everything in Pro, plus","pl-u1":"AI status: Claude Code, Codex, Gemini, Cursor, Antigravity","pl-u2":"Meeting mode and privacy dots for mic and camera","pl-u3":"File copy progress in the notch","pl-u4":"Repeating reminders","pl-u5":"Multiple monitors","pl-more":"See everything in each plan"});
+    Object.assign(translations.id, {"pl-h1":"Pilih Grump-mu","pl-lead":"Bayar sekali, jadi milikmu selama seri 2.x. Tanpa tagihan bulanan.","pl-status":"Pro dan Ultra belum bisa dibeli. Daftar tunggu sudah dibuka.","pl-free-btn":"Unduh Grump","pl-free-for":"Inti Grump, tanpa akun","pl-free-per":"selamanya","pl-free-h":"Yang kamu dapat","pl-f1":"Notch dengan Grump Eyes","pl-f2":"Lagu dan lirik animasi, per kalimat dan per kata","pl-f3":"Volume, kecerahan, notifikasi, baterai, dan headset di notch","pl-f4":"To-do, Notes, Timer, dan Weather","pl-f5":"Pengingat sholat dan minum","pl-soon-btn":"Masuk daftar tunggu","pl-pro-for":"Atur tampilannya sesukamu","pl-once":"sekali bayar","pl-promo-pro":"Harga perkenalan sampai 11 Februari 2027. Sesudahnya Rp29.000.","pl-pro-h":"Semua di Free, ditambah","pl-c1":"Liquid Glass","pl-c2":"Gaya mata tambahan dan enam ekspresi","pl-c3":"Kartu mengambang: lirik, To-do, Notes, Signature","pl-c4":"Terjemahan dan romanisasi lirik","pl-c5":"Halaman Bookmarks, Stash, Converter, dan Signature","pl-ultra-for":"Teman kerja di layarmu","pl-promo-ultra":"Harga perkenalan sampai 11 Februari 2027. Sesudahnya Rp49.000.","pl-ultra-h":"Semua di Pro, ditambah","pl-u1":"Status AI: Claude Code, Codex, Gemini, Cursor, Antigravity","pl-u2":"Mode rapat dan titik privasi untuk mikrofon dan kamera","pl-u3":"Progres salin file di notch","pl-u4":"Pengingat berulang","pl-u5":"Banyak monitor","pl-more":"Lihat semua isi paket"});
 
     const captions = {
       en: {
@@ -3471,12 +3574,16 @@
       heroRevealed = true;
       updateCaption();
       // the other pages open in the same language
-      document.querySelectorAll('a[href^="install.html"], a[href^="creator-notes.html"], a[href^="plans.html"]').forEach(a => {
+      document.querySelectorAll('a[href^="install.html"], a[href^="creator-notes.html"]').forEach(a => {
         const [path, hash] = a.getAttribute('href').split('#');
         a.setAttribute('href', path.split('?')[0] + (lang === 'id' ? '?lang=id' : '') + (hash ? '#' + hash : ''));
       });
       // the plans page opens in Indonesian unless told otherwise, so English has to be asked for
-      document.querySelectorAll('a[href^="plans.html"]').forEach(a => a.setAttribute('href', 'plans.html?lang=' + lang));
+      document.querySelectorAll('a[href^="plans.html"]').forEach(a => {
+        const u = new URL(a.getAttribute('href'), location.href);
+        u.searchParams.set('lang', lang);
+        a.setAttribute('href', 'plans.html' + u.search + u.hash);
+      });
 
     }
 
