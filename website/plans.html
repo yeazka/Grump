@@ -36,7 +36,7 @@ h1{margin:0 0 8px;font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spaci
 /* Pro is silver: brushed light with dark type, so it reads clearly */
 .pro .card{border-color:rgba(255,255,255,.7);background:linear-gradient(155deg,#fbfcfd 0%,#cfd4da 28%,#eef1f4 46%,#a9b0b9 72%,#6f767f 100%);color:#12151a}
 .pro .for,.pro .per{color:#22272e}
-.pro .btn[disabled]{background:#171a1f;color:#fff}
+.pro a.btn{background:#171a1f;color:#fff}.pro a.btn:hover{background:#2b313a}
 /* Ultra is amber: it is the plan the free claim and the free month give */
 .ultra .card{border-color:rgba(255,170,90,.55);background:linear-gradient(180deg,#ffa24a 0%,#e8650a 52%,#6b2a05 100%)}
 .card h2{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.03em}
@@ -47,8 +47,22 @@ h1{margin:0 0 8px;font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spaci
 .per{color:var(--muted);font-size:13.5px}
 .btn{display:block;width:100%;padding:13px 16px;border:0;border-radius:12px;background:#fff;color:#140c05;font:inherit;font-weight:700;text-align:center;text-decoration:none}
 a.btn:hover{background:#eee6df}
-.btn[disabled]{background:rgba(255,255,255,.14);color:#fff;cursor:not-allowed}
-.ultra .btn[disabled]{background:rgba(20,10,2,.45)}
+.ultra a.btn{background:#1d0c00;color:#fff}.ultra a.btn:hover{background:#3a1a02}
+.wait{margin:44px 0 0;padding:24px;border:1px solid var(--rule);border-radius:18px;background:var(--surface);scroll-margin-top:16px}
+.wait h2{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}.wait p{margin:0;color:var(--muted)}
+.wait form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;margin:18px 0 0}
+.wait label,.wait legend{display:block;margin:0 0 6px;padding:0;font-size:13px;font-weight:700}
+.wait fieldset{margin:0;padding:0;border:0}
+.wait fieldset label{display:inline-flex;align-items:center;gap:6px;min-height:46px;margin:0 14px 0 0;font-size:15px}
+.wait input[type=radio]{accent-color:var(--amber);width:18px;height:18px;margin:0}
+.wait .mail{flex:1 1 240px}
+.wait input[type=email]{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:var(--bg);color:#fff;font:inherit}
+.wait input[type=email]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wait .btn{width:auto;height:46px;padding:0 26px;background:var(--amber);color:#1d0c00;cursor:pointer}
+.wait .btn:disabled{opacity:.6;cursor:wait}
+.wait .hp{position:absolute;left:-9999px}
+.wait .msg{margin-top:12px;color:#fff;min-height:1.5em}
+.wait .note{margin-top:4px;font-size:13px}
 
 .list{padding:8px 4px 0}
 .list h3{margin:18px 0 10px;font-size:13px;font-weight:700;color:var(--muted)}
@@ -89,7 +103,7 @@ a.btn:hover{background:#eee6df}
       <h1 data-i18n="h1">Pilih Grump-mu</h1>
       <p data-i18n="lead">Bayar sekali, jadi milikmu selama seri 2.x. Tanpa tagihan bulanan.</p>
     </div>
-    <span class="status" data-i18n="status">Pro dan Ultra dibeli dari dalam Grump 2.0, rilis 25 Desember 2026</span>
+    <span class="status" data-i18n="status">Pro dan Ultra belum bisa dibeli. Daftar tunggu sudah dibuka.</span>
   </div>
 
   <div class="plans">
@@ -120,7 +134,7 @@ a.btn:hover{background:#eee6df}
         <p class="for" data-i18n="pro-for">Atur tampilannya sesukamu</p>
         <p class="price"><b>Rp16.000</b><span class="per" data-i18n="once">sekali bayar</span></p>
         <p class="promo" data-i18n="promo-pro">Harga perkenalan sampai 11 Februari 2027. Sesudahnya Rp29.000.</p>
-        <button class="btn" type="button" disabled data-i18n="soon-btn">Dibeli dari dalam Grump</button>
+        <a class="btn" href="#wait" data-plan="Pro" data-i18n="soon-btn">Masuk daftar tunggu</a>
       </div>
       <div class="list">
         <h3 data-i18n="pro-h">Semua di Free, ditambah</h3>
@@ -154,7 +168,7 @@ a.btn:hover{background:#eee6df}
         <p class="for" data-i18n="ultra-for">Teman kerja di layarmu</p>
         <p class="price"><b>Rp32.000</b><span class="per" data-i18n="once">sekali bayar</span></p>
         <p class="promo" data-i18n="promo-ultra">Harga perkenalan sampai 11 Februari 2027. Sesudahnya Rp49.000.</p>
-        <button class="btn" type="button" disabled data-i18n="soon-btn">Dibeli dari dalam Grump</button>
+        <a class="btn" href="#wait" data-plan="Ultra" data-i18n="soon-btn">Masuk daftar tunggu</a>
       </div>
       <div class="list">
         <h3 data-i18n="ultra-h">Semua di Pro, ditambah</h3>
@@ -178,6 +192,26 @@ a.btn:hover{background:#eee6df}
     </section>
   </div>
 
+  <section class="wait" id="wait" aria-labelledby="wait-h">
+    <h2 id="wait-h" data-i18n="wait-h">Daftar tunggu Pro dan Ultra</h2>
+    <p data-i18n="wait-p">Belum ada pembayaran apa pun. Tulis emailmu, nanti kami kabari begitu paketnya bisa dibeli.</p>
+    <form id="wait-form">
+      <fieldset>
+        <legend data-i18n="wait-plan">Paket</legend>
+        <label><input type="radio" name="plan" value="Pro"> Pro</label>
+        <label><input type="radio" name="plan" value="Ultra" checked> Ultra</label>
+      </fieldset>
+      <div class="mail">
+        <label for="wait-email">Email</label>
+        <input id="wait-email" name="email" type="email" required maxlength="120" autocomplete="email">
+      </div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" data-i18n="wait-btn">Daftar</button>
+    </form>
+    <p class="msg" id="wait-msg" role="status"></p>
+    <p class="note" data-i18n="wait-note">Emailmu hanya dipakai untuk kabar ini. Selengkapnya ada di <a href="privacy.html">kebijakan privasi</a>.</p>
+  </section>
+
   <div class="claim">
     <div>
       <h2 data-i18n="old-h">Sudah pakai Grump sebelum 2.0?</h2>
@@ -197,11 +231,12 @@ const translations = {
   id: {},
   en: {
     back: 'Back to Grump', h1: 'Pick your Grump', lead: "Pay once and it's yours for the whole 2.x series. No monthly bill.",
-    status: 'Pro and Ultra are bought inside Grump 2.0, out on December 25, 2026',
+    status: "Pro and Ultra can't be bought yet. The waitlist is open.",
+    'wait-h': 'Waitlist for Pro and Ultra', 'wait-p': "No payment at all. Leave your email and we'll tell you when you can buy.", 'wait-plan': 'Plan', 'wait-btn': 'Join', 'wait-note': 'Your email is only used for this news. More in the <a href="privacy.html">privacy policy</a>.',
     'free-for': 'The core of Grump, no account', 'free-per': 'forever', 'free-btn': 'Download Grump', 'free-h': 'What you get',
     f1: 'The notch with Grump Eyes', f2: 'Music with animated lyrics, line by line and word by word', f3: 'Volume, brightness, notifications, battery and headset in the notch',
     f4: 'To-do, Notes, Timer and Weather', f5: 'Prayer and water reminders', f6: 'A basic Dock with your taskbar apps', f7: 'Obsidian theme, one monitor',
-    'pro-for': 'Make it look the way you like', once: 'one-time', 'soon-btn': 'Bought inside Grump', 'promo-pro': 'Intro price until February 11, 2027. After that, Rp29,000.', 'promo-ultra': 'Intro price until February 11, 2027. After that, Rp49,000.', 'pro-h': 'Everything in Free, plus',
+    'pro-for': 'Make it look the way you like', once: 'one-time', 'soon-btn': 'Join the waitlist', 'promo-pro': 'Intro price until February 11, 2027. After that, Rp29,000.', 'promo-ultra': 'Intro price until February 11, 2027. After that, Rp49,000.', 'pro-h': 'Everything in Free, plus',
     c1: 'Liquid Glass', c2: 'More eye styles and six expressions', c3: 'Floating cards: lyrics, To-do, Notes, Signature', c4: 'Lyric translation and romanization',
     c5: 'Bookmarks, Stash, Converter and Signature pages', c6: 'Control Center and calendar in the Dock', c7: 'Desktop clock and wallpapers', c8: 'Arrange your own menu pages', c9: 'Calculator', c10: 'Send files to your phone with a QR code',
     later: 'Coming later', cs1: 'Google Calendar', cs2: 'A new calendar menu', cs3: 'A Bongo Cat style character', cs4: 'Five new pairs of eyes',
@@ -228,6 +263,35 @@ function setLang(lang) {
 }
 document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 setLang(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'id');
+
+// Waitlist: goes to the same channel as the feedback form. No payment is involved.
+const form = document.getElementById('wait-form');
+const msg = document.getElementById('wait-msg');
+document.querySelectorAll('a[data-plan]').forEach((a) => a.addEventListener('click', () => {
+  form.querySelector('input[value="' + a.dataset.plan + '"]').checked = true;
+}));
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.documentElement.lang === 'id';
+  const data = new FormData(form);
+  if (data.get('website')) return;
+  const button = form.querySelector('button');
+  button.disabled = true;
+  msg.textContent = id ? 'Mengirim...' : 'Sending...';
+  try {
+    const res = await fetch('https://grump-feedback.azkaatsmara456.workers.dev/feedback', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'cheer', text: 'DAFTAR TUNGGU ' + data.get('plan') + ' (' + (id ? 'ID' : 'EN') + ')', contact: data.get('email').trim(), source: 'web' })
+    });
+    if (res.status === 429) msg.textContent = id ? 'Terlalu banyak percobaan dari jaringanmu. Coba lagi sejam lagi, ya.' : 'Too many tries from your network. Please try again in an hour.';
+    else if (!res.ok) throw new Error(res.status);
+    else { msg.textContent = id ? 'Kamu sudah masuk daftar tunggu. Makasih!' : "You're on the waitlist. Thank you!"; form.querySelector('input[type=email]').value = ''; }
+  } catch {
+    msg.textContent = id ? 'Belum terkirim. Cek koneksimu, lalu coba lagi.' : 'Not sent. Check your connection and try again.';
+  } finally {
+    button.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
