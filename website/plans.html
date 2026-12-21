@@ -80,12 +80,9 @@ h2{margin:0;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.022e
 @media (hover:hover) and (pointer:fine){.btn.beam:hover{filter:brightness(1.08)}}
 @media (prefers-reduced-motion:reduce){.btn.beam,.btn.beam::before{animation:none}}
 h3{margin:28px 0 12px;font-size:14px;font-weight:700}
-h3.later{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
 ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;align-content:start}
 li{position:relative;padding-left:22px;line-height:1.45}
 li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;border-right:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(45deg)}
-.soon li{color:var(--muted)}
-.soon li::before{left:3px;top:.55em;width:6px;height:6px;border:1.5px solid var(--muted);border-radius:50%;transform:none}
 
 .wait{margin-top:96px;text-align:center;scroll-margin-top:32px}
 .wait h2,.claim h2{font-size:clamp(28px,4vw,40px)}
@@ -126,6 +123,10 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
   .row{flex-direction:column}
   .wait input[type=email]{flex:none;width:100%}
 }
+/* "Pro" sung like a lyric line: the purple fill sweeps across and glows, then starts again */
+.pro-lyric{display:inline-block;font-size:1.35em;font-weight:800;line-height:1.1;color:transparent;background:linear-gradient(90deg,#d3b8ff 0 42%,#a96bff 50%,#77669f 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:pro-lyric 2.6s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes pro-lyric{0%{background-position:100% 0;filter:drop-shadow(0 0 2px rgba(160,100,255,.4));transform:none}55%{background-position:0 0;filter:drop-shadow(0 0 10px rgba(170,110,255,1));transform:translateY(-1px)}85%{background-position:0 0;filter:drop-shadow(0 0 14px rgba(170,110,255,.95));transform:none}100%{background-position:0 0;filter:drop-shadow(0 0 2px rgba(160,100,255,.4))}}
+@media (prefers-reduced-motion:reduce){.pro-lyric{animation:none;background-position:0 0;filter:drop-shadow(0 0 8px rgba(170,110,255,.8))}}
 </style>
 </head>
 <body>
@@ -178,12 +179,8 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
           <li data-i18n="c8">Susun halaman menu sendiri</li>
           <li data-i18n="c9">Kalkulator</li>
           <li data-i18n="c10">Kirim file ke HP lewat QR</li>
-      </ul>
-      <h3 class="later" data-i18n="later">Menyusul</h3>
-      <ul class="soon">
           <li data-i18n="cs1">Google Calendar</li>
           <li data-i18n="cs2">Menu kalender baru</li>
-          <li data-i18n="cs3">Karakter ala Bongo Cat</li>
           <li data-i18n="cs4">Lima mata baru</li>
       </ul>
     </section>
@@ -193,16 +190,13 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
       <p class="price"><b>Rp32.000</b><span class="per" data-i18n="once">sekali bayar</span></p>
       <p class="promo" data-i18n="promo-ultra">Harga perkenalan sampai 11 Februari 2027. Sesudahnya Rp49.000.</p>
       <a class="btn beam fire" href="#wait" data-plan="Ultra" data-i18n="soon-btn">Masuk daftar tunggu</a>
-      <h3 data-i18n="ultra-h">Semua di Pro, ditambah</h3>
+      <h3 data-i18n="ultra-h">Semua di <span class="pro-lyric">Pro</span>, ditambah</h3>
       <ul>
           <li data-i18n="u1">Status AI: Claude Code, Codex, Gemini, Cursor, Antigravity</li>
           <li data-i18n="u2">Mode rapat dan titik privasi untuk mikrofon dan kamera</li>
           <li data-i18n="u3">Progres salin file di notch</li>
           <li data-i18n="u4">Pengingat berulang</li>
           <li data-i18n="u5">Banyak monitor</li>
-      </ul>
-      <h3 class="later" data-i18n="later">Menyusul</h3>
-      <ul class="soon">
           <li data-i18n="us1">Sisa jatah pemakaian AI</li>
           <li data-i18n="us2">Alat kreatif: pemilih warna, daftar pintasan, touch bar</li>
           <li data-i18n="us3">Chat AI</li>
@@ -257,8 +251,8 @@ const translations = {
     'pro-for': 'Make it look the way you like', once: 'one-time', 'soon-btn': 'Join the waitlist', 'promo-pro': 'Intro price until February 11, 2027. After that, Rp29,000.', 'promo-ultra': 'Intro price until February 11, 2027. After that, Rp49,000.', 'pro-h': 'Everything in Free, plus',
     c1: 'Liquid Glass', c2: 'More eye styles and six expressions', c3: 'Floating cards: lyrics, To-do, Notes, Signature', c4: 'Lyric translation and romanization',
     c5: 'Bookmarks, Stash, Converter and Signature pages', c6: 'Control Center and calendar in the Dock', c7: 'Desktop clock and wallpapers', c8: 'Arrange your own menu pages', c9: 'Calculator', c10: 'Send files to your phone with a QR code',
-    later: 'Coming later', cs1: 'Google Calendar', cs2: 'A new calendar menu', cs3: 'A Bongo Cat style character', cs4: 'Five new pairs of eyes',
-    'ultra-for': 'A work buddy on your screen', 'ultra-h': 'Everything in Pro, plus',
+    cs1: 'Google Calendar', cs2: 'A new calendar menu', cs4: 'Five new pairs of eyes',
+    'ultra-for': 'A work buddy on your screen', 'ultra-h': 'Everything in <span class="pro-lyric">Pro</span>, plus',
     u1: 'AI status: Claude Code, Codex, Gemini, Cursor, Antigravity', u2: 'Meeting mode and privacy dots for mic and camera', u3: 'File copy progress in the notch',
     u4: 'Repeating reminders', u5: 'Multiple monitors',
     us1: 'How much AI usage you have left', us2: 'Creative tools: color picker, shortcut list, touch bar', us3: 'AI chat', us4: 'Send text and files both ways with your phone',
