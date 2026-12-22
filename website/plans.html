@@ -127,6 +127,7 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
 .pro-lyric{display:inline-block;font-size:1.35em;font-weight:800;line-height:1.1;color:transparent;background:linear-gradient(90deg,#d3b8ff 0 42%,#a96bff 50%,#77669f 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:pro-lyric 2.6s cubic-bezier(.45,0,.35,1) infinite}
 @keyframes pro-lyric{0%{background-position:100% 0;filter:drop-shadow(0 0 2px rgba(160,100,255,.4));transform:none}55%{background-position:0 0;filter:drop-shadow(0 0 10px rgba(170,110,255,1));transform:translateY(-1px)}85%{background-position:0 0;filter:drop-shadow(0 0 14px rgba(170,110,255,.95));transform:none}100%{background-position:0 0;filter:drop-shadow(0 0 2px rgba(160,100,255,.4))}}
 @media (prefers-reduced-motion:reduce){.pro-lyric{animation:none;background-position:0 0;filter:drop-shadow(0 0 8px rgba(170,110,255,.8))}}
+.later{display:inline-block;margin-left:6px;padding:1px 8px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:12px;line-height:1.5;white-space:nowrap;color:rgba(255,255,255,.72)}
 </style>
 </head>
 <body>
@@ -198,7 +199,8 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
           <li data-i18n="u4">Pengingat berulang</li>
           <li data-i18n="u5">Banyak monitor</li>
           <li data-i18n="us1">Sisa jatah pemakaian AI</li>
-          <li data-i18n="us2">Alat kreatif: pemilih warna, daftar pintasan, touch bar</li>
+          <li data-i18n="us2">Alat kreatif: pemilih warna</li>
+          <li data-i18n="us5">Daftar pintasan dan touch bar <span class="later">Segera hadir</span></li>
           <li data-i18n="us3">Chat AI</li>
           <li data-i18n="us4">Kirim teks dan file dua arah dengan HP</li>
       </ul>
@@ -255,7 +257,7 @@ const translations = {
     'ultra-for': 'A work buddy on your screen', 'ultra-h': 'Everything in <span class="pro-lyric">Pro</span>, plus',
     u1: 'AI status: Claude Code, Codex, Gemini, Cursor, Antigravity', u2: 'Meeting mode and privacy dots for mic and camera', u3: 'File copy progress in the notch',
     u4: 'Repeating reminders', u5: 'Multiple monitors',
-    us1: 'How much AI usage you have left', us2: 'Creative tools: color picker, shortcut list, touch bar', us3: 'AI chat', us4: 'Send text and files both ways with your phone',
+    us1: 'How much AI usage you have left', us2: 'Creative tools: color picker', us5: 'Shortcut list and touch bar <span class="later">Coming soon</span>', us3: 'AI chat', us4: 'Send text and files both ways with your phone',
     'old-h': 'Already claimed your free Ultra?', 'old-p': "Ultra stays yours for the 2.x series. Just sign in with the same Google account. The claim period ended on December 20, 2026.",
     'new-h': 'New to Grump?', 'new-p': 'Try Ultra free for a month with your Google account. After that you go back to Free, and your data and settings stay.',
     refund: 'About refunds. Pro and Ultra are bought once and cannot be refunded, so try Free or the free month of Ultra before you buy. If you pay twice for the same order, or your payment goes through but the plan does not turn on and we cannot fix it, we refund you. Send your order number to <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>. More in the <a href="terms.html">Terms</a>.',
