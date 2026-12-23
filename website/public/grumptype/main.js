@@ -85,7 +85,7 @@
 
   // Progress also lives with the Google account of whoever signed in on the website (../masuk.html): the server keeps the best of
   // every browser. Without a sign-in, or without internet, this browser's own copy is enough to play on.
-  const SERVER = "https://grump-server.grumpnotch.workers.dev", SESSION = "grump-session", OWNER = "grumptype-akun";
+  const SERVER = "https://grump-server.grumpnotch.workers.dev", SESSION = "grump-session", OWNER = "grumptype-akun", NAME = "grumptype-nama", GUEST = "grumptype-tamu", SPARE = "grumptype-cadangan";
   const read = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
   const write = (key, text) => { try { text ? localStorage.setItem(key, text) : localStorage.removeItem(key); } catch { /* Forgotten after closing. */ } };
   // Every number of the save only grows.
@@ -104,37 +104,98 @@
       link.href = state === "out" ? "../masuk.html?dari=grumptype" : "../masuk.html";
     }
   }
+  const ask = (path, body, session) => fetch(SERVER + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(session && { Authorization: `Bearer ${session}` }) },
+    body: JSON.stringify(body),
+    keepalive: true,
+    signal: AbortSignal.timeout(10000),
+  });
+  // `me`: the player's own line on the leaderboard, null without one.
+  let me = null;
+  async function known(line) {
+    me = line;
+    if (me) {
+      write(NAME, me.name);
+      if (missing) { missing = false; who.close(); }
+    }
+    else if (read(NAME)) {
+      // Typed without internet, or run out after a long time: ask for it again before bothering the player.
+      const problem = await claim(read(NAME));
+      if (problem && problem !== "net") {
+        write(NAME, "");
+        askName(problem);
+      } else if (!problem) again = true;
+    } else askName();
+    drawBoard();
+  }
+  /** Takes a username. Gives back what is wrong with it: "taken", "bad", "often", "net", or nothing. */
+  async function claim(name) {
+    const session = read(SESSION);
+    if (!session && !read(GUEST)) write(GUEST, btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""));
+    try {
+      const answer = await ask("/grumptype/name", { name, ...(!session && { guest: read(GUEST) }) }, session);
+      if (!answer.ok) return { 400: "bad", 409: "taken", 429: "often" }[answer.status] || "net";
+      me = (await answer.json()).me;
+      write(NAME, me.name);
+      return "";
+    } catch { return "net"; }
+  }
   async function sync() {
     if (syncing) { again = true; return; }
-    const session = read(SESSION);
-    if (!session) return show("out");
+    again = false;
+    const session = read(SESSION), guest = read(GUEST);
+    if (!session) {
+      show("out");
+      // Signed out: the name went with the account.
+      if (!guest && read(OWNER)) write(NAME, "");
+      if (!guest) {
+        await known(null);
+        if (again) { again = false; sync(); }
+        return;
+      }
+    }
     syncing = true;
-    show("busy");
+    if (session) show("busy");
     try {
       const owner = read(OWNER);
-      const answer = await fetch(`${SERVER}/grumptype`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${session}` },
-        body: JSON.stringify({ save: read(KEY), ...(owner && { owner }) }),
-        keepalive: true,
-        signal: AbortSignal.timeout(10000),
-      });
+      const answer = await ask("/grumptype", { save: read(KEY), ...(session && owner && { owner }), ...(guest && { guest }) }, session);
       // Signed out or changed to another account meanwhile: this answer is not for whoever plays now.
       if (read(SESSION) !== session) again = true;
+      else if (!session) {
+        if (!answer.ok) throw answer.status;
+        await known((await answer.json()).me);
+      }
       else if (answer.status === 401) {
         write(SESSION, "");
         write("grump-email", "");
-        show("out");
+        again = true;
       } else if (!answer.ok) throw answer.status;
       else {
         const mine = await answer.json(), other = Boolean(owner) && owner !== mine.owner, now = read(KEY);
-        const next = other ? mine.save : best(now, mine.save);
+        let next = other ? mine.save : best(now, mine.save);
+        // Progress put aside when a guest took over this browser (see below) comes back to its account.
+        const [whose, spare] = read(SPARE).split("|");
+        if (whose === mine.owner) {
+          next = best(next, spare);
+          write(SPARE, "");
+          if (best(mine.save, spare) !== best(mine.save, "")) again = true;
+        }
         write(OWNER, mine.owner);
+        // The guest's name went along to the account, if it had none yet.
+        write(GUEST, "");
+        if (other && !mine.me) write(NAME, "");
         if (next !== now) { write(KEY, next); fresh = true; }
         swapped = swapped || other;
         show("saved");
+        await known(mine.me);
       }
-    } catch { show("failed"); }
+    } catch {
+      if (session) show("failed");
+      // Without internet a name is still asked for; it is checked later.
+      if (!read(NAME)) askName();
+    }
+    loadBoard();
     syncing = false;
     if (again) { again = false; sync(); }
   }
@@ -143,11 +204,113 @@
     e.preventDefault();
     sync();
   });
-  addEventListener("online", () => state === "failed" && sync());
+  addEventListener("online", () => sync());
   addEventListener("storage", (e) => e.key === SESSION && sync());
   // The Back button can bring this page back as it was before the sign-in.
   addEventListener("pageshow", (e) => e.persisted && sync());
+
+  // Whoever has no username is asked for one in the menu, before a round.
+  const who = el("who");
+  let place = 0, missing = false, changing = false;
+  const PROBLEMS = { bad: "Nama itu nggak bisa dipakai. Coba yang lain ya.", taken: "Nama itu sudah dipakai orang lain. Coba yang lain ya.", often: "Kamu sudah sering ganti nama. Coba lagi sejam lagi ya." };
+  function askName(problem = "", change = false) {
+    [missing, changing] = [!change, change];
+    el("name-problem").textContent = PROBLEMS[problem] || "";
+    openName();
+  }
+  function openName() {
+    if (who.open || !(missing || changing) || (missing && place !== 1)) return;
+    const signedIn = Boolean(read(SESSION));
+    el("who-title").textContent = changing ? "Ganti username" : "Mau main pakai nama apa?";
+    el("who-google").hidden = signedIn || changing;
+    el("name-later").hidden = !changing;
+    el("name-go").textContent = changing ? "Simpan" : "Main";
+    el("name").value = changing ? read(NAME) : "";
+    who.showModal();
+    el("name").focus();
+  }
+  who.oncancel = (e) => { if (missing) e.preventDefault(); };
+  // Some browsers let a second Esc through.
+  who.onclose = () => { changing = false; if (missing) openName(); else canvas.focus({ preventScroll: true }); };
+  el("name-later").onclick = () => who.close();
+  el("name").oninput = () => { el("name-problem").textContent = ""; el("name").removeAttribute("aria-invalid"); };
+  el("who-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const name = el("name").value.trim(), go = el("name-go"), say = go.textContent;
+    const wrong = (text) => {
+      el("name-problem").textContent = text;
+      el("name").setAttribute("aria-invalid", "true");
+      el("name").focus();
+    };
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) return wrong("Pakai 3 sampai 16 huruf, angka, atau garis bawah ya.");
+    go.disabled = true;
+    go.textContent = "Sebentar…";
+    // The progress here may belong to an account that signed out: it is put aside for it, and the guest starts fresh.
+    if (!read(SESSION) && read(OWNER)) {
+      write(SPARE, `${read(OWNER)}|${read(KEY)}`);
+      for (const key of [OWNER, KEY, GUEST]) write(key, "");
+      fresh = swapped = true;
+    }
+    const problem = await claim(name);
+    go.disabled = false;
+    go.textContent = say;
+    if (problem && (problem !== "net" || changing)) return wrong(PROBLEMS[problem] || "Belum tersambung. Cek internetmu, terus coba lagi ya!");
+    write(NAME, name);
+    missing = changing = false;
+    who.close();
+    sync();
+  };
+
+  // The leaderboard under the laptop.
+  let list = null, all = false, boardFailed = false;
+  const digits = new Intl.NumberFormat("id-ID");
+  function row(line, className = "") {
+    const tr = document.createElement("tr");
+    if (className) tr.className = className;
+    for (const text of line ? [line.rank, line.name, line.level, line.wpm, digits.format(line.score)] : ["", "", "", "", ""]) tr.append(Object.assign(document.createElement("td"), { textContent: text }));
+    return tr;
+  }
+  function drawBoard() {
+    const name = read(NAME), rows = [], shown = (list || []).slice(0, all ? 50 : 10);
+    if (!list && !boardFailed) for (let i = 0; i < 5; i++) rows.push(row(null, "wait"));
+    for (const line of shown) rows.push(row(line, [line.rank === 1 && "first", me && line.name === me.name && "mine"].filter(Boolean).join(" ")));
+    if (list && me?.rank && !shown.some((line) => line.name === me.name)) rows.push(row(null, "gap"), row(me, "mine apart"));
+    el("rows").replaceChildren(...rows);
+    document.querySelector("#board table").hidden = !rows.length;
+    el("board-note").textContent = boardFailed && !list ? "Leaderboardnya belum bisa dimuat. Cek internetmu, terus coba lagi ya!" : list && !list.length ? "Belum ada yang masuk. Selesaikan satu ronde buat jadi yang pertama." : "";
+    el("more").hidden = boardFailed && !list ? false : !list || list.length <= 10;
+    el("more").textContent = !list ? "Coba lagi" : all ? "Lihat 10 besar" : `Lihat ${list.length} besar`;
+    const change = Object.assign(document.createElement("button"), { type: "button", textContent: "Ganti nama", onclick: () => askName("", true) });
+    el("you").replaceChildren(...(!name ? ["Total skor terbaik dari semua level."] : [me?.rank ? `Kamu di nomor ${me.rank} sebagai ${name}.` : `Kamu main sebagai ${name}. Selesaikan satu ronde buat masuk.`, " ", change]));
+  }
+  async function loadBoard() {
+    try {
+      const answer = await fetch(`${SERVER}/grumptype/board`, { signal: AbortSignal.timeout(10000) });
+      if (!answer.ok) throw answer.status;
+      list = (await answer.json()).entries;
+      boardFailed = false;
+    } catch { boardFailed = true; }
+    drawBoard();
+  }
+  el("more").onclick = () => {
+    if (list) { all = !all; drawBoard(); } else { boardFailed = false; drawBoard(); loadBoard(); }
+  };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const slide = (to) => to.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+  for (const link of document.querySelectorAll(".rank")) link.addEventListener("click", async (e) => {
+    e.preventDefault();
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    slide(el("board"));
+    el("board-title").focus({ preventScroll: true });
+    loadBoard();
+  });
+  el("up").onclick = (e) => { e.preventDefault(); slide(el("laptop")); canvas.focus({ preventScroll: true }); };
+  // The engine keeps the wheel for itself, but here it scrolls to the leaderboard.
+  addEventListener("wheel", (e) => e.target === canvas && e.stopImmediatePropagation(), { capture: true, passive: true });
+
+  drawBoard();
   sync();
+  if (!read(SESSION) && !read(GUEST)) loadBoard();
 
   miniquad_add_plugin({
     name: "grumptype",
@@ -188,10 +351,12 @@
       };
       imports.env.grump_ready = () => {
         el("loading").classList.add("done");
-        canvas.focus();
+        if (!who.open) canvas.focus({ preventScroll: true });
       };
-      imports.env.grump_front = (place) => {
-        el("grump").hidden = el("small").hidden = el("safe").hidden = !place;
+      imports.env.grump_front = (now) => {
+        place = now;
+        el("corners").hidden = el("safe").hidden = !place;
+        openName();
         clearTimeout(asking);
         if (place === 2) played();
         // The menu comes first, so 0 means someone started.
@@ -203,7 +368,9 @@
 
   // Keys go to the game wherever the page was clicked last, except on a button or link.
   addEventListener("keydown", (e) => {
-    if (document.activeElement === document.body) canvas.focus();
+    if (document.activeElement === document.body) canvas.focus({ preventScroll: true });
+    // Typing brings the game back into view.
+    if (document.activeElement === canvas && scrollY > 120 && !e.ctrlKey && !e.metaKey && !e.altKey) scrollTo(0, 0);
     // Tab changes the language in the game; with Shift it still leaves the board.
     if (e.key === "Tab" && document.activeElement === canvas && !e.shiftKey) e.preventDefault();
   }, true);
