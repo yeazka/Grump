@@ -33,9 +33,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--cream); outline
 /* The laptop: as large as fits in both directions, with the painting's own shape as its screen. */
 main { flex: none; min-height: calc(var(--tall) - 76px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px 20px; }
 #laptop { --wide: min(1240px, 100vw - 112px, (var(--tall) - 156px) * 1.777); width: var(--wide); }
-/* While the server is down: one line over the laptop, which gives up the room for it. */
-#down { max-width: 1100px; margin: 0 0 14px; color: #ffc188; font-size: 15px; text-align: center; text-wrap: balance; }
-.down #laptop { --wide: min(1240px, 100vw - 112px, (var(--tall) - 196px) * 1.777); }
 #lid { padding: clamp(6px, 1vw, 12px); border-radius: clamp(14px, 2vw, 26px) clamp(14px, 2vw, 26px) 0 0; background: #050506; box-shadow: 0 0 0 2px #3a3d45, 0 24px 60px rgb(0 0 0 / .7); }
 #screen { position: relative; aspect-ratio: 1672 / 941; overflow: hidden; border-radius: clamp(8px, 1.3vw, 16px) clamp(8px, 1.3vw, 16px) 4px 4px; background: var(--board); color: var(--cream); }
 #base { position: relative; width: calc(100% + clamp(28px, 6vw, 80px)); height: clamp(9px, 1.4vw, 17px); margin-left: calc(clamp(28px, 6vw, 80px) / -2); border-radius: 3px 3px 14px 14px; background: linear-gradient(#5a5e68, #33363d 22%, #1b1d21); }
@@ -53,25 +50,39 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none;
 #corners, #safe { display: flex; gap: 8px; pointer-events: none; }
 .corner { display: none; pointer-events: auto; align-items: center; gap: 8px; white-space: nowrap; min-height: 44px; padding: 9px 16px; background: #2b2324; color: var(--cream); font-size: 14px; }
 #safe { right: max(16px, env(safe-area-inset-right)); }
-#turn { display: none; max-width: 19em; margin: 28px 0 0; text-align: center; text-wrap: balance; }
 
 /* The screen alone: full screen on a computer, and always on a phone lying on its side, where the keys need all the room. */
 #screen:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
 #screen:fullscreen :is(#small, #safe .corner, .rank) { display: flex; }
+/* With its keyboard up an upright phone can look like one on its side, hence the :not. */
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  header, #base, #down { display: none; }
-  main { height: var(--tall); min-height: 0; padding: 0; }
-  #laptop { width: 100%; height: 100%; }
-  #lid { height: 100%; padding: 0; border-radius: 0; box-shadow: none; }
-  #screen { height: 100%; aspect-ratio: auto; border-radius: 0; }
-  #screen:not(:fullscreen) :is(#grump, .rank), #safe .corner { display: flex; }
+  html:not(.upright) :is(header, #base) { display: none; }
+  html:not(.upright) main { height: var(--tall); min-height: 0; padding: 0; }
+  html:not(.upright) #laptop { width: 100%; height: 100%; }
+  html:not(.upright) #lid { height: 100%; padding: 0; border-radius: 0; box-shadow: none; }
+  html:not(.upright) #screen { height: 100%; aspect-ratio: auto; border-radius: 0; }
+  html:not(.upright) #screen:not(:fullscreen) :is(#grump, .rank), html:not(.upright) #safe .corner { display: flex; }
 }
-/* Upright on a phone the keys are too small to hit: the laptop is a picture then. */
-@media (orientation: portrait) and (pointer: coarse) { #turn { display: block; } canvas { pointer-events: none; } main { min-height: 0; padding-top: 24px; } }
+/* Upright, a phone types with its own keyboard (main.js sets the classes). The game fills the width, and the page can still be
+   pushed up from it: the touches go to #screen. While the keyboard is up the game has all that is left above it. */
+.upright canvas { pointer-events: none; }
+.upright main { min-height: 0; padding: 0; }
+.upright #base { display: none; }
+.upright #laptop { width: min(100%, max(430px, (var(--tall) - 76px) * .68)); }
+.upright #lid { padding: 0; border-radius: 0; box-shadow: none; }
+.upright #screen { aspect-ratio: 640 / 941; border-radius: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.upright #screen:fullscreen { aspect-ratio: auto; }
+.upright #loading img { object-fit: cover; }
+#typed { position: absolute; left: 0; top: 0; width: 1px; height: 24px; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; background: none; color: transparent; caret-color: transparent; font-size: 16px; pointer-events: none; }
+.typing, .typing body { overflow: hidden; overscroll-behavior: none; }
+.typing #screen, .typing #screen:fullscreen { position: fixed; left: 0; top: var(--seen-top, 0px); z-index: 20; width: 100%; height: min(var(--seen, 100%), 147vw); aspect-ratio: auto; touch-action: none; }
+/* Nothing of the page shows under the game while the keyboard is on its way. */
+.typing #screen::after { content: ""; position: fixed; inset: 0; z-index: -1; background: #000; }
+.typing #corners, .typing #safe { display: none; }
 @media (max-width: 980px) { header .home { display: none; } }
 @media (max-width: 800px) { header .account span { display: none; } }
 @media (max-width: 720px) { header { gap: 0; } header :is(.rank, #full) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } header :is(.rank, #full) { justify-content: center; width: 44px; padding: 0; } header .quiet svg { width: 21px; height: 21px; margin: 0; } }
-@media (max-width: 560px) { header { padding: 0 8px 0 14px; } main { padding: 0 14px 60px; } #laptop, .down #laptop { --wide: calc(100vw - 56px); }  #brand { gap: 9px; font-size: 18px; } #brand i { margin-left: -9px; } #state { top: 52%; font-size: 13px; } }
+@media (max-width: 560px) { header { padding: 0 8px 0 14px; } html:not(.upright) main { padding: 0 14px 60px; } #laptop { --wide: calc(100vw - 56px); }  #brand { gap: 9px; font-size: 18px; } #brand i { margin-left: -9px; } #state { top: 52%; font-size: 13px; } }
 @media (hover: hover) and (pointer: fine) { button:hover, .pill:hover { background: #ff9436; } .quiet:hover { background: none; color: #ff9a3d; } #full:hover { color: #ffc188; } .corner:hover { background: #3a2f27; } }
 
 .card { width: min(480px, calc(100vw - 24px)); max-height: calc(var(--tall) - 16px); margin: auto; padding: 26px 28px; border: 0; border-radius: 28px; background: var(--grain), linear-gradient(118deg, #fff 0 14%, #e6e8eb 27%, #fff 39%, #cfd3d8 53%, #fff 64%, #d9dce0 79%, #fff 94%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .9), 0 24px 48px rgb(0 0 0 / .45); color: #1d1210; outline: none; overflow: auto; scrollbar-width: none; }
@@ -169,7 +180,6 @@ button:disabled { opacity: .6; cursor: default; }
 #pages > table { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 @media (max-width: 700px) { #board td:nth-child(3) span { display: none; } #board td img { margin: 0; } #board :is(th, td):nth-child(3) { text-align: center; } }
 @media (max-width: 560px) { #board { padding: 24px 10px 64px; } #sheet { padding: 26px 10px 18px; } #board :is(th, td) { padding-left: 6px; padding-right: 6px; } #board th { font-size: 13px; } #board td { height: 52px; font-size: 15px; } #board td:first-child { width: 40px; } #board :is(th, td):nth-child(4) { display: none; } }
-.card #who-down { margin: 16px 0 0; color: #363a41; font-size: 14px; }
 @media (max-height: 460px) { #who label { margin-top: 8px; } #who-google { margin-top: 12px; padding-top: 12px; } }
 @media (hover: hover) and (pointer: fine) { .card :is(button, .pill):hover { --glow: .55; } #you button:hover { background: #221b16; } #turner button:enabled:hover { background: #35241b; } }
 

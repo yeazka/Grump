@@ -3,9 +3,9 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-3aaed6ea3a.wasm", SIZE = 13339568;
+  const GAME = "grumptype-ac3bae2f5f.wasm", SIZE = 13360306;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "a36ce60938";
+  const VERSION = "2a71c26ead";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -133,37 +133,13 @@
       link.href = state === "out" ? "../masuk.html?dari=grumptype" : "../masuk.html";
     }
   }
-  // For the night of 23 December 2026, when the server's daily quota ran out: a small one for guests and the leaderboard. It knows
-  // no accounts, and after BACK its address may belong to someone else, so it is never asked again.
-  const NIGHT = "https://orbit-server.tail45fd45.ts.net", BACK = Date.UTC(2026, 11, 24, 0, 10);
-  let night = false, down = false;
-  function tell(now) {
-    down = now;
-    document.documentElement.classList.toggle("down", down);
-    el("down").hidden = !down;
-    el("down").textContent = !down ? "" : `Server utama lagi down sampai sekitar jam 07.00 WIB. Kamu tetap bisa main, ${read(SESSION) ? "progressmu tersimpan di browser ini dulu." : "skormu kami simpan manual dulu."}`;
-    atDoor();
-  }
-  // Signing in does not work then either.
-  function atDoor() {
-    const signedIn = Boolean(read(SESSION));
-    el("who-google").hidden = signedIn || changing || down;
-    el("who-down").hidden = signedIn || changing || !down;
-  }
-  async function reach(path, options, session) {
-    const answer = await fetch(SERVER + path, { ...options, signal: giveUp(10000) });
-    tell(answer.status >= 500 && Date.now() < BACK);
-    if (answer.status < 500 || session || Date.now() > BACK) { night = false; return answer; }
-    const other = await fetch(NIGHT + path, { ...options, signal: giveUp(10000) }).catch(() => answer);
-    night = other !== answer && other.status < 500;
-    return other;
-  }
+  const reach = (path, options) => fetch(SERVER + path, { ...options, signal: giveUp(10000) });
   const ask = (path, body, session) => reach(path, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(session && { Authorization: `Bearer ${session}` }) },
     body: JSON.stringify(body),
     keepalive: true,
-  }, session);
+  });
   // `me`: the player's own line on the leaderboard, null without one.
   let me = null;
   async function known(line) {
@@ -175,8 +151,7 @@
     else if (read(NAME)) {
       // Typed without internet, or run out after a long time: ask for it again before bothering the player.
       const problem = await claim(read(NAME));
-      // The night's server does not know whose name it was before, so nobody loses theirs over it.
-      if (problem && problem !== "net" && !night) {
+      if (problem && problem !== "net") {
         write(NAME, "");
         askName(problem);
       } else if (!problem) again = true;
@@ -276,7 +251,7 @@
   }
   function openName() {
     if (who.open || support.open || !(missing || changing) || (missing && place !== 1)) return;
-    atDoor();
+    el("who-google").hidden = Boolean(read(SESSION)) || changing;
     el("who-title").textContent = changing ? "Ganti username" : "Mau main pakai nama apa?";
     el("name-later").hidden = !changing;
     el("name-go").textContent = changing ? "Simpan" : "Main";
@@ -317,7 +292,7 @@
   };
 
   // The leaderboard under the laptop.
-  let list = null, all = false, boardFailed = false, partial = false, players = 0, page = 1;
+  let list = null, all = false, boardFailed = false, players = 0, page = 1;
   const PAGE = 50, pages = new Map(), track = el("pages");
   const digits = new Intl.NumberFormat("id-ID");
   const places = (() => { try { return new Intl.DisplayNames(["id"], { type: "region" }); } catch { return null; } })();
@@ -390,18 +365,16 @@
     drawPages();
     el("live").hidden = !list || boardFailed;
     el("board-note").textContent = boardFailed && !(all ? pages.has(page) : list) ? "Leaderboardnya belum bisa dimuat. Cek internetmu, terus coba lagi ya!" : list && !list.length ? "Belum ada yang masuk. Selesaikan satu ronde buat jadi yang pertama." : "";
-    if (partial && !boardFailed) el("board-note").textContent = "Leaderboard sementara, isinya yang main malam ini. Daftar lengkapnya balik sekitar jam 07.00 WIB.";
     el("more").hidden = boardFailed && !list ? false : !list || players <= 10;
     el("more").textContent = !list ? "Coba lagi" : all ? "Lihat 10 besar" : `Lihat semua ${digits.format(players)} pemain`;
     const change = Object.assign(document.createElement("button"), { type: "button", textContent: "Ganti nama", onclick: () => askName("", true) });
-    el("you").replaceChildren(...(!name ? ["Total skor terbaik dari semua level."] : [me?.rank ? `Kamu di nomor ${me.rank} sebagai ${name}.` : down && read(SESSION) ? `Kamu main sebagai ${name}. Skormu masuk lagi setelah servernya normal.` : `Kamu main sebagai ${name}. Selesaikan satu ronde buat masuk.`, " ", change]));
+    el("you").replaceChildren(...(!name ? ["Total skor terbaik dari semua level."] : [me?.rank ? `Kamu di nomor ${me.rank} sebagai ${name}.` : `Kamu main sebagai ${name}. Selesaikan satu ronde buat masuk.`, " ", change]));
   }
   async function loadBoard(which = all ? page : 1) {
     try {
       const answer = await reach(`/grumptype/board${which > 1 ? `?page=${which}` : ""}`);
       if (!answer.ok) throw answer.status;
       const got = await answer.json();
-      partial = night;
       players = got.players;
       pages.set(which, got.entries);
       if (which === 1) list = got.entries;
@@ -513,6 +486,8 @@
         if (!place) count("play", "player");
       };
       imports.env.grump_fingers = () => (fingers ? 1 : 0);
+      imports.env.grump_upright = () => (document.documentElement.classList.contains("upright") ? 1 : 0);
+      imports.env.grump_keyboard = (wanted) => { if (!wanted) typed.blur(); };
     },
   });
 
@@ -549,6 +524,95 @@
   setInterval(turn, 2000);
   document.addEventListener("visibilitychange", () => document.hidden || look());
   for (const kind of ["keydown", "pointerdown", "wheel", "touchmove"]) addEventListener(kind, () => { still = Date.now(); }, { capture: true, passive: true });
+
+  // An upright phone types with its own keyboard, into a field nobody sees. Browsers only bring a keyboard up during a touch,
+  // so the page asks the game right then whether this touch leads to typing.
+  const typed = el("typed"), root = document.documentElement, eye = window.visualViewport;
+  const isUpright = () => fingers && (screen.orientation?.type ? screen.orientation.type.startsWith("portrait") : "orientation" in window ? window.orientation % 180 === 0 : matchMedia("(orientation: portrait)").matches);
+  let before = "", highest = 0, lifted = false;
+  const engine = () => (typeof wasm_exports === "object" && wasm_exports?.grumptype_types ? wasm_exports : null);
+  /** The game gets what the keyboard leaves. */
+  function fitScreen() {
+    if (eye) {
+      root.style.setProperty("--seen", `${eye.height}px`);
+      root.style.setProperty("--seen-top", `${eye.offsetTop}px`);
+      highest = Math.max(highest, eye.height);
+      // Put away with the phone's Back button: the field keeps the focus, but nobody can type.
+      if (root.classList.contains("typing")) {
+        if (eye.height < highest - 120) lifted = true;
+        else if (lifted) typed.blur();
+      }
+    }
+    if (engine()) window.onresize?.();
+  }
+  function turnPhone() {
+    const upright = isUpright();
+    if (upright !== root.classList.contains("upright")) {
+      root.classList.toggle("upright", upright);
+      typed.hidden = !upright;
+      [highest, lifted] = [0, false];
+      if (!upright) stopTyping();
+    }
+    fitScreen();
+  }
+  function stopTyping() {
+    lifted = false;
+    if (document.activeElement === typed) typed.blur();
+    if (!root.classList.contains("typing")) return;
+    root.classList.remove("typing");
+    engine()?.grumptype_away();
+    scrollTo(0, 0);
+    if (engine()) window.onresize?.();
+  }
+  turnPhone();
+  eye?.addEventListener("resize", fitScreen);
+  eye?.addEventListener("scroll", fitScreen);
+  addEventListener("resize", turnPhone);
+  screen.orientation?.addEventListener?.("change", turnPhone);
+  addEventListener("orientationchange", () => setTimeout(turnPhone, 60));
+  // The touch must not take the focus from the field, or the keyboard would jump.
+  el("screen").addEventListener("mousedown", (e) => { if (root.classList.contains("typing")) e.preventDefault(); });
+  el("screen").addEventListener("touchmove", (e) => { if (root.classList.contains("typing") && e.cancelable) e.preventDefault(); }, { passive: false });
+  el("screen").addEventListener("click", (e) => {
+    const game = engine(), box = canvas.getBoundingClientRect();
+    if (!game || !root.classList.contains("upright") || e.target.closest("a, button, #loading:not(.done)")) return;
+    const [x, y] = [e.clientX - box.left, e.clientY - box.top];
+    if (y > box.height) return;
+    const types = game.grumptype_types(x / box.width, y / box.height);
+    if (types) { typed.focus({ preventScroll: true }); before = typed.value = ""; }
+    // The engine counts in real pixels: a finger that comes down and goes up again.
+    const [across, down] = [x * canvas.width / box.width, y * canvas.height / box.height];
+    game.touch(10, 7, across, down);
+    game.touch(12, 7, across, down);
+    // The game sees the touch in its next picture, and only then may the screen change its shape.
+    if (types) requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (document.activeElement !== typed || root.classList.contains("typing")) return;
+      root.classList.add("typing");
+      fitScreen();
+    }));
+  });
+  typed.onblur = () => setTimeout(() => { if (document.activeElement !== typed) stopTyping(); }, 120);
+  typed.addEventListener("input", () => {
+    const now = typed.value, game = engine();
+    // Only what came on top counts: a keyboard that corrects an earlier word types nothing.
+    const more = now.length > before.length ? [...now.slice(before.length)] : [];
+    const keys = more.filter((c) => /[a-z ]/i.test(c));
+    before = now;
+    if (game && keys.length) {
+      game.key_press(keys[0].toLowerCase().charCodeAt(0));
+      // A whole word at once was swiped or picked from a list.
+      if (keys.filter((c) => c !== " ").length > 1) game.key_press("~".charCodeAt(0));
+    }
+    // Emptied now and then, between two words, as some keyboards lose their place otherwise.
+    if (now.length > 80 && now.endsWith(" ")) before = typed.value = "";
+  });
+  typed.addEventListener("keydown", (e) => {
+    const code = { Enter: 257, Escape: 256 }[e.key], game = engine();
+    if (!code || !game) return;
+    e.preventDefault();
+    game.key_down(code, 0, false);
+    requestAnimationFrame(() => requestAnimationFrame(() => game.key_up(code, 0)));
+  });
 
   // Keys go to the game wherever the page was clicked last, except on a button or link.
   addEventListener("keydown", (e) => {
