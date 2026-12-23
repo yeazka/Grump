@@ -148,7 +148,16 @@ button:disabled { opacity: .6; cursor: default; }
 #board-note { margin: 20px 0 8px; color: #e9e2dc; font-weight: 500; }
 #board-note:empty { display: none; }
 #more { margin-top: 12px; }
+/* Every rank, 50 to a page: the pages lie side by side and are swiped. */
+#turner { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; border-radius: 12px; background: #211611; }
+#turner[hidden], #pages[hidden] { display: none; }
+#turner button { display: grid; place-items: center; width: 52px; height: 48px; border-radius: 12px; background: none; color: #ffb066; }
+#turner button:disabled { color: rgb(255 255 255 / .28); cursor: default; }
+#range { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+#pages { position: relative; display: flex; align-items: flex-start; gap: 24px; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+#pages::-webkit-scrollbar { display: none; }
+#pages > table { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 @media (max-width: 700px) { #board td:nth-child(3) span { display: none; } #board td img { margin: 0; } #board :is(th, td):nth-child(3) { text-align: center; } }
 @media (max-width: 560px) { #board { padding: 24px 10px 64px; } #sheet { padding: 26px 10px 18px; } #board :is(th, td) { padding-left: 6px; padding-right: 6px; } #board th { font-size: 13px; } #board td { height: 52px; font-size: 15px; } #board td:first-child { width: 40px; } #board :is(th, td):nth-child(4) { display: none; } }
 @media (max-height: 460px) { #who label { margin-top: 8px; } #who-google { margin-top: 12px; padding-top: 12px; } }
-@media (hover: hover) and (pointer: fine) { .card :is(button, .pill):hover { --glow: .55; } #you button:hover { background: #221b16; } }
+@media (hover: hover) and (pointer: fine) { .card :is(button, .pill):hover { --glow: .55; } #you button:hover { background: #221b16; } #turner button:enabled:hover { background: #35241b; } }

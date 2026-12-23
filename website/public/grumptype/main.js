@@ -3,7 +3,7 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-7a1fa47f30.wasm", SIZE = 13229392;
+  const GAME = "grumptype-6afcce6469.wasm", SIZE = 13281876;
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -85,7 +85,7 @@
 
   // Progress also lives with the Google account of whoever signed in on the website (../masuk.html): the server keeps the best of
   // every browser. Without a sign-in, or without internet, this browser's own copy is enough to play on.
-  const SERVER = "https://grump-server.grumpnotch.workers.dev", SESSION = "grump-session", OWNER = "grumptype-akun", NAME = "grumptype-nama", GUEST = "grumptype-tamu", SPARE = "grumptype-cadangan";
+  const SERVER = "https://grump-server.grumpnotch.workers.dev", SESSION = "grump-session", OWNER = "grumptype-akun", NAME = "grumptype-nama", GUEST = "grumptype-tamu", SPARE = "grumptype-cadangan", THEME = "grumptype-tema";
   const read = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
   const write = (key, text) => { try { text ? localStorage.setItem(key, text) : localStorage.removeItem(key); } catch { /* Forgotten after closing. */ } };
   // Every number of the save only grows.
@@ -264,7 +264,8 @@
   };
 
   // The leaderboard under the laptop.
-  let list = null, all = false, boardFailed = false;
+  let list = null, all = false, boardFailed = false, players = 0, page = 1;
+  const PAGE = 50, pages = new Map(), track = el("pages");
   const digits = new Intl.NumberFormat("id-ID");
   const places = (() => { try { return new Intl.DisplayNames(["id"], { type: "region" }); } catch { return null; } })();
   /** The flag and the name of a country. Windows has no flags of its own, so they are pictures. */
@@ -289,35 +290,91 @@
     }
     return tr;
   }
+  const ranked = (line) => row(line, [["", "gold", "silver", "bronze"][line.rank], me && line.name === me.name && "mine"].filter(Boolean).join(" "));
+  /** Every rank, 50 to a page, side by side. Only the page in view and the ones beside it are loaded. */
+  function drawPages() {
+    track.hidden = el("turner").hidden = !all;
+    if (!all) return;
+    const count = Math.max(1, Math.ceil(players / PAGE)), head = el("rows").parentElement.tHead;
+    while (track.children.length > count) track.lastElementChild.remove();
+    while (track.children.length < count) {
+      const table = document.createElement("table");
+      table.append(head.cloneNode(true), document.createElement("tbody"));
+      track.append(table);
+    }
+    page = Math.min(page, count);
+    [...track.children].forEach((table, i) => {
+      const near = Math.abs(i + 1 - page) < 2, lines = pages.get(i + 1);
+      table.inert = i + 1 !== page;
+      if (near) table.tBodies[0].replaceChildren(...(lines ? lines.map(ranked) : Array.from({ length: 5 }, () => row(null, "wait"))));
+      else table.tBodies[0].replaceChildren();
+    });
+    const first = (page - 1) * PAGE + 1;
+    el("range").textContent = `${digits.format(first)}\u2013${digits.format(Math.min(first + PAGE - 1, players))} dari ${digits.format(players)}`;
+    el("before").disabled = page === 1;
+    el("after").disabled = page === count;
+    fitPages();
+  }
+  // As tall as the page in view: the last one is often short.
+  const fitPages = () => { if (all) track.style.height = `${track.children[page - 1].offsetHeight}px`; };
+  const turnTo = (to) => track.scrollTo({ left: track.children[to - 1].offsetLeft - track.children[0].offsetLeft, behavior: calm.matches ? "auto" : "smooth" });
+  /** After a swipe or a button: the next 50 are read from their first line. */
+  function turned() {
+    const now = Math.round(track.scrollLeft / (track.clientWidth + 24)) + 1;
+    if (!all || now === page) return;
+    page = now;
+    drawBoard();
+    loadBoard(page);
+    if (el("turner").getBoundingClientRect().top <= 0) scrollBy({ top: el("you").getBoundingClientRect().bottom + 14, behavior: "instant" });
+  }
   function drawBoard() {
-    const name = read(NAME), rows = [], shown = (list || []).slice(0, all ? 50 : 10);
+    const name = read(NAME), rows = [], shown = (list || []).slice(0, 10);
     if (!list && !boardFailed) for (let i = 0; i < 5; i++) rows.push(row(null, "wait"));
-    for (const line of shown) rows.push(row(line, [["", "gold", "silver", "bronze"][line.rank], me && line.name === me.name && "mine"].filter(Boolean).join(" ")));
+    for (const line of shown) rows.push(ranked(line));
     if (list && me?.rank && !shown.some((line) => line.name === me.name)) rows.push(row(null, "gap"), row(me, "mine apart"));
     el("rows").replaceChildren(...rows);
-    document.querySelector("#board table").hidden = !rows.length;
+    el("rows").parentElement.hidden = all || !rows.length;
+    drawPages();
     el("live").hidden = !list || boardFailed;
-    el("board-note").textContent = boardFailed && !list ? "Leaderboardnya belum bisa dimuat. Cek internetmu, terus coba lagi ya!" : list && !list.length ? "Belum ada yang masuk. Selesaikan satu ronde buat jadi yang pertama." : "";
-    el("more").hidden = boardFailed && !list ? false : !list || list.length <= 10;
-    el("more").textContent = !list ? "Coba lagi" : all ? "Lihat 10 besar" : `Lihat ${list.length} besar`;
+    el("board-note").textContent = boardFailed && !(all ? pages.has(page) : list) ? "Leaderboardnya belum bisa dimuat. Cek internetmu, terus coba lagi ya!" : list && !list.length ? "Belum ada yang masuk. Selesaikan satu ronde buat jadi yang pertama." : "";
+    el("more").hidden = boardFailed && !list ? false : !list || players <= 10;
+    el("more").textContent = !list ? "Coba lagi" : all ? "Lihat 10 besar" : `Lihat semua ${digits.format(players)} pemain`;
     const change = Object.assign(document.createElement("button"), { type: "button", textContent: "Ganti nama", onclick: () => askName("", true) });
     el("you").replaceChildren(...(!name ? ["Total skor terbaik dari semua level."] : [me?.rank ? `Kamu di nomor ${me.rank} sebagai ${name}.` : `Kamu main sebagai ${name}. Selesaikan satu ronde buat masuk.`, " ", change]));
   }
-  async function loadBoard() {
+  async function loadBoard(which = all ? page : 1) {
     try {
-      const answer = await fetch(`${SERVER}/grumptype/board`, { signal: AbortSignal.timeout(10000) });
+      const answer = await fetch(`${SERVER}/grumptype/board${which > 1 ? `?page=${which}` : ""}`, { signal: AbortSignal.timeout(10000) });
       if (!answer.ok) throw answer.status;
-      list = (await answer.json()).entries;
+      const got = await answer.json();
+      players = got.players;
+      pages.set(which, got.entries);
+      if (which === 1) list = got.entries;
       boardFailed = false;
     } catch { boardFailed = true; }
     drawBoard();
+    if (!all || boardFailed || which !== page) return;
+    for (const beside of [page + 1, page - 1]) if (beside > 0 && beside <= track.children.length && !pages.has(beside)) loadBoard(beside);
   }
   el("more").onclick = () => {
-    if (list) { all = !all; drawBoard(); } else { boardFailed = false; drawBoard(); loadBoard(); }
+    if (list) {
+      all = !all;
+      page = 1;
+      drawBoard();
+      track.scrollLeft = 0;
+      if (all) loadBoard();
+      else if (el("you").getBoundingClientRect().top < 0) slide(el("board"));
+    } else { boardFailed = false; drawBoard(); loadBoard(); }
   };
+  el("before").onclick = () => turnTo(page - 1);
+  el("after").onclick = () => turnTo(page + 1);
+  let resting = 0;
+  if ("onscrollend" in window) track.addEventListener("scrollend", turned);
+  else track.addEventListener("scroll", () => { clearTimeout(resting); resting = setTimeout(turned, 140); }, { passive: true });
+  addEventListener("resize", fitPages);
   // Live while someone is looking at it.
   let watched = false;
-  new IntersectionObserver((entries) => { watched = entries.at(-1).isIntersecting; }).observe(el("rows").parentElement);
+  new IntersectionObserver((entries) => { watched = entries.at(-1).isIntersecting; }).observe(el("sheet"));
   setInterval(() => { if (watched && document.visibilityState === "visible" && list) loadBoard(); }, 20000);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const slide = (to) => to.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
@@ -354,6 +411,9 @@
         clearTimeout(soon);
         soon = setTimeout(sync, 600);
       };
+      // The chosen theme stays on this device, apart from the progress.
+      imports.env.grump_chosen = () => parseInt(read(THEME), 10) || 0;
+      imports.env.grump_choose = (theme) => write(THEME, theme ? String(theme) : "");
       imports.env.grump_fresh = () => {
         if (!fresh) return 0;
         fresh = swapped = false;
@@ -379,7 +439,8 @@
       };
       imports.env.grump_front = (now) => {
         place = now;
-        el("corners").hidden = el("safe").hidden = !place;
+        // In the setting and at a gift the game has the whole picture.
+        el("corners").hidden = el("safe").hidden = !place || place === 3;
         openName();
         clearTimeout(asking);
         if (place === 2) played();
