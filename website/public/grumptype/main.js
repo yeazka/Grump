@@ -5,7 +5,7 @@
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
   const GAME = "grumptype-3aaed6ea3a.wasm", SIZE = 13339568;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "c925a76b86";
+  const VERSION = "e9e1787c99";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -133,13 +133,23 @@
       link.href = state === "out" ? "../masuk.html?dari=grumptype" : "../masuk.html";
     }
   }
-  const ask = (path, body, session) => fetch(SERVER + path, {
+  // For the night of 23 December 2026, when the server's daily quota ran out: a small one for guests and the leaderboard. It knows
+  // no accounts, and after BACK its address may belong to someone else, so it is never asked again.
+  const NIGHT = "https://orbit-server.tail45fd45.ts.net", BACK = Date.UTC(2026, 11, 24, 0, 10);
+  let night = false;
+  async function reach(path, options, session) {
+    const answer = await fetch(SERVER + path, { ...options, signal: giveUp(10000) });
+    if (answer.status < 500 || session || Date.now() > BACK) { night = false; return answer; }
+    const other = await fetch(NIGHT + path, { ...options, signal: giveUp(10000) }).catch(() => answer);
+    night = other !== answer && other.status < 500;
+    return other;
+  }
+  const ask = (path, body, session) => reach(path, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(session && { Authorization: `Bearer ${session}` }) },
     body: JSON.stringify(body),
     keepalive: true,
-    signal: giveUp(10000),
-  });
+  }, session);
   // `me`: the player's own line on the leaderboard, null without one.
   let me = null;
   async function known(line) {
@@ -151,7 +161,8 @@
     else if (read(NAME)) {
       // Typed without internet, or run out after a long time: ask for it again before bothering the player.
       const problem = await claim(read(NAME));
-      if (problem && problem !== "net") {
+      // The night's server does not know whose name it was before, so nobody loses theirs over it.
+      if (problem && problem !== "net" && !night) {
         write(NAME, "");
         askName(problem);
       } else if (!problem) again = true;
@@ -293,7 +304,7 @@
   };
 
   // The leaderboard under the laptop.
-  let list = null, all = false, boardFailed = false, players = 0, page = 1;
+  let list = null, all = false, boardFailed = false, partial = false, players = 0, page = 1;
   const PAGE = 50, pages = new Map(), track = el("pages");
   const digits = new Intl.NumberFormat("id-ID");
   const places = (() => { try { return new Intl.DisplayNames(["id"], { type: "region" }); } catch { return null; } })();
@@ -366,6 +377,7 @@
     drawPages();
     el("live").hidden = !list || boardFailed;
     el("board-note").textContent = boardFailed && !(all ? pages.has(page) : list) ? "Leaderboardnya belum bisa dimuat. Cek internetmu, terus coba lagi ya!" : list && !list.length ? "Belum ada yang masuk. Selesaikan satu ronde buat jadi yang pertama." : "";
+    if (partial && !boardFailed) el("board-note").textContent = "Leaderboard sementara, isinya yang main malam ini. Daftar lengkapnya balik besok pagi.";
     el("more").hidden = boardFailed && !list ? false : !list || players <= 10;
     el("more").textContent = !list ? "Coba lagi" : all ? "Lihat 10 besar" : `Lihat semua ${digits.format(players)} pemain`;
     const change = Object.assign(document.createElement("button"), { type: "button", textContent: "Ganti nama", onclick: () => askName("", true) });
@@ -373,9 +385,10 @@
   }
   async function loadBoard(which = all ? page : 1) {
     try {
-      const answer = await fetch(`${SERVER}/grumptype/board${which > 1 ? `?page=${which}` : ""}`, { signal: giveUp(10000) });
+      const answer = await reach(`/grumptype/board${which > 1 ? `?page=${which}` : ""}`);
       if (!answer.ok) throw answer.status;
       const got = await answer.json();
+      partial = night;
       players = got.players;
       pages.set(which, got.entries);
       if (which === 1) list = got.entries;
