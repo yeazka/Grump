@@ -3,7 +3,7 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-7ded446c80.wasm", SIZE = 13229237;
+  const GAME = "grumptype-7a1fa47f30.wasm", SIZE = 13229392;
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -83,6 +83,72 @@
     el("send").textContent = "Kirim";
   };
 
+  // Progress also lives with the Google account of whoever signed in on the website (../masuk.html): the server keeps the best of
+  // every browser. Without a sign-in, or without internet, this browser's own copy is enough to play on.
+  const SERVER = "https://grump-server.grumpnotch.workers.dev", SESSION = "grump-session", OWNER = "grumptype-akun";
+  const read = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
+  const write = (key, text) => { try { text ? localStorage.setItem(key, text) : localStorage.removeItem(key); } catch { /* Forgotten after closing. */ } };
+  // Every number of the save only grows.
+  const best = (a, b) => {
+    const [x, y] = [a, b].map((text) => text.split(" ").filter(Boolean).map(Number));
+    return Array.from({ length: Math.max(x.length, y.length) }, (_, i) => Math.max(x[i] || 0, y[i] || 0)).join(" ");
+  };
+  // `swapped`: the progress here was someone else's, and the game still has it in mind until it asks for the new one.
+  let state = "", syncing = false, again = false, fresh = false, swapped = false, soon = 0;
+  function show(next) {
+    state = next;
+    for (const link of document.querySelectorAll(".account")) {
+      const [short, more] = { out: ["Login", " buat simpan progress"], busy: ["Menyimpan…"], saved: ["Progress tersimpan"], failed: ["Belum tersimpan", ", coba lagi"] }[state];
+      // On a narrow screen only the first part shows.
+      link.replaceChildren(short, Object.assign(document.createElement("span"), { textContent: more || "" }));
+      link.href = state === "out" ? "../masuk.html?dari=grumptype" : "../masuk.html";
+    }
+  }
+  async function sync() {
+    if (syncing) { again = true; return; }
+    const session = read(SESSION);
+    if (!session) return show("out");
+    syncing = true;
+    show("busy");
+    try {
+      const owner = read(OWNER);
+      const answer = await fetch(`${SERVER}/grumptype`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${session}` },
+        body: JSON.stringify({ save: read(KEY), ...(owner && { owner }) }),
+        keepalive: true,
+        signal: AbortSignal.timeout(10000),
+      });
+      // Signed out or changed to another account meanwhile: this answer is not for whoever plays now.
+      if (read(SESSION) !== session) again = true;
+      else if (answer.status === 401) {
+        write(SESSION, "");
+        write("grump-email", "");
+        show("out");
+      } else if (!answer.ok) throw answer.status;
+      else {
+        const mine = await answer.json(), other = Boolean(owner) && owner !== mine.owner, now = read(KEY);
+        const next = other ? mine.save : best(now, mine.save);
+        write(OWNER, mine.owner);
+        if (next !== now) { write(KEY, next); fresh = true; }
+        swapped = swapped || other;
+        show("saved");
+      }
+    } catch { show("failed"); }
+    syncing = false;
+    if (again) { again = false; sync(); }
+  }
+  for (const link of document.querySelectorAll(".account")) link.addEventListener("click", (e) => {
+    if (state !== "failed") return;
+    e.preventDefault();
+    sync();
+  });
+  addEventListener("online", () => state === "failed" && sync());
+  addEventListener("storage", (e) => e.key === SESSION && sync());
+  // The Back button can bring this page back as it was before the sign-in.
+  addEventListener("pageshow", (e) => e.persisted && sync());
+  sync();
+
   miniquad_add_plugin({
     name: "grumptype",
     version: 1,
@@ -96,7 +162,15 @@
       };
       imports.env.grump_store = (from, len) => {
         const text = new TextDecoder().decode(new Uint8Array(wasm_memory.buffer, from, len).slice());
-        try { localStorage.setItem(KEY, text); } catch { /* Then it is forgotten after closing. */ }
+        if (swapped) return;
+        write(KEY, best(read(KEY), text));
+        clearTimeout(soon);
+        soon = setTimeout(sync, 600);
+      };
+      imports.env.grump_fresh = () => {
+        if (!fresh) return 0;
+        fresh = swapped = false;
+        return 1;
       };
       // The game asks where it is and stays shut on another website, or in a frame of one.
       imports.env.grump_host = (to, room) => {
@@ -117,7 +191,7 @@
         canvas.focus();
       };
       imports.env.grump_front = (place) => {
-        el("grump").hidden = el("small").hidden = !place;
+        el("grump").hidden = el("small").hidden = el("safe").hidden = !place;
         clearTimeout(asking);
         if (place === 2) played();
         // The menu comes first, so 0 means someone started.

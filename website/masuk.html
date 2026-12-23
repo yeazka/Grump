@@ -164,6 +164,9 @@ const store = {
   del: (s, key) => { try { window[s].removeItem(key); } catch { /* storage is off */ } }
 };
 let account = null;
+// Whoever came from GrumpType (?dari=grumptype) goes straight back to the game.
+let toGame = false;
+const signedIn = () => { if (toGame) location.replace('grumptype/'); else show('in'); };
 let errorKey = '';
 
 function showError(key) {
@@ -205,7 +208,7 @@ async function signIn() {
   try {
     const verifier = random(), state = random();
     const challenge = b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
-    if (!store.set('sessionStorage', FLOW, JSON.stringify({ verifier, state, lang: lang() }))) throw new Error('storage');
+    if (!store.set('sessionStorage', FLOW, JSON.stringify({ verifier, state, lang: lang(), game: toGame }))) throw new Error('storage');
     location.assign(SERVER + '/auth/google/start?' + new URLSearchParams({ web: '1', challenge, challenge_method: 'S256', state }));
   } catch {
     showError('login_failed');
@@ -228,7 +231,7 @@ async function loadAccount() {
     if (!res.ok || !res.body.account) return show('down');
     account = res.body.account;
     renderAccount();
-    show('in');
+    signedIn();
   } catch {
     show('down');
   }
@@ -246,7 +249,7 @@ async function finishSignIn(query, flow) {
     store.set('localStorage', SESSION, res.body.session);
     account = res.body.account;
     renderAccount();
-    show('in');
+    signedIn();
   } catch {
     showError('login_failed');
     show('out');
@@ -295,6 +298,7 @@ const returning = query.has('code') || query.has('error');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(() => {});
 setLang((query.get('lang') || (returning && flow && flow.lang)) === 'en' ? 'en' : 'id');
 playButton();
+toGame = returning ? !!(flow && flow.game) : query.get('dari') === 'grumptype';
 if (returning) {
   history.replaceState(null, '', location.pathname);
   finishSignIn(query, flow);

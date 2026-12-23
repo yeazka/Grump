@@ -16,6 +16,7 @@ header { display: flex; align-items: center; gap: 10px; width: min(1240px, 100%)
 button, .pill, .corner { font: inherit; border: 0; border-radius: 999px; min-height: 48px; padding: 11px 22px; background: var(--orange); color: #1d1210; text-decoration: none; cursor: pointer; transition: transform 150ms ease-out, background-color 150ms ease; }
 .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .pill svg { margin-left: -3px; }
+.pill.account { gap: 0; white-space: pre; }
 .quiet { background: #221b16; color: #ece5de; }
 button:active, .pill:active, .corner:active { transform: scale(.97); }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
@@ -36,22 +37,24 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none;
 #track { height: 10px; border-radius: 5px; background: #3a3132; overflow: hidden; }
 #bar { height: 100%; border-radius: 5px; background: var(--orange); transform-origin: left; transform: scaleX(0); }
 .corner { position: absolute; z-index: 2; left: max(16px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); display: none; align-items: center; min-height: 44px; padding: 9px 16px; background: #2b2324; color: var(--cream); font-size: 14px; }
+#safe { left: auto; right: max(16px, env(safe-area-inset-right)); }
 #turn { display: none; max-width: 19em; margin: 28px 0 0; text-align: center; text-wrap: balance; }
 
 /* The screen alone: full screen on a computer, and always on a phone lying on its side, where the keys need all the room. */
 #screen:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
-#screen:fullscreen #small { display: flex; }
+#screen:fullscreen #small, #screen:fullscreen #safe { display: flex; }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   header, #base { display: none; }
   main { padding: 0; }
   #laptop { width: 100%; height: 100%; }
   #lid { height: 100%; padding: 0; border-radius: 0; box-shadow: none; }
   #screen { height: 100%; aspect-ratio: auto; border-radius: 0; }
-  #screen:not(:fullscreen) #grump { display: flex; }
+  #screen:not(:fullscreen) #grump, #safe { display: flex; }
 }
 /* Upright on a phone the keys are too small to hit: the laptop is a picture then. */
 @media (orientation: portrait) and (pointer: coarse) { #turn { display: block; } canvas { pointer-events: none; } }
-@media (max-width: 560px) { header { padding: 0 14px; gap: 8px; } main { padding: 0 14px 60px; } #laptop { --wide: calc(100vw - 56px); } .pill { padding: 10px 13px; font-size: 13px; } .pill svg { display: none; } #brand { gap: 9px; font-size: 18px; } #brand i { margin-left: -9px; } #state { top: 52%; font-size: 13px; } }
+@media (max-width: 640px) { header .quiet:not(.account) { display: none; } }
+@media (max-width: 560px) { header { padding: 0 14px; gap: 8px; } main { padding: 0 14px 60px; } #laptop { --wide: calc(100vw - 56px); } .pill { padding: 10px 13px; font-size: 13px; } .pill svg, .pill.account span { display: none; } #brand { gap: 9px; font-size: 18px; } #brand i { margin-left: -9px; } #state { top: 52%; font-size: 13px; } }
 @media (hover: hover) and (pointer: fine) { button:hover, .pill:hover { background: #ff9436; } .quiet:hover, .corner:hover { background: #3a2f27; } }
 
 #review { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 16px); margin: auto; padding: 26px 28px; border: 2px solid #5a4a45; border-radius: 16px; background: #221c1d; color: var(--cream); outline: none; overflow: auto; }
