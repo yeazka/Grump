@@ -100,7 +100,9 @@
     for (const link of document.querySelectorAll(".account")) {
       const [short, more] = { out: ["Login", " buat simpan progress"], busy: ["Menyimpan…"], saved: ["Progress tersimpan"], failed: ["Belum tersimpan", ", coba lagi"] }[state];
       // On a narrow screen only the first part shows.
-      link.replaceChildren(short, Object.assign(document.createElement("span"), { textContent: more || "" }));
+      link.querySelector("b").textContent = short;
+      link.querySelector("span").textContent = more || "";
+      link.dataset.state = state;
       link.href = state === "out" ? "../masuk.html?dari=grumptype" : "../masuk.html";
     }
   }
@@ -264,19 +266,37 @@
   // The leaderboard under the laptop.
   let list = null, all = false, boardFailed = false;
   const digits = new Intl.NumberFormat("id-ID");
+  const places = (() => { try { return new Intl.DisplayNames(["id"], { type: "region" }); } catch { return null; } })();
+  /** The flag and the name of a country. Windows has no flags of its own, so they are pictures. */
+  function country(code) {
+    if (!/^[A-Z]{2}$/.test(code || "")) return ["\u2013"];
+    let name = code;
+    try { name = places?.of(code) || code; } catch { /* The code will do. */ }
+    const flag = Object.assign(document.createElement("img"), { src: `bendera/${code.toLowerCase()}.svg`, alt: name, title: name, width: 28, height: 21, loading: "lazy" });
+    flag.onerror = () => flag.remove();
+    const label = Object.assign(document.createElement("span"), { textContent: name });
+    label.setAttribute("aria-hidden", "true");
+    return [flag, label];
+  }
   function row(line, className = "") {
     const tr = document.createElement("tr");
     if (className) tr.className = className;
-    for (const text of line ? [line.rank, line.name, line.level, line.wpm, digits.format(line.score)] : ["", "", "", "", ""]) tr.append(Object.assign(document.createElement("td"), { textContent: text }));
+    const cells = line ? [[Object.assign(document.createElement("span"), { className: "place", textContent: line.rank })], [line.name], country(line.country), [line.level], [line.wpm], [digits.format(line.score)]] : Array(6).fill([]);
+    for (const cell of cells) {
+      const td = document.createElement("td");
+      td.append(...cell);
+      tr.append(td);
+    }
     return tr;
   }
   function drawBoard() {
     const name = read(NAME), rows = [], shown = (list || []).slice(0, all ? 50 : 10);
     if (!list && !boardFailed) for (let i = 0; i < 5; i++) rows.push(row(null, "wait"));
-    for (const line of shown) rows.push(row(line, [line.rank === 1 && "first", me && line.name === me.name && "mine"].filter(Boolean).join(" ")));
+    for (const line of shown) rows.push(row(line, [["", "gold", "silver", "bronze"][line.rank], me && line.name === me.name && "mine"].filter(Boolean).join(" ")));
     if (list && me?.rank && !shown.some((line) => line.name === me.name)) rows.push(row(null, "gap"), row(me, "mine apart"));
     el("rows").replaceChildren(...rows);
     document.querySelector("#board table").hidden = !rows.length;
+    el("live").hidden = !list || boardFailed;
     el("board-note").textContent = boardFailed && !list ? "Leaderboardnya belum bisa dimuat. Cek internetmu, terus coba lagi ya!" : list && !list.length ? "Belum ada yang masuk. Selesaikan satu ronde buat jadi yang pertama." : "";
     el("more").hidden = boardFailed && !list ? false : !list || list.length <= 10;
     el("more").textContent = !list ? "Coba lagi" : all ? "Lihat 10 besar" : `Lihat ${list.length} besar`;
@@ -295,6 +315,10 @@
   el("more").onclick = () => {
     if (list) { all = !all; drawBoard(); } else { boardFailed = false; drawBoard(); loadBoard(); }
   };
+  // Live while someone is looking at it.
+  let watched = false;
+  new IntersectionObserver((entries) => { watched = entries.at(-1).isIntersecting; }).observe(el("rows").parentElement);
+  setInterval(() => { if (watched && document.visibilityState === "visible" && list) loadBoard(); }, 20000);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const slide = (to) => to.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
   for (const link of document.querySelectorAll(".rank")) link.addEventListener("click", async (e) => {
