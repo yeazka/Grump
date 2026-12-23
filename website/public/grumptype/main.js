@@ -3,11 +3,14 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-db56839d87.wasm", SIZE = 13306142;
+  const GAME = "grumptype-3aaed6ea3a.wasm", SIZE = 13339568;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "c399f59581";
+  const VERSION = "9c25cf8c15";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
+
+  // Ends a request that takes too long. Phones from before 2022 do not know AbortSignal.timeout.
+  const giveUp = (ms) => { const end = new AbortController(); setTimeout(() => end.abort(), ms); return end.signal; };
 
   // After a few rounds the player is asked for a review: at 5, once more at 15 after "Nanti saja", never again after sending.
   const COUNT = "grumptype-ulasan", POST = "https://grump-masukan.grumpnotch.workers.dev/feedback";
@@ -76,7 +79,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: idea ? "idea" : "cheer", text: `GrumpType: ${star} dari 5 bintang${idea ? "\n" + idea : ""}`, contact: "" }),
-        signal: AbortSignal.timeout(12000),
+        signal: giveUp(12000),
       });
       if (!answer.ok) throw answer.status;
       askAt = 0;
@@ -123,7 +126,7 @@
     headers: { "Content-Type": "application/json", ...(session && { Authorization: `Bearer ${session}` }) },
     body: JSON.stringify(body),
     keepalive: true,
-    signal: AbortSignal.timeout(10000),
+    signal: giveUp(10000),
   });
   // `me`: the player's own line on the leaderboard, null without one.
   let me = null;
@@ -356,7 +359,7 @@
   }
   async function loadBoard(which = all ? page : 1) {
     try {
-      const answer = await fetch(`${SERVER}/grumptype/board${which > 1 ? `?page=${which}` : ""}`, { signal: AbortSignal.timeout(10000) });
+      const answer = await fetch(`${SERVER}/grumptype/board${which > 1 ? `?page=${which}` : ""}`, { signal: giveUp(10000) });
       if (!answer.ok) throw answer.status;
       const got = await answer.json();
       players = got.players;
@@ -395,7 +398,7 @@
 
   // Live while someone is looking at it.
   let watched = false;
-  new IntersectionObserver((entries) => { watched = entries.at(-1).isIntersecting; }).observe(el("sheet"));
+  new IntersectionObserver((entries) => { watched = entries[entries.length - 1].isIntersecting; }).observe(el("sheet"));
   setInterval(() => { if (watched && document.visibilityState === "visible" && list) loadBoard(); }, 20000);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const slide = (to) => to.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
@@ -480,7 +483,7 @@
   async function look() {
     if (!VERSION || newer) return;
     try {
-      const answer = await fetch(`versi.json?t=${Date.now()}`, { cache: "no-store", signal: AbortSignal.timeout(10000) });
+      const answer = await fetch(`versi.json?t=${Date.now()}`, { cache: "no-store", signal: giveUp(10000) });
       const { versi, mulai } = await answer.json();
       // Once per version: if the old files come back all the same, the page stays as it is.
       if (versi && versi !== VERSION && sessionStorage.getItem(TRIED) !== versi) newer = { versi, from: Date.parse(mulai) || 0 };
@@ -492,7 +495,7 @@
     turning = true;
     try {
       // The browser may keep the old files for ten minutes, so they are fetched past its cache first.
-      const files = await Promise.all(["./", "main.js", "halaman.css", "kaca.js", "mesin.js"].map((file) => fetch(file, { cache: "reload", signal: AbortSignal.timeout(15000) })));
+      const files = await Promise.all(["./", "main.js", "halaman.css", "kaca.js", "mesin.js"].map((file) => fetch(file, { cache: "reload", signal: giveUp(15000) })));
       if (files.every((file) => file.ok) && quiet()) {
         sessionStorage.setItem(TRIED, newer.versi);
         sessionStorage.setItem(RENEWED, "1");
