@@ -4,6 +4,8 @@
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
   const GAME = "grumptype-db56839d87.wasm", SIZE = 13306142;
+  // web/versi.py fills this in and writes the same into versi.json.
+  const VERSION = "c399f59581";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -32,7 +34,11 @@
     // As plain text it goes in one request. If it fails, nobody needs to know.
     fetch(POST.replace("feedback", "hit"), { method: "POST", body: JSON.stringify({ what: all }), keepalive: true }).catch(() => {});
   }
-  count("visit", "visitor");
+  // A page that loaded a newer version by itself (see `turn`) is not another visit.
+  const RENEWED = "grumptype-baru";
+  let renewed = false;
+  try { renewed = Boolean(sessionStorage.getItem(RENEWED)); sessionStorage.removeItem(RENEWED); } catch { /* Then it counts. */ }
+  if (!renewed) count("visit", "visitor");
   function played() {
     count("round");
     plays++;
@@ -454,6 +460,7 @@
       };
       imports.env.grump_front = (now) => {
         place = now;
+        still = Date.now();
         // In the setting and at a gift the game has the whole picture.
         el("corners").hidden = el("safe").hidden = !place || place === 3;
         openName();
@@ -465,6 +472,40 @@
       imports.env.grump_fingers = () => (fingers ? 1 : 0);
     },
   });
+
+  // A page left open looks for a newer version now and then, and loads it at a quiet moment: never in a round, in a window that is
+  // open, or while the progress is on its way.
+  const TRIED = "grumptype-versi";
+  let newer = null, still = Date.now(), turning = false;
+  async function look() {
+    if (!VERSION || newer) return;
+    try {
+      const answer = await fetch(`versi.json?t=${Date.now()}`, { cache: "no-store", signal: AbortSignal.timeout(10000) });
+      const { versi, mulai } = await answer.json();
+      // Once per version: if the old files come back all the same, the page stays as it is.
+      if (versi && versi !== VERSION && sessionStorage.getItem(TRIED) !== versi) newer = { versi, from: Date.parse(mulai) || 0 };
+    } catch { /* No internet, or no storage: later. */ }
+  }
+  async function turn() {
+    const quiet = () => (place === 1 || place === 2) && Date.now() - still > (document.hidden ? 0 : scrollY > 200 ? 60000 : 8000) && !document.querySelector("dialog[open]") && !syncing && !swapped;
+    if (!newer || turning || Date.now() < newer.from || !quiet()) return;
+    turning = true;
+    try {
+      // The browser may keep the old files for ten minutes, so they are fetched past its cache first.
+      const files = await Promise.all(["./", "main.js", "halaman.css", "kaca.js", "mesin.js"].map((file) => fetch(file, { cache: "reload", signal: AbortSignal.timeout(15000) })));
+      if (files.every((file) => file.ok) && quiet()) {
+        sessionStorage.setItem(TRIED, newer.versi);
+        sessionStorage.setItem(RENEWED, "1");
+        location.reload();
+        return;
+      }
+    } catch { /* Tried again at the next look. */ }
+    turning = false;
+  }
+  setInterval(look, 120000);
+  setInterval(turn, 2000);
+  document.addEventListener("visibilitychange", () => document.hidden || look());
+  for (const kind of ["keydown", "pointerdown", "wheel", "touchmove"]) addEventListener(kind, () => { still = Date.now(); }, { capture: true, passive: true });
 
   // Keys go to the game wherever the page was clicked last, except on a button or link.
   addEventListener("keydown", (e) => {
@@ -478,7 +519,7 @@
   async function start() {
     el("again").hidden = true;
     el("track").hidden = false;
-    el("word").textContent = "Sebentar, lagi nyiapin kapurnya";
+    el("word").textContent = renewed ? "Ada versi baru, lagi dipasang" : "Sebentar, lagi nyiapin kapurnya";
     try {
       const answer = await fetch(GAME);
       if (!answer.ok) throw new Error(answer.status);
