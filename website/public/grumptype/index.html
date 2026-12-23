@@ -40,7 +40,10 @@
           <canvas id="glcanvas" tabindex="1" aria-label="Papan permainan GrumpType"></canvas>
           <input id="typed" type="text" aria-label="Ketik di sini" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" data-1p-ignore data-lpignore="true" hidden>
           <div id="loading">
-            <img src="muat.webp" alt="" width="1280" height="720">
+            <picture>
+              <source srcset="muat-tegak.webp" media="(orientation: portrait) and (pointer: coarse)" width="640" height="941">
+              <img src="muat.webp" alt="" width="1280" height="720">
+            </picture>
             <div id="state">
               <p id="word" role="status">Sebentar, lagi nyiapin kapurnya</p>
               <div id="track"><div id="bar"></div></div>
