@@ -137,7 +137,7 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
   <img src="assets/wallpapers/grump-red-hills-loop-poster.webp" alt="" fetchpriority="high" width="1920" height="1080">
   <nav class="top">
     <a class="brand" href="index.html"><img src="assets/grump-logo.jpg" alt="" width="38" height="38"><span aria-hidden="true">Grump</span><i aria-hidden="true">.</i><span class="sr" data-i18n="back">Kembali ke Grump</span></a>
-    <div class="right"><a class="signin glass" href="masuk.html" data-i18n="signin">Masuk</a><div class="langs glass" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="id" aria-pressed="true">ID</button></div></div>
+    <div class="right"><a class="signin glass" href="masuk.html" data-login data-i18n="signin">Login</a><div class="langs glass" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="id" aria-pressed="true">ID</button></div></div>
   </nav>
   <div class="intro">
     <h1 data-i18n="h1">Pilih Grump-mu</h1>
@@ -242,11 +242,12 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
   <a href="index.html" data-i18n="back">Kembali ke Grump</a>
   <span><a href="privacy.html" data-i18n="fp">Kebijakan privasi</a> &nbsp; <a href="terms.html" data-i18n="ft">Syarat</a></span>
 </footer>
+<script src="assets/akun-chip.js"></script>
 <script>
 const translations = {
   id: {},
   en: {
-    fp: 'Privacy policy', ft: 'Terms', back: 'Back to Grump', signin: 'Sign in', h1: 'Pick your Grump', lead: "Pay once and it's yours for the whole 2.x series. No monthly bill.",
+    fp: 'Privacy policy', ft: 'Terms', back: 'Back to Grump', signin: 'Login', h1: 'Pick your Grump', lead: "Pay once and it's yours for the whole 2.x series. No monthly bill.",
     status: "Pro and Ultra can't be bought yet. The waitlist is open.",
     'wait-h': 'Waitlist for Pro and Ultra', 'wait-p': "No payment at all. Leave your email and we'll tell you when you can buy.", 'wait-plan': 'Plan', 'wait-btn': 'Join', 'wait-note': 'Your email is only used for this news. More in the <a href="privacy.html">privacy policy</a>.',
     'free-for': 'The core of Grump, no account', 'free-per': 'forever', 'free-btn': 'Download Grump', 'free-h': 'What you get',
