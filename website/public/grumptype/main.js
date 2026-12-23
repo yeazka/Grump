@@ -5,7 +5,7 @@
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
   const GAME = "grumptype-3aaed6ea3a.wasm", SIZE = 13339568;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "e9e1787c99";
+  const VERSION = "a36ce60938";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -136,9 +136,23 @@
   // For the night of 23 December 2026, when the server's daily quota ran out: a small one for guests and the leaderboard. It knows
   // no accounts, and after BACK its address may belong to someone else, so it is never asked again.
   const NIGHT = "https://orbit-server.tail45fd45.ts.net", BACK = Date.UTC(2026, 11, 24, 0, 10);
-  let night = false;
+  let night = false, down = false;
+  function tell(now) {
+    down = now;
+    document.documentElement.classList.toggle("down", down);
+    el("down").hidden = !down;
+    el("down").textContent = !down ? "" : `Server utama lagi down sampai sekitar jam 07.00 WIB. Kamu tetap bisa main, ${read(SESSION) ? "progressmu tersimpan di browser ini dulu." : "skormu kami simpan manual dulu."}`;
+    atDoor();
+  }
+  // Signing in does not work then either.
+  function atDoor() {
+    const signedIn = Boolean(read(SESSION));
+    el("who-google").hidden = signedIn || changing || down;
+    el("who-down").hidden = signedIn || changing || !down;
+  }
   async function reach(path, options, session) {
     const answer = await fetch(SERVER + path, { ...options, signal: giveUp(10000) });
+    tell(answer.status >= 500 && Date.now() < BACK);
     if (answer.status < 500 || session || Date.now() > BACK) { night = false; return answer; }
     const other = await fetch(NIGHT + path, { ...options, signal: giveUp(10000) }).catch(() => answer);
     night = other !== answer && other.status < 500;
@@ -262,9 +276,8 @@
   }
   function openName() {
     if (who.open || support.open || !(missing || changing) || (missing && place !== 1)) return;
-    const signedIn = Boolean(read(SESSION));
+    atDoor();
     el("who-title").textContent = changing ? "Ganti username" : "Mau main pakai nama apa?";
-    el("who-google").hidden = signedIn || changing;
     el("name-later").hidden = !changing;
     el("name-go").textContent = changing ? "Simpan" : "Main";
     el("name").value = changing ? read(NAME) : "";
@@ -377,11 +390,11 @@
     drawPages();
     el("live").hidden = !list || boardFailed;
     el("board-note").textContent = boardFailed && !(all ? pages.has(page) : list) ? "Leaderboardnya belum bisa dimuat. Cek internetmu, terus coba lagi ya!" : list && !list.length ? "Belum ada yang masuk. Selesaikan satu ronde buat jadi yang pertama." : "";
-    if (partial && !boardFailed) el("board-note").textContent = "Leaderboard sementara, isinya yang main malam ini. Daftar lengkapnya balik besok pagi.";
+    if (partial && !boardFailed) el("board-note").textContent = "Leaderboard sementara, isinya yang main malam ini. Daftar lengkapnya balik sekitar jam 07.00 WIB.";
     el("more").hidden = boardFailed && !list ? false : !list || players <= 10;
     el("more").textContent = !list ? "Coba lagi" : all ? "Lihat 10 besar" : `Lihat semua ${digits.format(players)} pemain`;
     const change = Object.assign(document.createElement("button"), { type: "button", textContent: "Ganti nama", onclick: () => askName("", true) });
-    el("you").replaceChildren(...(!name ? ["Total skor terbaik dari semua level."] : [me?.rank ? `Kamu di nomor ${me.rank} sebagai ${name}.` : `Kamu main sebagai ${name}. Selesaikan satu ronde buat masuk.`, " ", change]));
+    el("you").replaceChildren(...(!name ? ["Total skor terbaik dari semua level."] : [me?.rank ? `Kamu di nomor ${me.rank} sebagai ${name}.` : down && read(SESSION) ? `Kamu main sebagai ${name}. Skormu masuk lagi setelah servernya normal.` : `Kamu main sebagai ${name}. Selesaikan satu ronde buat masuk.`, " ", change]));
   }
   async function loadBoard(which = all ? page : 1) {
     try {
