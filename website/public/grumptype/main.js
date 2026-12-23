@@ -3,7 +3,7 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-6afcce6469.wasm", SIZE = 13281876;
+  const GAME = "grumptype-db56839d87.wasm", SIZE = 13306142;
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -39,6 +39,8 @@
     keep();
     // The score gets its moment first; whoever starts the next round before that is asked after it.
     if (askAt && plays >= askAt) asking = setTimeout(() => {
+      // Not over the QRIS: the next round asks again.
+      if (support.open) return;
       el("why").textContent = `Kamu sudah main ${plays} kali. Kasih bintang dan saranmu ya, biar gamenya makin seru!`;
       el("review").showModal();
       // Not on the first star: the space bar of someone still typing would pick it.
@@ -95,13 +97,17 @@
   };
   // `swapped`: the progress here was someone else's, and the game still has it in mind until it asks for the new one.
   let state = "", syncing = false, again = false, fresh = false, swapped = false, soon = 0;
+  // A phone's bar has room for one word.
+  const narrow = matchMedia("(max-width: 480px)");
+  narrow.onchange = () => state && show(state);
   function show(next) {
     state = next;
     for (const link of document.querySelectorAll(".account")) {
       const [short, more] = { out: ["Login", " buat simpan progress"], busy: ["Menyimpan…"], saved: ["Progress tersimpan"], failed: ["Belum tersimpan", ", coba lagi"] }[state];
+      const word = narrow.matches && { busy: "Sebentar…", saved: "Tersimpan", failed: "Coba lagi" }[state];
       // On a narrow screen only the first part shows.
-      link.querySelector("b").textContent = short;
-      link.querySelector("span").textContent = more || "";
+      link.querySelector("b").textContent = word || short;
+      link.querySelector("span").textContent = (!word && more) || "";
       link.dataset.state = state;
       link.href = state === "out" ? "../masuk.html?dari=grumptype" : "../masuk.html";
     }
@@ -212,7 +218,7 @@
   addEventListener("pageshow", (e) => e.persisted && sync());
 
   // Whoever has no username is asked for one in the menu, before a round.
-  const who = el("who");
+  const who = el("who"), support = el("support");
   let place = 0, missing = false, changing = false;
   const PROBLEMS = { bad: "Nama itu nggak bisa dipakai. Coba yang lain ya.", taken: "Nama itu sudah dipakai orang lain. Coba yang lain ya.", often: "Kamu sudah sering ganti nama. Coba lagi sejam lagi ya." };
   function askName(problem = "", change = false) {
@@ -221,7 +227,7 @@
     openName();
   }
   function openName() {
-    if (who.open || !(missing || changing) || (missing && place !== 1)) return;
+    if (who.open || support.open || !(missing || changing) || (missing && place !== 1)) return;
     const signedIn = Boolean(read(SESSION));
     el("who-title").textContent = changing ? "Ganti username" : "Mau main pakai nama apa?";
     el("who-google").hidden = signedIn || changing;
@@ -372,6 +378,15 @@
   if ("onscrollend" in window) track.addEventListener("scrollend", turned);
   else track.addEventListener("scroll", () => { clearTimeout(resting); resting = setTimeout(turned, 140); }, { passive: true });
   addEventListener("resize", fitPages);
+  el("give").onclick = () => { support.showModal(); support.focus(); };
+  el("support-close").onclick = () => support.close();
+  support.onclick = (e) => {
+    const box = support.getBoundingClientRect();
+    if (e.target === support && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) support.close();
+  };
+  // The name may have been waiting behind it.
+  support.onclose = () => { openName(); if (!who.open) canvas.focus({ preventScroll: true }); };
+
   // Live while someone is looking at it.
   let watched = false;
   new IntersectionObserver((entries) => { watched = entries.at(-1).isIntersecting; }).observe(el("sheet"));
@@ -435,7 +450,7 @@
       };
       imports.env.grump_ready = () => {
         el("loading").classList.add("done");
-        if (!who.open) canvas.focus({ preventScroll: true });
+        if (!who.open && !support.open) canvas.focus({ preventScroll: true });
       };
       imports.env.grump_front = (now) => {
         place = now;
