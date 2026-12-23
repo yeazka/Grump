@@ -8,8 +8,8 @@
   const fingers = matchMedia("(pointer: coarse)").matches;
 
   // After a few rounds the player is asked for a review: at 5, once more at 15 after "Nanti saja", never again after sending.
-  const COUNT = "grumptype-ulasan", POST = "";
-  // Without an address the rounds are only counted. The address also has to be in connect-src of index.html.
+  const COUNT = "grumptype-ulasan", POST = "https://grump-masukan.grumpnotch.workers.dev/feedback";
+  // The address also has to be in connect-src of index.html.
   let plays = 0, askAt = 5, asking = 0;
   try {
     const kept = (localStorage.getItem(COUNT) || "").split(" ").map(Number);
@@ -20,7 +20,7 @@
     plays++;
     keep();
     // The score gets its moment first; whoever starts the next round before that is asked after it.
-    if (POST && askAt && plays >= askAt) asking = setTimeout(() => {
+    if (askAt && plays >= askAt) asking = setTimeout(() => {
       el("why").textContent = `Kamu sudah main ${plays} kali. Kasih bintang dan saranmu ya, biar gamenya makin seru!`;
       el("review").showModal();
       // Not on the first star: the space bar of someone still typing would pick it.
@@ -99,7 +99,7 @@
         canvas.focus();
       };
       imports.env.grump_front = (place) => {
-        el("grump").hidden = !place;
+        el("grump").hidden = el("small").hidden = !place;
         clearTimeout(asking);
         if (place === 2) played();
       };
@@ -141,10 +141,16 @@
   }
   el("again").onclick = start;
 
-  // Android can turn the screen itself; on an iPhone only the hand can.
-  if (document.documentElement.requestFullscreen && screen.orientation?.lock) {
-    el("wide").hidden = false;
-    el("wide").onclick = () => document.documentElement.requestFullscreen().then(() => screen.orientation.lock("landscape")).catch(() => { el("wide").hidden = true; });
-  }
+  // Full screen shows the laptop's screen alone. Android turns itself with it; an iPhone has no such button, there turning it by hand does the same.
+  if (document.documentElement.requestFullscreen) {
+    el("full").onclick = () => el("screen").requestFullscreen().then(() => {
+      canvas.focus();
+      return fingers && screen.orientation?.lock?.("landscape");
+    }).catch(() => {});
+    el("small").onclick = () => document.exitFullscreen();
+    document.onfullscreenchange = () => canvas.focus();
+  } else el("full").hidden = true;
+  // The site's typeface comes last, so a slow answer from Google never holds up the game.
+  document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" }));
   start();
 })();

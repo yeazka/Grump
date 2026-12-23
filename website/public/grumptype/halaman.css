@@ -1,25 +1,57 @@
-:root { --board: #161314; --cream: #f1dfc4; --orange: #f57a12; }
+:root { --bg: #0b0704; --board: #161314; --cream: #f1dfc4; --orange: #f57a12; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: var(--board); color: var(--cream); font: 600 17px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; overscroll-behavior: none; }
-canvas { position: fixed; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: #fff; font: 600 16px/1.45 "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#loading { position: fixed; inset: 0; z-index: 1; background: var(--board); transition: opacity 250ms cubic-bezier(.32, .72, 0, 1); }
+
+/* The bar on top: the same mark and buttons as on Grump's own page. */
+header { display: flex; align-items: center; gap: 10px; width: min(1240px, 100%); height: 76px; margin: 0 auto; padding: 0 24px; }
+#brand { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto; padding-right: 8px; border-radius: 9px; color: #fff; font-size: 21px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+#brand span { width: 34px; height: 34px; border: 1px solid rgb(245 122 18 / .42); border-radius: 9px; overflow: hidden; }
+#brand img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.22); }
+#brand i { margin-left: -12px; color: var(--orange); font-style: normal; }
+button, .pill, .corner { font: inherit; border: 0; border-radius: 999px; min-height: 48px; padding: 11px 22px; background: var(--orange); color: #1d1210; text-decoration: none; cursor: pointer; transition: transform 150ms ease-out, background-color 150ms ease; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.pill svg { margin-left: -3px; }
+.quiet { background: #221b16; color: #ece5de; }
+button:active, .pill:active, .corner:active { transform: scale(.97); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+/* The laptop: as large as fits in both directions, with the painting's own shape as its screen. */
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px 20px; }
+#laptop { --wide: min(1240px, 100vw - 112px, (100dvh - 156px) * 1.777); width: var(--wide); }
+#lid { padding: clamp(6px, 1vw, 12px); border-radius: clamp(14px, 2vw, 26px) clamp(14px, 2vw, 26px) 0 0; background: #050506; box-shadow: 0 0 0 2px #3a3d45, 0 32px 96px rgb(0 0 0 / .9); }
+#screen { position: relative; aspect-ratio: 1672 / 941; overflow: hidden; border-radius: clamp(8px, 1.3vw, 16px) clamp(8px, 1.3vw, 16px) 4px 4px; background: var(--board); color: var(--cream); }
+#base { position: relative; width: calc(100% + clamp(28px, 6vw, 80px)); height: clamp(9px, 1.4vw, 17px); margin-left: calc(clamp(28px, 6vw, 80px) / -2); border-radius: 3px 3px 14px 14px; background: linear-gradient(#5a5e68, #33363d 22%, #1b1d21); }
+#base::before { content: ""; position: absolute; left: 50%; top: 0; width: 13%; height: 42%; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #17191d; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#loading { position: absolute; inset: 0; z-index: 1; background: var(--board); transition: opacity 250ms cubic-bezier(.32, .72, 0, 1); }
 #loading.done { opacity: 0; pointer-events: none; }
 #loading img { width: 100%; height: 100%; object-fit: contain; }
-#state { position: absolute; left: 50%; top: 58%; width: min(420px, 78vw); transform: translateX(-50%); text-align: center; }
+#state { position: absolute; left: 50%; top: 58%; width: min(420px, 78%); transform: translateX(-50%); text-align: center; }
 #state p { margin: 0 0 14px; text-wrap: balance; }
 #track { height: 10px; border-radius: 5px; background: #3a3132; overflow: hidden; }
 #bar { height: 100%; border-radius: 5px; background: var(--orange); transform-origin: left; transform: scaleX(0); }
-button, #grump { font: inherit; border: 0; border-radius: 10px; min-height: 48px; padding: 11px 20px; background: var(--orange); color: #1d1210; text-decoration: none; cursor: pointer; transition: transform 150ms ease-out, background-color 150ms ease; }
-button:active, #grump:active { transform: scale(.97); }
-button:focus-visible, #grump:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; box-shadow: 0 0 0 3px var(--board); }
-#grump { position: fixed; z-index: 2; left: max(16px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); min-height: 44px; padding: 9px 15px; background: #2b2324; color: var(--cream); font-size: 15px; }
-@media (hover: hover) and (pointer: fine) { button:hover { background: #ff9436; } #grump:hover { background: #3d3233; } }
-#turn { position: fixed; inset: 0; z-index: 3; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 28px; background: var(--board); text-align: center; font-size: 20px; }
-#turn svg { color: var(--orange); }
-#turn p { margin: 0; max-width: 17em; text-wrap: balance; }
-@media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
+.corner { position: absolute; z-index: 2; left: max(16px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); display: none; align-items: center; min-height: 44px; padding: 9px 16px; background: #2b2324; color: var(--cream); font-size: 14px; }
+#turn { display: none; max-width: 19em; margin: 28px 0 0; text-align: center; text-wrap: balance; }
+
+/* The screen alone: full screen on a computer, and always on a phone lying on its side, where the keys need all the room. */
+#screen:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+#screen:fullscreen #small { display: flex; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  header, #base { display: none; }
+  main { padding: 0; }
+  #laptop { width: 100%; height: 100%; }
+  #lid { height: 100%; padding: 0; border-radius: 0; box-shadow: none; }
+  #screen { height: 100%; aspect-ratio: auto; border-radius: 0; }
+  #screen:not(:fullscreen) #grump { display: flex; }
+}
+/* Upright on a phone the keys are too small to hit: the laptop is a picture then. */
+@media (orientation: portrait) and (pointer: coarse) { #turn { display: block; } canvas { pointer-events: none; } }
+@media (max-width: 560px) { header { padding: 0 14px; gap: 8px; } main { padding: 0 14px 60px; } #laptop { --wide: calc(100vw - 56px); } .pill { padding: 10px 13px; font-size: 13px; } .pill svg { display: none; } #brand { gap: 9px; font-size: 18px; } #brand i { margin-left: -9px; } #state { top: 52%; font-size: 13px; } }
+@media (hover: hover) and (pointer: fine) { button:hover, .pill:hover { background: #ff9436; } .quiet:hover, .corner:hover { background: #3a2f27; } }
+
 #review { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 16px); margin: auto; padding: 26px 28px; border: 2px solid #5a4a45; border-radius: 16px; background: #221c1d; color: var(--cream); outline: none; overflow: auto; }
 #review[open] { animation: arrive 250ms cubic-bezier(.32, .72, 0, 1); }
 #review::backdrop { background: rgb(22 19 20 / .72); }
@@ -43,5 +75,4 @@ button:disabled { opacity: .6; cursor: default; }
 #thanks button { margin-top: 20px; }
 @media (hover: hover) and (pointer: fine) { #later:hover { background: #4a3f40; } #stars label:hover svg { stroke: var(--orange); } }
 @media (max-height: 460px) { #review { width: min(600px, calc(100vw - 24px)); padding: 14px 20px; font-size: 16px; } #review h2 { font-size: 20px; } #stars { margin: 4px 0 4px -8px; } #review #problem { margin: 2px 0; } }
-@media (max-height: 460px) { #grump { font-size: 13px; padding: 11px 11px; } }
-@media (prefers-reduced-motion: reduce) { #loading, button, #grump { transition: none; } #review[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #loading, button, .pill, .corner { transition: none; } #review[open] { animation: none; } }
