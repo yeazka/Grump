@@ -43,21 +43,22 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none;
 #track { height: 10px; border-radius: 5px; background: #3a3132; overflow: hidden; }
 #bar { height: 100%; border-radius: 5px; background: var(--orange); transform-origin: left; transform: scaleX(0); }
 #corners, #safe { position: absolute; z-index: 2; bottom: max(14px, env(safe-area-inset-bottom)); }
-#corners { left: max(16px, env(safe-area-inset-left)); display: flex; gap: 8px; pointer-events: none; }
-.corner { display: none; pointer-events: auto; align-items: center; min-height: 44px; padding: 9px 16px; background: #2b2324; color: var(--cream); font-size: 14px; }
+#corners { left: max(16px, env(safe-area-inset-left)); }
+#corners, #safe { display: flex; gap: 8px; pointer-events: none; }
+.corner { display: none; pointer-events: auto; align-items: center; gap: 8px; white-space: nowrap; min-height: 44px; padding: 9px 16px; background: #2b2324; color: var(--cream); font-size: 14px; }
 #safe { right: max(16px, env(safe-area-inset-right)); }
 #turn { display: none; max-width: 19em; margin: 28px 0 0; text-align: center; text-wrap: balance; }
 
 /* The screen alone: full screen on a computer, and always on a phone lying on its side, where the keys need all the room. */
 #screen:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
-#screen:fullscreen :is(#small, #safe, .rank) { display: flex; }
+#screen:fullscreen :is(#small, #safe .corner, .rank) { display: flex; }
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   header, #base { display: none; }
   main { height: 100dvh; min-height: 0; padding: 0; }
   #laptop { width: 100%; height: 100%; }
   #lid { height: 100%; padding: 0; border-radius: 0; box-shadow: none; }
   #screen { height: 100%; aspect-ratio: auto; border-radius: 0; }
-  #screen:not(:fullscreen) :is(#grump, .rank), #safe { display: flex; }
+  #screen:not(:fullscreen) :is(#grump, .rank), #safe .corner { display: flex; }
 }
 /* Upright on a phone the keys are too small to hit: the laptop is a picture then. */
 @media (orientation: portrait) and (pointer: coarse) { #turn { display: block; } canvas { pointer-events: none; } main { min-height: 0; padding-top: 24px; } }
@@ -172,3 +173,15 @@ button:disabled { opacity: .6; cursor: default; }
 @media (max-width: 430px) { header .quiet { gap: 5px; padding: 0 6px; } }
 @media (max-width: 388px) { header #give span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } header #give { justify-content: center; width: 44px; padding: 0; } }
 @media (max-width: 350px) { #brand { gap: 0; font-size: 0; } }
+/* A phone on its side: the bottom corners share one line, and the QRIS stands beside its words. */
+.corner svg { flex: none; }
+.corner.account { white-space: pre; }
+@media (max-width: 760px) { #safe .account span { display: none; } }
+@media (max-width: 600px) { .corner { padding: 9px 12px; gap: 6px; } #corners, #safe { gap: 6px; } }
+@media (max-height: 460px) and (orientation: landscape) {
+  #support[open] { display: grid; grid-template: auto auto auto 1fr / auto 1fr; column-gap: 20px; }
+  #qris { grid-area: 1 / 1 / -1 / 2; width: calc((100dvh - 48px) * .936); max-width: min(46vw, 320px); margin: 0; align-self: center; }
+  .card #qris-phone { margin: 10px 0 0; }
+  #support-ways { align-self: end; gap: 8px; margin-top: 10px; }
+  #support-ways .pill { padding: 0 8px; }
+}

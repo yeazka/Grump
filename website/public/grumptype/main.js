@@ -98,7 +98,7 @@
   // `swapped`: the progress here was someone else's, and the game still has it in mind until it asks for the new one.
   let state = "", syncing = false, again = false, fresh = false, swapped = false, soon = 0;
   // A phone's bar has room for one word.
-  const narrow = matchMedia("(max-width: 480px)");
+  const narrow = matchMedia("(max-width: 600px)");
   narrow.onchange = () => state && show(state);
   function show(next) {
     state = next;
@@ -378,7 +378,7 @@
   if ("onscrollend" in window) track.addEventListener("scrollend", turned);
   else track.addEventListener("scroll", () => { clearTimeout(resting); resting = setTimeout(turned, 140); }, { passive: true });
   addEventListener("resize", fitPages);
-  el("give").onclick = () => { support.showModal(); support.focus(); };
+  for (const it of document.querySelectorAll(".give")) it.onclick = () => { support.showModal(); support.focus(); };
   el("support-close").onclick = () => support.close();
   support.onclick = (e) => {
     const box = support.getBoundingClientRect();
