@@ -3,7 +3,7 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-5409a3eca9.wasm", SIZE = 16147017;
+  const GAME = "grumptype-7ded446c80.wasm", SIZE = 13229237;
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -16,7 +16,25 @@
     if (kept.length === 2 && kept.every(Number.isSafeInteger)) [plays, askAt] = kept;
   } catch { /* Then it counts from zero. */ }
   const keep = () => { try { localStorage.setItem(COUNT, `${plays} ${askAt}`); } catch { /* Forgotten after closing. */ } };
+  // How many come and play, for the owner: a count per day and country on our own server, with nothing about the person.
+  const seen = new Set();
+  function count(what, first) {
+    if (location.hostname !== "yeazka.github.io") return;
+    if (what !== "round" && seen.has(what)) return;
+    seen.add(what);
+    const all = [what];
+    try {
+      if (first && !localStorage.getItem(`grumptype-${first}`)) {
+        localStorage.setItem(`grumptype-${first}`, "1");
+        all.push(first);
+      }
+    } catch { /* Then only the visit itself counts. */ }
+    // As plain text it goes in one request. If it fails, nobody needs to know.
+    fetch(POST.replace("feedback", "hit"), { method: "POST", body: JSON.stringify({ what: all }), keepalive: true }).catch(() => {});
+  }
+  count("visit", "visitor");
   function played() {
+    count("round");
     plays++;
     keep();
     // The score gets its moment first; whoever starts the next round before that is asked after it.
@@ -102,6 +120,8 @@
         el("grump").hidden = el("small").hidden = !place;
         clearTimeout(asking);
         if (place === 2) played();
+        // The menu comes first, so 0 means someone started.
+        if (!place) count("play", "player");
       };
       imports.env.grump_fingers = () => (fingers ? 1 : 0);
     },
