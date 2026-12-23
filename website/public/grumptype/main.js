@@ -5,12 +5,24 @@
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
   const GAME = "grumptype-3aaed6ea3a.wasm", SIZE = 13339568;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "9c25cf8c15";
+  const VERSION = "c925a76b86";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
   // Ends a request that takes too long. Phones from before 2022 do not know AbortSignal.timeout.
   const giveUp = (ms) => { const end = new AbortController(); setTimeout(() => end.abort(), ms); return end.signal; };
+
+  // iPhones before iOS 15.4 have no dialogs: without this the game never got past its loading bar there.
+  for (const box of document.querySelectorAll("dialog")) if (!box.showModal) {
+    box.classList.add("plain");
+    Object.defineProperty(box, "open", { get: () => box.hasAttribute("open") });
+    box.showModal = () => box.setAttribute("open", "");
+    box.close = () => {
+      if (!box.open) return;
+      box.removeAttribute("open");
+      box.onclose?.();
+    };
+  }
 
   // After a few rounds the player is asked for a review: at 5, once more at 15 after "Nanti saja", never again after sending.
   const COUNT = "grumptype-ulasan", POST = "https://grump-masukan.grumpnotch.workers.dev/feedback";
@@ -167,6 +179,8 @@
       // Signed out: the name went with the account.
       if (!guest && read(OWNER)) write(NAME, "");
       if (!guest) {
+        // The board does not wait for the name.
+        loadBoard();
         await known(null);
         if (again) { again = false; sync(); }
         return;
@@ -415,7 +429,7 @@
 
   drawBoard();
   sync();
-  if (!read(SESSION) && !read(GUEST)) loadBoard();
+
 
   miniquad_add_plugin({
     name: "grumptype",
