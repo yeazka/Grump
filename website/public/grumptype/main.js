@@ -3,9 +3,9 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-f3e9f4f865.wasm", SIZE = 13360333;
+  const GAME = "grumptype-050f7b6877.wasm", SIZE = 13447854;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "9bbc3f9876";
+  const VERSION = "71cc9338c3";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -430,6 +430,48 @@
   sync();
 
 
+  // The line to another player, and what came in since the game last looked. "buka" and "tutup" say that it opened or broke.
+  const ROOMS = "wss://grumptype-ruang.grumpnotch.workers.dev";
+  let line = null, inbox = [], invited = (new URLSearchParams(location.search).get("main") || "").toLowerCase();
+  if (!/^[bcdfghjkmnpqrstvwxyz]{4}$/.test(invited)) invited = "";
+  if (location.search.includes("main=")) history.replaceState(null, "", location.pathname + location.hash);
+  function openLine(path) {
+    const old = line;
+    line = null;
+    inbox = [];
+    old?.close();
+    if (!path) return;
+    let ws;
+    try { ws = new WebSocket(ROOMS + path); } catch { inbox.push("tutup"); return; }
+    line = ws;
+    const late = setTimeout(() => ws.readyState === 0 && ws.close(), 10000), beat = setInterval(() => ws.readyState === 1 && ws.send("ping"), 25000);
+    ws.onopen = () => { if (line === ws) inbox.push("buka"); };
+    ws.onmessage = ({ data }) => {
+      if (line !== ws || typeof data !== "string" || data === "pong") return;
+      // Of the other's numbers only the newest matter, for a page that was hidden.
+      if (data.startsWith("s ") && inbox.at(-1)?.startsWith("s ")) inbox.pop();
+      inbox.push(data);
+    };
+    ws.onclose = () => {
+      clearTimeout(late);
+      clearInterval(beat);
+      if (line !== ws) return;
+      line = null;
+      inbox.push("tutup");
+    };
+  }
+  /** A link that leads straight to the room: into the phone's own share sheet, or copied. */
+  async function share(code) {
+    const url = `${location.origin}${location.pathname}?main=${code}`;
+    try {
+      if (fingers && navigator.share) {
+        await navigator.share({ title: "GrumpType", text: `Main GrumpType bareng aku yuk! Kodenya ${code.toUpperCase()}`, url });
+        return;
+      }
+    } catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); inbox.push("salin 1"); } catch { inbox.push("salin 0"); }
+  }
+
   miniquad_add_plugin({
     name: "grumptype",
     version: 1,
@@ -477,8 +519,8 @@
       imports.env.grump_front = (now) => {
         place = now;
         still = Date.now();
-        // In the setting and at a gift the game has the whole picture.
-        el("corners").hidden = el("safe").hidden = !place || place === 3;
+        // In the setting, at a gift and with someone else the game has the whole picture.
+        el("corners").hidden = el("safe").hidden = !place || place > 2;
         openName();
         clearTimeout(asking);
         if (place === 2) played();
@@ -488,6 +530,30 @@
       imports.env.grump_fingers = () => (fingers ? 1 : 0);
       imports.env.grump_upright = () => (document.documentElement.classList.contains("upright") ? 1 : 0);
       imports.env.grump_keyboard = (wanted) => { if (!wanted) typed.blur(); };
+
+      // Rounds for two: src/duel.rs talks to web/ruang through here.
+      const take = (from, len) => new TextDecoder().decode(new Uint8Array(wasm_memory.buffer, from, len).slice());
+      const give = (text, to, room) => {
+        const bytes = new TextEncoder().encode(text);
+        if (bytes.length > room) return 0;
+        new Uint8Array(wasm_memory.buffer, to, bytes.length).set(bytes);
+        return bytes.length;
+      };
+      // Whoever comes by a link chooses a username first.
+      imports.env.grump_invited = (to, room) => {
+        if (!invited || missing || who.open || support.open) return 0;
+        const code = invited;
+        invited = "";
+        return give(code, to, room);
+      };
+      imports.env.grump_net_open = (from, len) => openLine(take(from, len));
+      imports.env.grump_net_close = () => { openLine(""); };
+      imports.env.grump_net_send = (from, len) => {
+        const text = take(from, len);
+        if (line?.readyState === 1) line.send(text.startsWith("halo ") ? `${text} ${read(NAME) || "Pemain"}` : text);
+      };
+      imports.env.grump_net_read = (to, room) => (inbox.length ? give(inbox.shift(), to, room) : 0);
+      imports.env.grump_share = (from, len) => share(take(from, len));
     },
   });
 
@@ -505,7 +571,7 @@
     } catch { /* No internet, or no storage: later. */ }
   }
   async function turn() {
-    const quiet = () => (place === 1 || place === 2) && Date.now() - still > (document.hidden ? 0 : scrollY > 200 ? 60000 : 8000) && !document.querySelector("dialog[open]") && !syncing && !swapped;
+    const quiet = () => (place === 1 || place === 2) && Date.now() - still > (document.hidden ? 0 : scrollY > 200 ? 60000 : 8000) && !document.querySelector("dialog[open]") && !syncing && !swapped && !line;
     if (!newer || turning || Date.now() < newer.from || !quiet()) return;
     turning = true;
     try {
@@ -590,6 +656,32 @@
       root.classList.add("typing");
       fitScreen();
     }));
+  });
+  // In the menu a finger pulls the levels along. Up and down still moves the page.
+  let pull = null;
+  const send = (kind, touch) => {
+    const game = engine(), box = canvas.getBoundingClientRect();
+    game?.touch(kind, 8, (touch.x - box.left) * canvas.width / box.width, (touch.y - box.top) * canvas.height / box.height);
+  };
+  const spot = (e) => ({ x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY });
+  el("screen").addEventListener("touchstart", (e) => {
+    pull = root.classList.contains("upright") && place === 1 && e.touches.length === 1 && !e.target.closest("a, button") ? { from: spot(e), on: false } : null;
+  }, { passive: true });
+  el("screen").addEventListener("touchmove", (e) => {
+    if (!pull) return;
+    const now = spot(e), [x, y] = [Math.abs(now.x - pull.from.x), Math.abs(now.y - pull.from.y)];
+    if (!pull.on) {
+      if (y > 10 && y >= x) { pull = null; return; }
+      if (x < 8 || !e.cancelable) return;
+      pull.on = true;
+      send(10, pull.from);
+    }
+    e.preventDefault();
+    send(11, now);
+  }, { passive: false });
+  for (const kind of ["touchend", "touchcancel"]) el("screen").addEventListener(kind, (e) => {
+    if (pull?.on) send(12, spot(e));
+    pull = null;
   });
   typed.onblur = () => setTimeout(() => { if (document.activeElement !== typed) stopTyping(); }, 120);
   typed.addEventListener("input", () => {
