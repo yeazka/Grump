@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <title>GrumpType, game ngetik dari Grump</title>
+  <meta name="description" content="Ketik tiga kata absurd, pencet spasi, kapurnya hancur. Awas racun dan oli. Main langsung di browser.">
+  <link rel="canonical" href="https://yeazka.github.io/Grump/grumptype/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GrumpType">
+  <meta property="og:description" content="Ketik tiga kata absurd, pencet spasi, kapurnya hancur. Main langsung di browser.">
+  <meta property="og:url" content="https://yeazka.github.io/Grump/grumptype/">
+  <meta property="og:image" content="https://yeazka.github.io/Grump/grumptype/sampul.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#161314">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="halaman.css">
+</head>
+<body>
+  <h1 class="unseen">GrumpType</h1>
+  <canvas id="glcanvas" tabindex="1" aria-label="Papan permainan GrumpType"></canvas>
+  <div id="loading">
+    <img src="muat.webp" alt="" width="1280" height="720">
+    <div id="state">
+      <p id="word" role="status">Sebentar, lagi nyiapin kapurnya</p>
+      <div id="track"><div id="bar"></div></div>
+      <button id="again" type="button" hidden>Coba lagi</button>
+    </div>
+  </div>
+  <div id="turn">
+    <svg viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="40" width="72" height="40" rx="7"/><path d="M22 52v16M30 28c4-10 14-15 25-13 7 1 12 5 15 10M72 13l-1 13-13-1"/></svg>
+    <p>Miringkan HP-mu dulu ya, biar tombolnya muat di jari</p>
+    <button id="wide" type="button" hidden>Putar layarnya</button>
+  </div>
+  <a id="grump" href="../" hidden>Kenalan sama Grump</a>
+  <dialog id="review" aria-labelledby="ask" tabindex="-1">
+    <form id="form" novalidate>
+      <h2 id="ask">Gimana GrumpType menurutmu?</h2>
+      <p id="why"></p>
+      <div id="stars" role="radiogroup" aria-label="Bintang, 1 sampai 5">
+        <label><input type="radio" name="star" value="1" aria-label="1 dari 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.6 5.2 30 17.6l13.2 1.6-9.9 8.9 2.9 13.4-11.9-6.8-11.6 7 2.5-13.4L5 19.7l13.6-1.9z"/></svg></label>
+        <label><input type="radio" name="star" value="2" aria-label="2 dari 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.6 5.2 30 17.6l13.2 1.6-9.9 8.9 2.9 13.4-11.9-6.8-11.6 7 2.5-13.4L5 19.7l13.6-1.9z"/></svg></label>
+        <label><input type="radio" name="star" value="3" aria-label="3 dari 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.6 5.2 30 17.6l13.2 1.6-9.9 8.9 2.9 13.4-11.9-6.8-11.6 7 2.5-13.4L5 19.7l13.6-1.9z"/></svg></label>
+        <label><input type="radio" name="star" value="4" aria-label="4 dari 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.6 5.2 30 17.6l13.2 1.6-9.9 8.9 2.9 13.4-11.9-6.8-11.6 7 2.5-13.4L5 19.7l13.6-1.9z"/></svg></label>
+        <label><input type="radio" name="star" value="5" aria-label="5 dari 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24.6 5.2 30 17.6l13.2 1.6-9.9 8.9 2.9 13.4-11.9-6.8-11.6 7 2.5-13.4L5 19.7l13.6-1.9z"/></svg></label>
+      </div>
+      <label for="idea">Saran buat kami (boleh kosong)</label>
+      <textarea id="idea" rows="2" maxlength="1000" placeholder="Misalnya tema baru atau kata yang lucu"></textarea>
+      <p id="problem" role="alert"></p>
+      <div id="choices">
+        <button id="send" type="submit">Kirim</button>
+        <button id="later" type="button">Nanti saja</button>
+        <small>Dikirim tanpa nama</small>
+      </div>
+    </form>
+    <div id="thanks" hidden>
+      <h2 tabindex="-1">Makasih banyak ya!</h2>
+      <p>Ulasanmu sudah sampai dan bakal kami baca.</p>
+      <button id="back" type="button">Lanjut main</button>
+    </div>
+  </dialog>
+  <script src="mesin.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
