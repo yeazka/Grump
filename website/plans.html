@@ -161,6 +161,7 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
           <li data-i18n="f4">To-do, Notes, Timer, dan Weather</li>
           <li data-i18n="f5">Pengingat sholat dan minum</li>
           <li data-i18n="f6">Dock dasar dengan aplikasi taskbar-mu</li>
+          <li data-i18n="f8">Control Center: Wi-Fi, Bluetooth, volume, dan kecerahan</li>
           <li data-i18n="f7">Tema Obsidian, satu monitor</li>
     </ul>
   </section>
@@ -177,7 +178,7 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
           <li data-i18n="c3">Kartu mengambang: lirik, To-do, Notes, Signature</li>
           <li data-i18n="c4">Terjemahan dan romanisasi lirik</li>
           <li data-i18n="c5">Halaman Bookmarks, Stash, Converter, dan Signature</li>
-          <li data-i18n="c6">Control Center dan kalender di Dock</li>
+          <li data-i18n="c6">Kalender di Dock</li>
           <li data-i18n="c7">Jam desktop dan wallpaper</li>
           <li data-i18n="c8">Susun halaman menu sendiri</li>
           <li data-i18n="c9">Kalkulator</li>
@@ -185,6 +186,7 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
           <li data-i18n="cs1">Google Calendar</li>
           <li data-i18n="cs2">Menu kalender baru</li>
           <li data-i18n="cs4">Lima mata baru</li>
+          <li data-i18n="cs5">Riwayat clipboard</li>
       </ul>
     </section>
     <section class="plan ultra" aria-labelledby="p-ultra">
@@ -202,7 +204,7 @@ li::before{content:"";position:absolute;left:3px;top:.3em;width:5px;height:10px;
           <li data-i18n="u5">Banyak monitor</li>
           <li data-i18n="us1">Sisa jatah pemakaian AI</li>
           <li data-i18n="us2">Alat kreatif: pemilih warna</li>
-          <li data-i18n="us5">Touch bar <span class="later">Segera hadir</span></li>
+          <li data-i18n="us6">Jawab izin Claude Code di notch</li>
           <li data-i18n="us3">Chat AI</li>
           <li data-i18n="us4">Kirim teks dan file dua arah dengan HP</li>
       </ul>
@@ -252,15 +254,15 @@ const translations = {
     'wait-h': 'Waitlist for Pro and Ultra', 'wait-p': "No payment at all. Leave your email and we'll tell you when you can buy.", 'wait-plan': 'Plan', 'wait-btn': 'Join', 'wait-note': 'Your email is only used for this news. More in the <a href="privacy.html">privacy policy</a>.',
     'free-for': 'The core of Grump, no account', 'free-per': 'forever', 'free-btn': 'Download Grump', 'free-h': 'What you get',
     f1: 'The notch with Grump Eyes', f2: 'Music with animated lyrics, line by line and word by word', f3: 'Volume, brightness, notifications, battery and headset in the notch',
-    f4: 'To-do, Notes, Timer and Weather', f5: 'Prayer and water reminders', f6: 'A basic Dock with your taskbar apps', f7: 'Obsidian theme, one monitor',
+    f4: 'To-do, Notes, Timer and Weather', f5: 'Prayer and water reminders', f6: 'A basic Dock with your taskbar apps', f8: 'Control Center: Wi-Fi, Bluetooth, volume and brightness', f7: 'Obsidian theme, one monitor',
     'pro-for': 'Make it look the way you like', once: 'one-time', 'soon-btn': 'Join the waitlist', 'promo-pro': 'Intro price until February 11, 2027. After that, Rp29,000.', 'promo-ultra': 'Intro price until February 11, 2027. After that, Rp49,000.', 'pro-h': 'Everything in Free, plus',
     c1: 'Liquid Glass', c2: 'More eye styles and six expressions', c3: 'Floating cards: lyrics, To-do, Notes, Signature', c4: 'Lyric translation and romanization',
-    c5: 'Bookmarks, Stash, Converter and Signature pages', c6: 'Control Center and calendar in the Dock', c7: 'Desktop clock and wallpapers', c8: 'Arrange your own menu pages', c9: 'Calculator', c10: 'Send files to your phone with a QR code',
-    cs1: 'Google Calendar', cs2: 'A new calendar menu', cs4: 'Five new pairs of eyes',
+    c5: 'Bookmarks, Stash, Converter and Signature pages', c6: 'Calendar in the Dock', c7: 'Desktop clock and wallpapers', c8: 'Arrange your own menu pages', c9: 'Calculator', c10: 'Send files to your phone with a QR code',
+    cs1: 'Google Calendar', cs2: 'A new calendar menu', cs4: 'Five new pairs of eyes', cs5: 'Clipboard history',
     'ultra-for': 'A work buddy on your screen', 'ultra-h': 'Everything in <span class="pro-lyric">Pro</span>, plus',
     u1: 'AI status: Claude Code, Codex, Gemini, Cursor, Antigravity', u2: 'Meeting mode and privacy dots for mic and camera', u3: 'File copy progress in the notch',
     u4: 'Repeating reminders', u5: 'Multiple monitors',
-    us1: 'How much AI usage you have left', us2: 'Creative tools: color picker', us5: 'Touch bar <span class="later">Coming soon</span>', us3: 'AI chat', us4: 'Send text and files both ways with your phone',
+    us1: 'How much AI usage you have left', us2: 'Creative tools: color picker', us6: 'Answer Claude Code from the notch', us3: 'AI chat', us4: 'Send text and files both ways with your phone',
     'old-h': 'Already claimed your free Ultra?', 'old-p': "Ultra stays yours for the 2.x series. Just sign in with the same Google account. The claim period ended on December 20, 2026.",
     'new-h': 'New to Grump?', 'new-p': 'Try Ultra free for a month with your Google account. After that you go back to Free, and your data and settings stay.',
     refund: 'About refunds. Pro and Ultra are bought once and cannot be refunded, so try Free or the free month of Ultra before you buy. If you pay twice for the same order, or your payment goes through but the plan does not turn on and we cannot fix it, we refund you. Send your order number to <a href="mailto:grumpnotch@gmail.com">grumpnotch@gmail.com</a>. More in the <a href="terms.html">Terms</a>.',
