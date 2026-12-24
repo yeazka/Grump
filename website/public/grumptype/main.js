@@ -5,7 +5,7 @@
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
   const GAME = "grumptype-050f7b6877.wasm", SIZE = 13447854;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "71cc9338c3";
+  const VERSION = "40b74f10ad";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -124,8 +124,8 @@
   function show(next) {
     state = next;
     for (const link of document.querySelectorAll(".account")) {
-      const [short, more] = { out: ["Login", " buat simpan progress"], busy: ["Menyimpan…"], saved: ["Progress tersimpan"], failed: ["Belum tersimpan", ", coba lagi"] }[state];
-      const word = narrow.matches && { busy: "Sebentar…", saved: "Tersimpan", failed: "Coba lagi" }[state];
+      const [short, more] = { out: ["Login", " buat simpan progress"], busy: ["Menyimpan…"], saved: ["Account"], failed: ["Belum tersimpan", ", coba lagi"] }[state];
+      const word = narrow.matches && { busy: "Sebentar…", failed: "Coba lagi" }[state];
       // On a narrow screen only the first part shows.
       link.querySelector("b").textContent = word || short;
       link.querySelector("span").textContent = (!word && more) || "";
