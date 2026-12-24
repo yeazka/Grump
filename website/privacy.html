@@ -71,7 +71,10 @@
   <p>If you join the waitlist on our Plans page, the email address you type, the plan you chose and the page language are sent to our private feedback channel on Discord, through our Cloudflare Worker. We use them only to tell you when the plan can be bought. Joining costs nothing and does not oblige you to buy. Ask us to delete your address any time (see Contact).</p>
 
   <h2>Press counter (Grump 2.0)</h2>
-  <p>Grump 2.0 can count how many times a key, mouse button, or gamepad button is pressed, to fill the level bar. It counts only the number. It does not record which key you pressed, and it cannot know what you typed. The number stays on your PC, except while you are in a Grump Slam party, where it is shared with the party's members (see above). It is never sent to us for any other reason. You can turn it off in Preferences.</p>
+  <p>Grump 2.0 can count how many times a key, mouse button, or gamepad button is pressed, to fill the level bar. It counts only the number. It does not record which key you pressed, and it cannot know what you typed. The number stays on your PC, except while you are in a Grump Slam party, where it is shared with the party's members (see above), or when you join the global ranking (see below). Apart from those two, it is never sent to us. You can turn it off in Preferences.</p>
+
+  <h2>Global ranking (Grump 2.0, off by default)</h2>
+  <p>If you turn on showing yourself in the ranking, Grump sends your username and your press count to our server, and updates them from time to time. Other Grump users can see both on the ranking. Which keys you press is never sent. Turn it off and your name is taken off the ranking.</p>
 
   <h2>Grump 2.0 on your PC</h2>
   <p><strong>Live glass.</strong> To draw the blurred glass, Grump 2.0 looks at your screen on your own PC, at half size, a few times a second. Those pictures are never saved or sent anywhere. While live glass is on, Grump itself does not show up in screenshots or screen recordings.</p>
@@ -81,6 +84,9 @@
   <p><strong>Chat AI (optional).</strong> You type your own free Gemini key. It is stored on your PC, sealed by Windows, and goes only to Google. The talk stays in memory and is gone when Grump closes.</p>
   <p><strong>Privacy dots and meeting mode.</strong> Grump reads, on your PC, which apps used your microphone, camera or screen capture, to show the dots. Nothing about this is sent.</p>
   <p><strong>AI status.</strong> To show when Claude Code, Gemini CLI or Cursor is busy, Grump only looks at when files in their folders were last written, on your PC. It does not read what is in them.</p>
+
+  <h2>GrumpDrop: files between your phone and PC (Grump 2.0)</h2>
+  <p>Files and text move straight between your phone and your PC over the same Wi-Fi. They do not pass through our server. What your PC receives is saved in Downloads\Grump. A connection starts with a QR code and a six digit code, and closes by itself after about ten minutes with no phone connected.</p>
 
   <h2>Anonymous user count</h2>
   <p>So we know how many people use Grump, from version 1.2.9 it sends the following once a day: a random number made on your computer, the Grump version, and the system (Windows, Mac or Linux). The number is not linked to your name or email. A copy of Grump that has been silent for 90 days is removed from the count. By using Grump, you agree to this.</p>
@@ -165,7 +171,10 @@
     <p>Jika Anda mendaftar di halaman Paket, alamat email yang Anda ketik, paket yang dipilih, dan bahasa halaman dikirim ke kanal masukan pribadi kami di Discord lewat Cloudflare Worker kami. Data ini hanya dipakai untuk memberi tahu Anda saat paketnya bisa dibeli. Mendaftar tidak dikenai biaya dan tidak mewajibkan Anda membeli. Anda dapat meminta penghapusan alamat kapan saja (lihat Kontak).</p>
 
     <h2>Penghitung Tekanan Tombol (Grump 2.0)</h2>
-    <p>Grump 2.0 dapat menghitung berapa kali tombol keyboard, mouse, atau gamepad ditekan untuk mengisi bar level. Yang dihitung hanya jumlahnya. Tombol yang Anda tekan tidak dicatat, sehingga apa yang Anda ketik tidak dapat diketahui. Angkanya tetap berada di PC Anda, kecuali saat Anda berada di party Grump Gebuk, di mana angka itu dibagikan kepada anggota party (lihat di atas). Angka itu tidak pernah dikirimkan kepada kami untuk keperluan lain. Fitur ini dapat dinonaktifkan di menu Preferences.</p>
+    <p>Grump 2.0 dapat menghitung berapa kali tombol keyboard, mouse, atau gamepad ditekan untuk mengisi bar level. Yang dihitung hanya jumlahnya. Tombol yang Anda tekan tidak dicatat, sehingga apa yang Anda ketik tidak dapat diketahui. Angkanya tetap berada di PC Anda, kecuali saat Anda berada di party Grump Gebuk, di mana angka itu dibagikan kepada anggota party (lihat di atas), atau saat Anda ikut peringkat global (lihat di bawah). Di luar dua hal itu, angka tersebut tidak pernah dikirimkan kepada kami. Fitur ini dapat dinonaktifkan di menu Preferences.</p>
+
+    <h2>Peringkat Global (Grump 2.0, nonaktif secara bawaan)</h2>
+    <p>Jika Anda memilih tampil di peringkat, Grump mengirim nama pengguna dan jumlah tekanan Anda ke server kami, lalu memperbaruinya sesekali. Pengguna Grump lain dapat melihat keduanya di papan peringkat. Tombol yang Anda tekan tidak pernah dikirim. Jika dimatikan, nama Anda dihapus dari peringkat.</p>
 
     <h2>Grump 2.0 di PC Anda</h2>
     <p><strong>Kaca langsung.</strong> Untuk menggambar kaca buram, Grump 2.0 melihat layar di PC Anda sendiri, dalam ukuran setengah, beberapa kali per detik. Gambar itu tidak pernah disimpan atau dikirim. Selama kaca langsung menyala, Grump sendiri tidak tampak di tangkapan layar atau rekaman layar.</p>
@@ -175,6 +184,9 @@
     <p><strong>Chat AI (opsional).</strong> Anda memasukkan kunci Gemini gratis milik Anda sendiri. Kunci disimpan di PC, disegel oleh Windows, dan hanya dikirim ke Google. Percakapan hanya ada di memori dan hilang saat Grump ditutup.</p>
     <p><strong>Titik privasi dan mode rapat.</strong> Grump membaca, di PC Anda, aplikasi mana yang memakai mikrofon, kamera, atau tangkap layar, untuk menampilkan titik. Tidak ada yang dikirim.</p>
     <p><strong>Status AI.</strong> Untuk menampilkan saat Claude Code, Gemini CLI, atau Cursor sedang bekerja, Grump hanya melihat kapan berkas di folder mereka terakhir ditulis, di PC Anda. Isi berkasnya tidak dibaca.</p>
+
+    <h2>GrumpDrop: Berkas antara HP dan PC (Grump 2.0)</h2>
+    <p>Berkas dan teks berpindah langsung antara HP dan PC Anda lewat Wi-Fi yang sama, tanpa melalui server kami. Yang diterima PC disimpan di Downloads\Grump. Sambungan dibuka dengan kode QR dan kode enam angka, dan tertutup sendiri setelah sekitar sepuluh menit tanpa HP yang tersambung.</p>
 
     <h2>Hitungan Pengguna (Anonim)</h2>
     <p>Untuk mengetahui jumlah pengguna Grump, mulai versi 1.2.9 aplikasi mengirimkan data berikut sekali sehari: nomor acak yang dibuat di komputer Anda, versi Grump, dan jenis sistem operasi (Windows, Mac, atau Linux). Nomor tersebut tidak terhubung dengan nama maupun email Anda. Grump yang tidak aktif selama 90 hari tidak lagi dihitung. Dengan menggunakan Grump, Anda menyetujui pengiriman data ini.</p>
