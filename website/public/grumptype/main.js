@@ -3,9 +3,9 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-25ad39bd34.wasm", SIZE = 13541128;
+  const GAME = "grumptype-716581d1fc.wasm", SIZE = 13541264;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "30abdd399b";
+  const VERSION = "384c180e40";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -108,7 +108,7 @@
 
   // Progress also lives with the Google account of whoever signed in on the website (../masuk.html): the server keeps the best of
   // every browser. Without a sign-in, or without internet, this browser's own copy is enough to play on.
-  const SERVER = "https://grump-server.grumpnotch.workers.dev", SESSION = "grump-session", OWNER = "grumptype-akun", NAME = "grumptype-nama", GUEST = "grumptype-tamu", SPARE = "grumptype-cadangan", THEME = "grumptype-tema";
+  const SERVER = "https://grump-server.grumpnotch.workers.dev", SESSION = "grump-session", OWNER = "grumptype-akun", NAME = "grumptype-nama", GUEST = "grumptype-tamu", SPARE = "grumptype-cadangan", THEME = "grumptype-tema", LANG = "grumptype-bahasa";
   const read = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
   const write = (key, text) => { try { text ? localStorage.setItem(key, text) : localStorage.removeItem(key); } catch { /* Forgotten after closing. */ } };
   // Every number of the save only grows.
@@ -490,9 +490,11 @@
         clearTimeout(soon);
         soon = setTimeout(sync, 600);
       };
-      // The chosen theme stays on this device, apart from the progress.
+      // The chosen theme and language stay on this device, apart from the progress.
       imports.env.grump_chosen = () => parseInt(read(THEME), 10) || 0;
       imports.env.grump_choose = (theme) => write(THEME, theme ? String(theme) : "");
+      imports.env.grump_spoken = () => parseInt(read(LANG), 10) || 0;
+      imports.env.grump_speak = (lang) => write(LANG, lang ? String(lang) : "");
       imports.env.grump_fresh = () => {
         if (!fresh) return 0;
         fresh = swapped = false;
