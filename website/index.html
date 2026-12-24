@@ -2277,7 +2277,7 @@
       </script>
       <span class="release-kicker" data-i18n="update-kicker">COMING SOON</span>
       <h2 class="release-title" id="update-title">Grump 2.0</h2>
-      <p class="release-sub" data-i18n="update-summary">The next Grump arrives on December 25, 2026.</p>
+      <p class="release-sub" data-i18n="update-summary">The next Grump arrives on December 25, 2026 at 12:00 (Jakarta time).</p>
       <div class="countdown" id="countdown" role="timer" aria-label="Grump 2.0">
         <div class="countdown-grid" id="countdown-grid">
           <span><b data-unit="d">00</b><small data-i18n="count-d">days</small></span>
@@ -2289,9 +2289,9 @@
       </div>
       <a id="launch-dl" class="liquid-glass-btn btn-msstore-white launch-dl" data-i18n="launch-download" hidden>Download Grump 2.0</a>
       <script>
-        // Counts down to the Grump 2.0 release, midnight in Jakarta on December 25.
+        // Counts down to the Grump 2.0 release, noon in Jakarta on December 25.
         (function () {
-          var at = Date.parse('2026-12-25T00:00:00+07:00'), grid = document.getElementById('countdown-grid');
+          var at = Date.parse('2026-12-25T12:00:00+07:00'), grid = document.getElementById('countdown-grid');
           function tick() {
             var left = Math.max(0, Math.floor((at - Date.now()) / 1000));
             var value = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
@@ -3221,7 +3221,7 @@
         "nav-overview": "Overview",
         "nav-features": "Features",
       "update-kicker": "COMING SOON",
-      "update-summary": "The next Grump arrives on December 25, 2026.",
+      "update-summary": "The next Grump arrives on December 25, 2026 at 12:00 (Jakarta time).",
       "launch-kicker": "OUT NOW", "launch-summary": "Grump 2.0 is here. Free to download.", "launch-download": "Download Grump 2.0",
       "count-d": "days", "count-h": "hours", "count-m": "minutes", "count-s": "seconds", "count-done": "It's Grump 2.0 time!",
       "update-download": "Get Grump",
@@ -3372,7 +3372,7 @@
         "nav-overview": "Ringkasan",
         "nav-features": "Fitur",
       "update-kicker": "SEGERA HADIR",
-      "update-summary": "Grump berikutnya datang 25 Desember 2026.",
+      "update-summary": "Grump berikutnya datang 25 Desember 2026 pukul 12.00 WIB.",
       "launch-kicker": "SUDAH RILIS", "launch-summary": "Grump 2.0 sudah hadir. Gratis diunduh.", "launch-download": "Unduh Grump 2.0",
       "count-d": "hari", "count-h": "jam", "count-m": "menit", "count-s": "detik", "count-done": "Grump 2.0 sudah waktunya!",
       "update-download": "Unduh Grump",
