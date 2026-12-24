@@ -1,0 +1,24 @@
+#v-converter, #v-signature {width:392px;height:196px;box-sizing:border-box;padding:12px 18px 22px;overflow:hidden;}
+.converter-window {margin:0;padding:18px;box-sizing:border-box;background:#101112;color:#faf8f5;border:1px solid #484746;border-radius:20px;height:100vh;}
+.converter {font:13px/1.25 Inter,system-ui,sans-serif;color:#f2efeb;text-align:left;width:100%;}
+.converter [hidden]{display:none!important;}
+.cv-head,.cv-pad footer {display:flex;align-items:center;gap:7px;}
+.cv-head {margin-bottom:9px;}
+.converter-window .cv-head {-webkit-app-region:drag;margin-bottom:16px;}
+.cv-head strong {margin-right:auto;font-size:16px;letter-spacing:-.04em;}
+.converter button {font:inherit;color:inherit;cursor:pointer;-webkit-app-region:no-drag;}
+.cv-head button,.cv-pad button {border:1px solid #ffffff26;border-radius:8px;background:#242425;padding:4px 8px;font-size:11px;}
+.cv-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+.cv-card {--ink:#ffbc6c;border:1px solid color-mix(in srgb,var(--ink) 28%,#202023);border-radius:12px;background:radial-gradient(ellipse at 95% 115%,color-mix(in srgb,var(--ink) 36%,#181819),transparent 78%),#19191b;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:82px;padding:10px;}
+.cv-card:nth-child(2){--ink:#a4dba6}.cv-card:nth-child(3){--ink:#9cc7ff}.cv-card:nth-child(4){--ink:#f8a8af}
+.cv-card i {font:22px/1 system-ui;color:var(--ink);}
+.cv-card b {font-size:16px;letter-spacing:-.04em;}
+.cv-card:hover,.cv-card:focus-visible,.cv-card.armed {outline:2px solid var(--ink);outline-offset:-2px;background:color-mix(in srgb,var(--ink) 25%,#1a1a1a);}
+.cv-status {margin-top:6px;max-height:30px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;font-size:11px;color:#ccc;}
+.cv-pad canvas {display:block;width:100%;height:65px;border-radius:10px;background:#f1ede7;touch-action:none;cursor:crosshair;}
+.cv-pad footer{justify-content:flex-end;margin-top:5px;}
+.cv-save:disabled{opacity:.45;}
+.converter-window .cv-cards{grid-template-columns:1fr 1fr;gap:10px;}
+.converter-window .cv-card{height:108px;padding:13px;}
+.converter-window .cv-pad canvas {height:115px;}
+.converter-window .cv-status{max-height:70px;}

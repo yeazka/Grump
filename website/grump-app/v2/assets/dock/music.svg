@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="musicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FC3C44" />
+      <stop offset="50%" stop-color="#F92C85" />
+      <stop offset="100%" stop-color="#B620E0" />
+    </linearGradient>
+    <linearGradient id="musicGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <filter id="noteShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#550033" flood-opacity="0.4" />
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#musicGrad)" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+  
+  <!-- Double Musical Note -->
+  <g filter="url(#noteShadow)" fill="#FFFFFF">
+    <!-- Left note head -->
+    <ellipse cx="22" cy="42" rx="6" ry="4.5" transform="rotate(-20, 22, 42)" />
+    <!-- Right note head -->
+    <ellipse cx="40" cy="37" rx="6" ry="4.5" transform="rotate(-20, 40, 37)" />
+    <!-- Left stem -->
+    <rect x="25.5" y="19" width="3.5" height="23" rx="1.5" />
+    <!-- Right stem -->
+    <rect x="43.5" y="14" width="3.5" height="23" rx="1.5" />
+    <!-- Top beam connecting notes -->
+    <polygon points="25.5,23 47,17.5 47,13.5 25.5,19" />
+  </g>
+
+  <!-- Top Glass Highlight -->
+  <path d="M2 16 C2 8.27 8.27 2 16 2 L48 2 C55.73 2 62 8.27 62 16 L62 26 C45 20 19 20 2 26 Z" fill="url(#musicGloss)" />
+</svg>

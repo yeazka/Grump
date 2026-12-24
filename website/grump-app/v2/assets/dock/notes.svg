@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="notePage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F3F4F6" />
+    </linearGradient>
+    <linearGradient id="noteHeader" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD60A" />
+      <stop offset="100%" stop-color="#FF9F0A" />
+    </linearGradient>
+  </defs>
+  <!-- Base Paper Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#notePage)" stroke="rgba(0,0,0,0.12)" stroke-width="1" />
+  
+  <!-- Yellow Top Binder Header -->
+  <path d="M2 16 C2 8.27 8.27 2 16 2 L48 2 C55.73 2 62 8.27 62 16 L62 20 L2 20 Z" fill="url(#noteHeader)" />
+  <line x1="2" y1="20" x2="62" y2="20" stroke="#E58900" stroke-width="1" />
+  
+  <!-- Horizontal Ruled Paper Lines -->
+  <line x1="12" y1="28" x2="52" y2="28" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="12" y1="36" x2="52" y2="36" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="12" y1="44" x2="42" y2="44" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="12" y1="52" x2="32" y2="52" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round" />
+  
+  <!-- Small Pencil or Yellow Accent Dot -->
+  <circle cx="50" cy="50" r="3" fill="#FF9F0A" opacity="0.8" />
+</svg>

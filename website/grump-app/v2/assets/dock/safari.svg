@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="safariBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E4E7EB" />
+    </linearGradient>
+    <linearGradient id="compassBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DA8F7" />
+      <stop offset="100%" stop-color="#0567DE" />
+    </linearGradient>
+    <linearGradient id="needleRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF453A" />
+      <stop offset="100%" stop-color="#D70015" />
+    </linearGradient>
+    <linearGradient id="needleWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DCE0E5" />
+    </linearGradient>
+    <filter id="needleShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#001845" flood-opacity="0.4" />
+    </filter>
+  </defs>
+  <!-- Squircle Base -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#safariBg)" stroke="rgba(0,0,0,0.12)" stroke-width="1" />
+  
+  <!-- Outer Compass Ring -->
+  <circle cx="32" cy="32" r="23" fill="none" stroke="#D1D6DC" stroke-width="1.5" />
+  
+  <!-- Blue Compass Dial -->
+  <circle cx="32" cy="32" r="21" fill="url(#compassBg)" />
+  
+  <!-- Dial Coordinate Lines / Crosshairs -->
+  <circle cx="32" cy="32" r="14" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="0.8" stroke-dasharray="2 2" />
+  <circle cx="32" cy="32" r="7" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" />
+  
+  <!-- Compass Needle (Rotated 45deg) -->
+  <g transform="translate(32, 32) rotate(45)" filter="url(#needleShadow)">
+    <!-- Red Top Half (North) -->
+    <polygon points="0,-18 4.5,0 0,2 -4.5,0" fill="url(#needleRed)" />
+    <!-- White Bottom Half (South) -->
+    <polygon points="0,18 4.5,0 0,-2 -4.5,0" fill="url(#needleWhite)" />
+    <!-- Center Pivot Pin -->
+    <circle cx="0" cy="0" r="2.5" fill="#FFFFFF" stroke="#99A1AB" stroke-width="0.8" />
+    <circle cx="0" cy="0" r="1" fill="#FF453A" />
+  </g>
+</svg>

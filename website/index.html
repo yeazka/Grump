@@ -2192,7 +2192,8 @@
     html.intro-on.intro-late .intro-skip { display: none; }
     @media (prefers-reduced-motion: reduce) { html.intro-on .intro, html.intro-on .intro-skip { display: none; } html.intro-on .site-header { opacity: 1; visibility: visible; } }
   </style>
-<style>.login-link{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#0b0704;font-size:13px;font-weight:700;text-decoration:none}@media (max-width:420px){.login-link{padding:0 12px}}</style>
+<style>.login-link{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#0b0704;font-size:13px;font-weight:700;text-decoration:none}@media (max-width:420px){.login-link{padding:0 12px}}
+@media (min-width:1025px) and (max-width:1440px){.header-inner .nav-link{padding:0 7px;font-size:13px}.header-inner .header-right{gap:8px}}</style>
 </head>
 <body>
   <button type="button" class="intro-skip" id="intro-skip" data-i18n="intro-skip">Skip intro</button>
@@ -2343,6 +2344,13 @@
 .soon-hero .launch-dl{margin-top:26px;min-height:52px;padding:0 30px;font-size:16px}
 .soon-hero .launch-dl[hidden]{display:none}
 .countdown-done{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:800;color:#fff}
+/* The demo's buttons are the same pane of glass as the countdown */
+.features-section .try-btn,.features-section .dock-choice-card{border:0;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 18px rgba(255,255,255,.08),0 16px 36px -18px rgba(20,6,6,.6)}
+.features-section .try-btn{color:#fff;text-shadow:0 1px 6px rgba(30,10,10,.45)}
+.features-section .try-btn:hover,.features-section .dock-choice-card:hover{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.09) 55%,rgba(255,255,255,.16))}
+/* chosen: the same glass, tinted orange */
+.features-section .try-btn[aria-pressed="true"],.features-section .dock-choice-card[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,150,60,.62),rgba(245,122,18,.34) 55%,rgba(255,140,40,.52));box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,224,190,.5),inset 0 0 0 1px rgba(255,196,140,.55),inset 0 0 18px rgba(255,190,120,.3),0 16px 36px -16px rgba(245,122,18,.65)}
+.features-section .dock-choice-card[aria-pressed="true"] .dock-card-label{color:#fff}
 @media (max-width:700px){.soon-hero{background-position:center bottom,74% bottom}}
 /* Tablet band (641 to 1270 px): the full nav, language switch and GitHub link need about 1220 px, so they fold into the same menu button as on a phone */
 @media (min-width:641px) and (max-width:1270px){
@@ -2442,6 +2450,12 @@
             <button type="button" class="try-btn state-btn" id="btn-mode-prayer" data-mode="prayer" aria-pressed="false" onclick="setDemoMode('prayer')" data-i18n="state-prayer">Prayer Reminder</button>
             <button type="button" class="try-btn state-btn" id="btn-mode-water" data-mode="water" aria-pressed="false" onclick="setDemoMode('water')" data-i18n="state-water">Hydration Notice</button>
             <button type="button" class="try-btn state-btn" id="btn-mode-ai-work" data-mode="ai-work" aria-pressed="false" onclick="setDemoMode('ai-work')" data-i18n="state-ai-work">AI Activity</button>
+            <button type="button" class="try-btn state-btn" id="btn-mode-calendar" data-mode="calendar" aria-pressed="false" onclick="setDemoMode('calendar')" data-i18n="state-calendar">Calendar</button>
+            <button type="button" class="try-btn state-btn" id="btn-mode-calculator" data-mode="calculator" aria-pressed="false" onclick="setDemoMode('calculator')" data-i18n="state-calculator">Calculator</button>
+            <button type="button" class="try-btn state-btn" id="btn-mode-converter" data-mode="converter" aria-pressed="false" onclick="setDemoMode('converter')" data-i18n="state-converter">Converter</button>
+            <button type="button" class="try-btn state-btn" id="btn-mode-bookmarks" data-mode="bookmarks" aria-pressed="false" onclick="setDemoMode('bookmarks')" data-i18n="state-bookmarks">Bookmarks</button>
+            <button type="button" class="try-btn state-btn" id="btn-mode-notes" data-mode="notes" aria-pressed="false" onclick="setDemoMode('notes')" data-i18n="state-notes">Notes</button>
+            <button type="button" class="try-btn state-btn" id="btn-mode-weather" data-mode="weather" aria-pressed="false" onclick="setDemoMode('weather')" data-i18n="state-weather">Weather</button>
           </div>
 
           <p id="demo-mode-caption" class="mode-caption" aria-live="polite">
@@ -2472,11 +2486,11 @@
                   </div>
                   <iframe
                     id="grump-demo-frame"
-                    src="grump-app/?v=20261210-ring2"
+                    src="grump-app/v2/index.html?v=20261223b"
                     width="640"
                     height="420"
                     class="grump-iframe"
-                    title="Grump 1:1 Interactive Notch Preview"
+                    title="Grump 2.0 interactive preview"
                   ></iframe>
                   <iframe
                     id="grump-dock-frame"
@@ -3318,6 +3332,12 @@
         "btn-anchored": "Anchored",
         "btn-floating": "Floating",
         "label-states": "Interactive Features",
+        "state-calendar": "Calendar",
+        "state-calculator": "Calculator",
+        "state-converter": "Converter",
+        "state-bookmarks": "Bookmarks",
+        "state-notes": "Notes",
+        "state-weather": "Weather",
         "state-berserk": "Grump Eyes",
         "state-whatsapp": "WhatsApp Notice",
         "state-compact-music": "Compact Lyric",
@@ -3463,6 +3483,12 @@
         "btn-anchored": "Anchored",
         "btn-floating": "Floating",
         "label-states": "Interactive Features",
+        "state-calendar": "Kalender",
+        "state-calculator": "Kalkulator",
+        "state-converter": "Converter",
+        "state-bookmarks": "Bookmarks",
+        "state-notes": "Catatan",
+        "state-weather": "Cuaca",
         "state-berserk": "Mata Grump",
         "state-whatsapp": "Notifikasi WhatsApp",
         "state-compact-music": "Compact Lyric",
@@ -3500,30 +3526,42 @@
 
     const captions = {
       en: {
-        anchored: "Anchored mode: Grump merges directly into the top bezel of your screen like a native MacBook notch.",
-        island: "Floating mode: Grump detaches from the top bezel and floats as a sleek rounded floating notch.",
+        anchored: "Anchored: Grump sits flush with the top edge of your screen.",
+        island: "Floating: Grump hangs just below the top edge as its own pill.",
+        calendar: "Calendar: today and what is coming up. Try the arrows.",
+        calculator: "Calculator: tap the keys to see a sum being worked out.",
+        converter: "Converter: images and PDFs, right in the notch.",
+        bookmarks: "Bookmarks: your favorite sites, one click away.",
+        notes: "Notes: jot something down without opening another app.",
+        weather: "Weather: now and the next few hours.",
         berserk: "Grump Eyes: the glowing orange face. Move your cursor close and watch the pupils follow it.",
-        whatsapp: "A compact two-line WhatsApp Web preview with adaptive width and the same green beam treatment as media.",
-        "compact-music": "The current compact lyric view keeps the song and synced words in the Island, with volume and brightness shown below the lyric row.",
-        music: "Full media player with reactive WebGL shader background, album art color extraction, and interactive playback controls.",
-        timer: "Obsidian Focus Timer: drag the orange minute ruler, then start or pause from the round control.",
-        todo: "A dated task reminder appears as a focused mini popup without pulling you away from your work.",
-        prayer: "The current prayer reminder shows the prayer name, location, and illustrated icon in a compact black notice.",
-        water: "The new hydration notice shows your water progress and gives you I drank and Later controls.",
-        "ai-work": "A live Codex-style workspace shows what the AI is reading, thinking about, and changing while Grump mirrors the activity."
+        whatsapp: "A message arrives: see who wrote and what they said, without leaving your work.",
+        "compact-music": "Compact lyrics: the line being sung, right in the notch.",
+        music: "Music: play, pause and skip from the notch.",
+        timer: "Timer: click the ruler to change the time, then press start.",
+        todo: "To-do: your tasks, ticked off when they are done.",
+        prayer: "Prayer reminder: the prayer name, your city and the time.",
+        water: "Water reminder: tap \"I drank\" and watch the total grow.",
+        "ai-work": "AI activity: see what your coding assistant is doing."
       },
       id: {
-        anchored: "Mode Menempel: Grump nempel menyatu sama bezel atas layar lu persis kayak notch bawaan MacBook.",
-        island: "Mode Melayang: Grump lepas dari bezel atas dan melayang jadi kapsul floating notch.",
+        anchored: "Menempel: Grump nempel rata di tepi atas layarmu.",
+        island: "Melayang: Grump jadi kapsul sendiri, sedikit di bawah tepi atas.",
+        calendar: "Kalender: hari ini dan acara berikutnya. Coba tombol panahnya.",
+        calculator: "Kalkulator: klik tombolnya untuk melihat hitungan jalan.",
+        converter: "Converter: gambar dan PDF, langsung dari notch.",
+        bookmarks: "Bookmarks: situs favoritmu, sekali klik.",
+        notes: "Catatan: tulis sesuatu tanpa buka aplikasi lain.",
+        weather: "Cuaca: sekarang dan beberapa jam ke depan.",
         berserk: "Grump Eyes: wajah oranye menyala. Dekatkan kursor dan lihat pupilnya mengikuti.",
-        whatsapp: "Preview WhatsApp Web dua baris dengan lebar adaptif dan beam hijau yang konsisten dengan media.",
-        "compact-music": "Compact Lyric terbaru menampilkan lagu dan lirik tersinkronisasi di Island, dengan volume dan kecerahan di bawah baris lirik.",
-        music: "Pemutar musik lengkap dengan background WebGL shader reaktif, ekstraksi warna cover lagu, dan kontrol penuh.",
-        timer: "Focus Timer Obsidian: geser penggaris menit oranye, lalu mulai atau jeda lewat tombol bulat.",
-        todo: "Pengingat tugas bertanggal muncul sebagai mini popup tanpa menarik lu keluar dari pekerjaan.",
-        prayer: "Pengingat sholat terbaru menampilkan nama waktu, lokasi, dan ikon ilustrasi dalam notifikasi hitam yang ringkas.",
-        water: "Notifikasi hidrasi baru menampilkan progres minum serta tombol I drank dan Later.",
-        "ai-work": "Workspace bergaya Codex memperlihatkan file yang sedang dibaca, proses berpikir, dan perubahan kode saat Grump menyinkronkan aktivitasnya."
+        whatsapp: "Ada pesan masuk: kelihatan siapa dan isinya, tanpa pindah jendela.",
+        "compact-music": "Lirik ringkas: baris yang lagi dinyanyikan, langsung di notch.",
+        music: "Musik: putar, jeda, dan ganti lagu dari notch.",
+        timer: "Timer: klik penggaris untuk ganti waktunya, lalu tekan mulai.",
+        todo: "Daftar tugas: tugasmu, dicentang kalau sudah beres.",
+        prayer: "Pengingat sholat: nama waktu, kotamu, dan jamnya.",
+        water: "Pengingat minum: tekan \"Aku minum\", jumlahnya nambah.",
+        "ai-work": "Aktivitas AI: kelihatan asisten kodingmu lagi ngapain."
       }
     };
 

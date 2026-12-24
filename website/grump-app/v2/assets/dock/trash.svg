@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="trashRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D0D5DD" />
+      <stop offset="50%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#98A2B3" />
+    </linearGradient>
+    <linearGradient id="trashBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E4E7EC" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#98A2B3" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="trashShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+  
+  <g filter="url(#trashShadow)">
+    <!-- Top Rim -->
+    <ellipse cx="32" cy="18" rx="20" ry="5.5" fill="url(#trashRim)" stroke="#667085" stroke-width="0.8" />
+    <ellipse cx="32" cy="18" rx="17.5" ry="4" fill="#344054" />
+    
+    <!-- Tapered Can Body -->
+    <path d="M13 18 L18 51 C18.5 54 23 56 32 56 C41 56 45.5 54 46 51 L51 18 Z" fill="url(#trashBody)" stroke="#98A2B3" stroke-width="0.8" />
+    
+    <!-- Vertical Ribs -->
+    <line x1="24" y1="22" x2="26" y2="52" stroke="#475467" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+    <line x1="32" y1="22" x2="32" y2="53" stroke="#475467" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+    <line x1="40" y1="22" x2="38" y2="52" stroke="#475467" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+
+    <!-- Specular Highlight Strip -->
+    <path d="M15 19 L19 50 C21 51 25 51 25 50 L21 19 Z" fill="#FFFFFF" opacity="0.45" />
+  </g>
+</svg>

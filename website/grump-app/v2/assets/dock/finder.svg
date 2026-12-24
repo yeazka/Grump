@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2EEF9" />
+      <stop offset="100%" stop-color="#B3D5F5" />
+    </linearGradient>
+    <linearGradient id="blueRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A8CF2" />
+      <stop offset="100%" stop-color="#1B62D4" />
+    </linearGradient>
+    <linearGradient id="blueLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7BB5FA" />
+      <stop offset="100%" stop-color="#4B96F4" />
+    </linearGradient>
+    <linearGradient id="gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-opacity="0.25" />
+    </filter>
+  </defs>
+  <!-- Squircle Base -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="1" />
+  
+  <!-- Face Split: Left side -->
+  <path d="M2 16 C2 8.27 8.27 2 16 2 L32 2 L32 62 L16 62 C8.27 62 2 55.73 2 48 Z" fill="url(#blueLeft)" />
+  <!-- Face Split: Right side -->
+  <path d="M32 2 L48 2 C55.73 2 62 8.27 62 16 L62 48 C62 55.73 55.73 62 48 62 L32 62 Z" fill="url(#blueRight)" />
+  
+  <!-- Inner Face Center (Two-tone overlap) -->
+  <path d="M32 2 L32 30 C30 30 28 32 28 35 C28 38 31 39 32 42 L32 62" fill="none" stroke="#103A82" stroke-width="2.5" stroke-linecap="round" />
+  
+  <!-- Smiling Mouth -->
+  <path d="M18 43 C24 51 40 51 46 43" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+  <path d="M18 43 C24 51 40 51 46 43" fill="none" stroke="#0E306E" stroke-width="2" stroke-linecap="round" />
+  
+  <!-- Left Eye -->
+  <ellipse cx="22" cy="26" rx="2.5" ry="4" fill="#0E306E" />
+  <circle cx="21" cy="24.5" r="1" fill="#FFFFFF" />
+  <!-- Right Eye -->
+  <ellipse cx="42" cy="26" rx="2.5" ry="4" fill="#0E306E" />
+  <circle cx="41" cy="24.5" r="1" fill="#FFFFFF" />
+
+  <!-- Top Gloss Highlight -->
+  <path d="M2 16 C2 8.27 8.27 2 16 2 L48 2 C55.73 2 62 8.27 62 16 L62 28 C45 22 19 22 2 28 Z" fill="url(#gloss)" />
+</svg>

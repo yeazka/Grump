@@ -1,0 +1,6 @@
+Brand marks in assets/nvidia-official.svg, steam-official.svg, creativecloud-official.svg, photoshop-official.svg and
+illustrator-official.svg are taken from Simple Icons 13.21.0 (https://simpleicons.org), released under CC0 1.0 Universal
+(public domain). Grump only adds the colours and, for Photoshop and Illustrator, the square behind the cut-out letters.
+
+The logos themselves are trademarks of their owners (NVIDIA Corporation, Valve Corporation, Adobe Inc.). Grump shows them only
+to say which app a notification came from.

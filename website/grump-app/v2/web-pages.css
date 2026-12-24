@@ -1,0 +1,37 @@
+/* Calendar and Calculator, placed from captures of Grump 2.0. */
+.web-page{text-align:left}
+.web-page h3{position:absolute;left:30px;top:18px;margin:0;font-size:15px;font-weight:700;line-height:20px;color:#fff}
+.web-page button{border:0;box-shadow:none;outline:0;padding:0;margin:0;color:#fff;font-family:inherit;cursor:pointer}
+.web-page button::before,.web-page button::after{content:none}
+.web-page button:hover{filter:brightness(1.35)}
+.web-page button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#v-calendar li,#v-calendar li b,#v-calendar li span{text-align:left}
+#v-calendar .cal-tile{position:absolute;left:30px;top:44px;width:120px;height:120px;border-radius:18px;background:radial-gradient(110% 90% at 85% 0%,#2f55c9 0%,transparent 60%),radial-gradient(90% 90% at 0% 100%,#2e7d5b 0%,transparent 65%),#15182b}
+#v-calendar .cal-tile b{position:absolute;left:12px;top:14px;font-size:20px;line-height:24px}
+#v-calendar .cal-tile span{position:absolute;left:12px;bottom:10px;font-size:11px;line-height:16px;color:rgba(255,255,255,.75);font-weight:600}
+#v-calendar .cal-tile button{position:absolute;right:11px;bottom:11px;width:26px;height:26px;border-radius:50%;background:#fff;color:#000;font-size:18px;font-weight:700}
+#v-calendar .cal-up{position:absolute;left:168px;top:46px;margin:0;font-size:12px;line-height:16px;color:rgba(255,255,255,.82)}
+#v-calendar .cal-arrow{position:absolute;top:42px;width:26px;height:26px;border-radius:50%;background:#222;font-size:17px}
+#v-calendar ul{position:absolute;left:168px;top:72px;margin:0;padding:0;list-style:none}
+#v-calendar li{position:relative;padding-left:10px;height:28px;margin-bottom:3px;line-height:13px}
+#v-calendar li::before{content:"";position:absolute;left:0;top:1px;width:3px;height:25px;border-radius:2px;background:var(--c)}
+#v-calendar li b{display:block;font-size:11px}
+#v-calendar li span{font-size:10px;color:rgba(255,255,255,.6)}
+#v-calendar li.none{padding:0;font-size:11px;color:rgba(255,255,255,.6)}
+#v-calendar li.none::before{display:none}
+#v-calculator:focus{outline:0}
+#v-calculator .calc-sum{position:absolute;right:224px;top:60px;font-size:11px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap}
+#v-calculator .calc-out{position:absolute;right:224px;top:84px;background:none;font-size:27px;line-height:36px;font-weight:700;white-space:nowrap}
+#v-calculator .calc-hint{position:absolute;right:224px;top:135px;margin:0;font-size:10px;color:rgba(255,255,255,.6);white-space:nowrap}
+#v-calculator .calc-keys{position:absolute;left:178px;top:14px;display:grid;grid-template-columns:repeat(4,43px);grid-auto-rows:27px;gap:4px}
+#v-calculator .calc-keys button{border-radius:14px;background:#151515;font-size:13px;font-weight:700}
+#v-calculator .calc-keys .op{background:#2b2b2b;font-size:15px}
+#v-calculator .calc-keys .eq{background:#555;font-size:15px}
+/* 2.0 draws these flat: undo the notch's glass-button look here. */
+#island .web-page button{border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#island #v-calculator .calc-keys button{background:#151515!important}
+#island #v-calculator .calc-keys .op{background:#2b2b2b!important}
+#island #v-calculator .calc-keys .eq{background:#555!important}
+#island #v-calculator .calc-out{background:none!important}
+#island #v-calendar .cal-arrow{background:#222!important}
+#island #v-calendar .cal-tile button{background:#fff!important;color:#000!important}
