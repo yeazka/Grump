@@ -3,9 +3,9 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-45e551f258.wasm", SIZE = 13827117;
+  const GAME = "grumptype-060799d7e7.wasm", SIZE = 13827204;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "19e94f63e2";
+  const VERSION = "26029d7517";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 
@@ -35,7 +35,7 @@
   const keep = () => { try { localStorage.setItem(COUNT, `${plays} ${askAt}`); } catch { /* Forgotten after closing. */ } };
   // How many come and play, for the owner: a count per day and country on our own server, with nothing about the person.
   const seen = new Set();
-  function count(what, first) {
+  function count(what, first, more) {
     if (location.hostname !== "yeazka.github.io") return;
     if (what !== "round" && seen.has(what)) return;
     seen.add(what);
@@ -47,15 +47,16 @@
       }
     } catch { /* Then only the visit itself counts. */ }
     // As plain text it goes in one request. If it fails, nobody needs to know.
-    fetch(POST.replace("feedback", "hit"), { method: "POST", body: JSON.stringify({ what: all }), keepalive: true }).catch(() => {});
+    fetch(POST.replace("feedback", "hit"), { method: "POST", body: JSON.stringify({ what: all, ...more }), keepalive: true }).catch(() => {});
   }
   // A page that loaded a newer version by itself (see `turn`) is not another visit.
   const RENEWED = "grumptype-baru";
   let renewed = false;
   try { renewed = Boolean(sessionStorage.getItem(RENEWED)); sessionStorage.removeItem(RENEWED); } catch { /* Then it counts. */ }
   if (!renewed) count("visit", "visitor");
-  function played() {
-    count("round");
+  // `outcome` is the level, below zero if it was not passed.
+  function played(outcome) {
+    count("round", "", outcome ? { level: Math.abs(outcome), lolos: outcome > 0 } : {});
     plays++;
     keep();
     // The score gets its moment first; whoever starts the next round before that is asked after it.
@@ -520,14 +521,14 @@
         el("loading").classList.add("done");
         if (!who.open && !support.open) canvas.focus({ preventScroll: true });
       };
-      imports.env.grump_front = (now) => {
+      imports.env.grump_front = (now, outcome) => {
         place = now;
         still = Date.now();
         // In the setting, at a gift and with someone else the game has the whole picture.
         el("corners").hidden = el("safe").hidden = !place || place > 2;
         openName();
         clearTimeout(asking);
-        if (place === 2) played();
+        if (place === 2) played(outcome);
         // The menu comes first, so 0 means someone started.
         if (!place) count("play", "player");
       };
