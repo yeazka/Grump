@@ -3,9 +3,9 @@
 (() => {
   const el = (id) => document.getElementById(id);
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
-  const GAME = "grumptype-56a7399109.wasm", SIZE = 13779346;
+  const GAME = "grumptype-d45c49c5c8.wasm", SIZE = 13798178;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "eeace737fb";
+  const VERSION = "e606eb4e17";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 

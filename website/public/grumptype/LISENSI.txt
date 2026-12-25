@@ -150,8 +150,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 === LISENSI-musik.txt
-The song is CC0 (public domain), from opengameart.org, cut to one minute:
+The songs are CC0 (public domain), from opengameart.org, cut to one minute:
 biola   Outrunners, OOG37                       https://opengameart.org/content/outrunners
+bambu   Bamboo Blitz, Tsorthan Grove            https://opengameart.org/content/bamboo-blitz
+robot   Danza D' Bots II, LushoGames            https://opengameart.org/content/danza-d-bots-ii
+punk    Fast Cheerful punk rock lo-fi, annandistance  https://opengameart.org/content/fast-cheerful-punk-rock-lo-fi
+selai   Raspberry Jam, congusbongus             https://opengameart.org/content/raspberry-jam
+pabrik  Rhythm Factory, Zane Little Music       https://opengameart.org/content/rhythm-factory
 tenang  Cat Caffe, TAD                          https://opengameart.org/content/lofi-compilation
 
 === LICENSE-MIT
