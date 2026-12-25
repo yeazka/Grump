@@ -5,7 +5,7 @@
   // web/bangun.py fills these in: the name changes with every version, so nobody plays an old copy.
   const GAME = "grumptype-56a7399109.wasm", SIZE = 13779346;
   // web/versi.py fills this in and writes the same into versi.json.
-  const VERSION = "cf7f31e054";
+  const VERSION = "eeace737fb";
   const KEY = "grumptype";
   const fingers = matchMedia("(pointer: coarse)").matches;
 

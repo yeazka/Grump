@@ -1,0 +1,38 @@
+/* The Christmas dress. All of it hangs on html.natal, which natal.js sets until the year ends. */
+.natal header { padding-top: 13px; }
+#lampu { position: absolute; top: 0; left: 0; right: 0; height: 34px; overflow: hidden; pointer-events: none; }
+#lampu svg { display: block; }
+#lampu .halo { opacity: .5; transform-origin: 0 8px; transition: opacity 600ms ease, transform 600ms cubic-bezier(.32, .72, 0, 1); }
+#lampu .nyala .halo { opacity: 1; transform: scale(1.7); transition-duration: 60ms; }
+.natal #laptop { position: relative; }
+.salju { position: absolute; pointer-events: none; }
+.salju svg { display: block; width: 100%; height: 100%; }
+.atap { left: 0; right: 0; top: -11px; height: 24px; }
+/* The two drifts lie on the laptop's foot, beside the lid. */
+.kiri, .kanan { --out: clamp(14px, 3vw, 40px); bottom: calc(clamp(9px, 1.4vw, 17px) - 2px); width: calc(var(--out) + 2px); height: clamp(8px, 1.3vw, 17px); }
+.kiri { left: calc(var(--out) * -1); }
+.kanan { right: calc(var(--out) * -1); }
+#topi { position: absolute; z-index: 1; left: 24%; bottom: calc(100% - 7px); width: 66px; height: 89px; min-height: 0; padding: 0; border-radius: 12px; background: none; transform-origin: 50% 100%; }
+#topi img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; transition: opacity 200ms ease; }
+html:not(.turun) #topi .kesal { opacity: 0; }
+#topi span { position: absolute; left: 0; top: calc(100% + 24px); width: max-content; padding: 9px 14px; border-radius: 10px; background: #f4efe6; color: #1d1210; font-size: 14px; font-weight: 600; line-height: 1.4; opacity: 0; pointer-events: none; transition: opacity 125ms ease; }
+#topi:focus-visible span { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { #topi:hover span { opacity: 1; transition-delay: 250ms; } }
+#langit { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 400ms ease; }
+.siap.turun #langit { opacity: 1; }
+#langit i { position: absolute; inset: -600px -600px 0 0; background-size: 600px 600px; animation: jatuh 17s linear infinite; }
+#langit i + i { animation-duration: 34s; }
+/* Someone who types gets a quiet page, and a slow computer keeps its strength for the game. */
+.siap.mengetik.turun #langit { opacity: .25; }
+html:is(.mengetik, :not(.turun), :not(.siap)) #langit i { animation-play-state: paused; }
+@keyframes jatuh { from { transform: translate(0, 0); } to { transform: translate(-600px, 600px); } }
+/* On a phone he sits on the edge of the leaderboard; the margin keeps the card where it was. */
+#duduk { display: none; position: relative; z-index: 1; width: 62px; height: 84px; margin: -84px 22px 0 auto; transform: translateY(6px); pointer-events: none; }
+@media (max-width: 999px) and (pointer: coarse) { #duduk { display: block; } }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { #duduk { margin-right: 40px; } }
+/* Without room beside the buttons there is no Grump, and without Grump nothing to stop the snow with. */
+@media (max-width: 999px), (pointer: coarse), (max-height: 560px) { #topi, #langit { display: none; } }
+@media (prefers-reduced-motion: reduce) { #langit { display: none; } #topi { pointer-events: none; } #topi span { display: none; } #lampu .halo { transition: none; } }
+.upright .salju { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { html:not(.upright) :is(#lampu, .salju) { display: none; } }
+@media (forced-colors: active) { #lampu, .salju, #langit { display: none; } }
