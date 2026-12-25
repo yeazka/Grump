@@ -2199,7 +2199,7 @@
 /* Small phones: the language switch is one button, showing the language it switches to */
 @media (max-width:389px){.lang-switch{grid-template-columns:1fr}.lang-thumb,.lang-btn[aria-pressed="true"]{display:none}}
 @media (max-width:339px){.header-inner,.header-inner .header-right{gap:4px}}</style>
-  <script src="assets/natal.js" defer></script>
+  <script src="assets/natal.js?v=2" defer></script>
 </head>
 <body>
   <button type="button" class="intro-skip" id="intro-skip" data-i18n="intro-skip">Skip intro</button>
@@ -3838,8 +3838,10 @@
           link.rel = 'noopener noreferrer';
           link.removeAttribute('aria-disabled');
         });
-        translations.en['btn-dl-setup'] = 'Download Setup';
-        translations.id['btn-dl-setup'] = 'Download Setup';
+        if (!launched) {
+          translations.en['btn-dl-setup'] = 'Download Setup';
+          translations.id['btn-dl-setup'] = 'Download Setup';
+        }
 
         button.querySelector('[data-i18n="btn-dl-setup"]').textContent = translations[currentLang]['btn-dl-setup'];
 
@@ -3861,6 +3863,9 @@
         console.warn('Installer release unavailable:', err);
       }
     }
+    // Grump 2.0 is out: the page shows it at once, also when GitHub does not answer (60 questions an hour for each network).
+    // checkRelease() then only looks for something newer.
+    queueMicrotask(() => applyRelease({ tag_name: 'v2.0.2', assets: [{ name: 'Grump-2-Setup-2.0.2.exe', browser_download_url: 'https://github.com/yeazka/Grump/releases/download/v2.0.2/Grump-2-Setup-2.0.2.exe' }] }));   // once this script has run to its end
     checkRelease();
 
     async function resolveLinuxBeta() {
