@@ -348,7 +348,7 @@
     @keyframes game-caret { 50% { opacity: 0; } }
     @media (hover: hover) and (pointer: fine) { .game-link:hover { color: #ffc48a; } }
     @media (max-width: 479px) { .game-verb { display: none; } .game-link { padding: 0 4px; } }
-    @media (max-width: 389px) { .brand-link > span:last-child { display: none; } .brand-link { padding-right: 0; } }
+    @media (max-width: 519px) { .brand-link > span:last-child { display: none; } .brand-link { padding-right: 0; } }
     @media (prefers-reduced-motion: reduce) { .game-link::before, .game-link .game-typed::after { animation: none; } }
 
     /* Language Switcher */
@@ -2193,7 +2193,12 @@
     @media (prefers-reduced-motion: reduce) { html.intro-on .intro, html.intro-on .intro-skip { display: none; } html.intro-on .site-header { opacity: 1; visibility: visible; } }
   </style>
 <style>.login-link{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#0b0704;font-size:13px;font-weight:700;text-decoration:none}@media (max-width:420px){.login-link{padding:0 12px}}
-@media (min-width:1025px) and (max-width:1440px){.header-inner .nav-link{padding:0 7px;font-size:13px}.header-inner .header-right{gap:8px}}</style>
+@media (min-width:1025px) and (max-width:1440px){.header-inner .nav-link{padding:0 7px;font-size:13px}.header-inner .header-right{gap:8px}}
+/* Phones: every control keeps its full size and stays on screen. The plan label sits on the account button. */
+@media (max-width:640px){.mobile-menu-toggle{flex:none}.header-inner .akun{position:relative}.header-inner .akun-plan{position:absolute;z-index:1;left:50%;bottom:-8px;padding:0 6px;font-size:11px;transform:translateX(-50%);pointer-events:none}}
+/* Small phones: the language switch is one button, showing the language it switches to */
+@media (max-width:389px){.lang-switch{grid-template-columns:1fr}.lang-thumb,.lang-btn[aria-pressed="true"]{display:none}}
+@media (max-width:339px){.header-inner,.header-inner .header-right{gap:4px}}</style>
   <script src="assets/natal.js" defer></script>
 </head>
 <body>
