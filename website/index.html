@@ -2293,11 +2293,10 @@
         </div>
         <p class="countdown-done" id="countdown-done" data-i18n="count-done" hidden>It's Grump 2.0 time!</p>
       </div>
-      <a id="launch-dl" class="liquid-glass-btn btn-msstore-white launch-dl" data-i18n="launch-download" hidden>Download Grump 2.0</a>
       <script>
         // Counts down to the Grump 2.0 release, 2 pm in Jakarta on December 25.
         (function () {
-          var at = Date.parse('2026-12-25T14:00:00+07:00'), grid = document.getElementById('countdown-grid');
+          var at = window.launchAt = Date.parse('2026-12-25T14:00:00+07:00'), grid = document.getElementById('countdown-grid');
           function tick() {
             var left = Math.max(0, Math.floor((at - Date.now()) / 1000));
             var value = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
@@ -2305,7 +2304,8 @@
             grid.hidden = !left;
             document.getElementById('countdown-done').hidden = !!left;
             // at zero, ask GitHub again every 2 minutes so an open page switches by itself
-            if (!left && window.checkRelease && Date.now() - (window.releaseAskedAt || 0) > 120000) window.checkRelease();
+            if (!left && window.pendingLaunch) window.pendingLaunch();
+            else if (!left && window.checkRelease && Date.now() - (window.releaseAskedAt || 0) > 120000) window.checkRelease();
           }
           tick();
           setInterval(tick, 1000);
@@ -2347,8 +2347,6 @@
 .countdown-grid span+span{border-left:1px solid rgba(255,255,255,.18)}
 .countdown-grid b{font-size:clamp(24px,2.8vw,34px);line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(30,10,10,.35)}
 .countdown-grid small{font-size:clamp(10.5px,.9vw,12px);font-weight:500;color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(30,10,10,.45)}
-.soon-hero .launch-dl{margin-top:26px;min-height:52px;padding:0 30px;font-size:16px}
-.soon-hero .launch-dl[hidden]{display:none}
 .countdown-done{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:800;color:#fff}
 /* The demo's buttons are the same pane of glass as the countdown */
 .features-section .try-btn,.features-section .dock-choice-card{border:0;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 18px rgba(255,255,255,.08),0 16px 36px -18px rgba(20,6,6,.6)}
@@ -2652,6 +2650,12 @@
     #overview .hero-title{text-shadow:none}
     #overview .hero-kicker,#overview .hero-tagline{color:#f1dcc0;opacity:1}
     #overview .hero-lead,#overview .hero-lead .word{color:#f4eee8}
+    /* After the release this is the first screen: no fade from the section above, and a short headline that can be big. */
+    html.is-launched .soon-hero{display:none}
+    html.is-launched #overview::before{display:none}
+    #overview .hero-top .hero-rule{margin-inline:auto}
+    html.is-launched #overview.hero-section{padding-top:clamp(116px,17svh,190px)}
+    html.is-launched #overview .hero-title{font-size:clamp(44px,9vw,120px);line-height:1.02}
     /* On a phone the words span the whole width, so the whole picture is dimmed evenly. */
     @media (max-width:700px){#overview.hero-section{background:linear-gradient(rgba(3,12,9,.6),rgba(3,12,9,.6)),url(assets/wallpapers/grump-meadow-lookout-bg.webp) center/cover #0b0704}}
     </style>
@@ -3789,16 +3793,30 @@
       replayDemoState();
     });
 
-    // The first screen turns into "out now" only when a 2.x installer is really the latest release, never by the clock alone.
+    // At zero the countdown screen leaves and the main section with the download buttons becomes the first screen.
+    // It needs both: the release time has passed and a 2.x installer is really the latest release.
+    let launched = false;
     function showLaunch(version, url) {
-      const hero = document.getElementById('whats-new');
-      const swap = (selector, key) => { const el = hero.querySelector(selector); el.setAttribute('data-i18n', key); el.textContent = translations[currentLang][key]; };
-      swap('.release-kicker', 'launch-kicker');
-      swap('.release-sub', 'launch-summary');
-      document.getElementById('countdown').hidden = true;
-      const link = document.getElementById('launch-dl');
-      link.href = url;
-      link.hidden = false;
+      if (launched) return;
+      window.pendingLaunch = () => showLaunch(version, url);
+      if (Date.now() < window.launchAt) return;
+      launched = true;
+      const soon = document.getElementById('whats-new');
+      const hero = document.getElementById('overview');
+      // someone reading further down keeps the same content in front of them
+      const reading = window.scrollY > innerHeight * .6 && [...document.querySelectorAll('main section[id]')].find(el => el !== soon && el !== hero && el.getBoundingClientRect().bottom > 0);
+      const before = reading ? reading.getBoundingClientRect().top : 0;
+      soon.before(hero);
+      document.documentElement.classList.add('is-launched');
+      soon.querySelector('video').pause();
+      for (const lang of ['en', 'id']) {
+        translations[lang]['hero-headline'] = 'Meet Grump 2.0';
+        translations[lang]['btn-dl-setup'] = translations[lang]['launch-download'];
+      }
+      document.querySelector('[data-i18n="btn-dl-setup"]').textContent = translations[currentLang]['btn-dl-setup'];
+      document.querySelectorAll('a[href="#whats-new"]').forEach(link => { link.setAttribute('href', link.classList.contains('nav-link') ? '#features' : '#overview'); });
+      if (window.__introHold) prepHero(currentLang); else startHeroReveal(currentLang, false);
+      if (reading) window.scrollBy({ top: reading.getBoundingClientRect().top - before, behavior: 'instant' });
       if (!FB_VERSIONS.windows.includes(version)) FB_VERSIONS.windows.unshift(version);
       fillFbVersions();
     }
