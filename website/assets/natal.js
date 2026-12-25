@@ -36,7 +36,7 @@
     '@media (min-width:701px) and (orientation:portrait){html.natal .soon-hero{--s:min(70vw,60svh)}html.natal .natal-latar i{background-position:0 0,42% calc(100% + var(--s)*.06)}}',
 
     /* bagian-bagian lain ikut malam bersalju */
-    'html.natal .hero-section,html.natal main>section:not(.soon-hero),html.natal footer{background-color:#071029}',
+    'html.natal .hero-section,html.natal main>section:not(.soon-hero):not(.intro),html.natal footer{background-color:#071029}',
     'html.natal .hero-bottom-fade,html.natal .hero-pointer-glow{display:none}',
     /* gambar musim semi diganti salju */
     'html.natal #overview.hero-section{background:linear-gradient(180deg,rgba(7,16,41,0) 55%,#071029 98%),radial-gradient(54% 50% at 50% 46%,rgba(7,16,41,.7) 0%,rgba(7,16,41,.45) 55%,rgba(7,16,41,.1) 100%),url("' + base + 'natal/bukit-salju.webp") center/cover #071029}',
