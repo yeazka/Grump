@@ -210,3 +210,17 @@ button:disabled { opacity: .6; cursor: default; }
   #support-ways { align-self: end; gap: 8px; margin-top: 10px; }
   #support-ways .pill { padding: 0 8px; }
 }
+
+/* The same buttons once kaca.js has drawn their glass: a hairline rim, and the game showing through, soft and bent at the edge. */
+.corner.kaca { position: relative; isolation: isolate; background: none; color: rgb(255 255 255 / var(--word, 1)); text-shadow: calc(var(--split, 0) * -1.5px) 0 rgb(255 42 85 / calc(var(--split, 0) * var(--word, 1))), calc(var(--split, 0) * 1.5px) 0 rgb(61 99 255 / calc(var(--split, 0) * var(--word, 1))), 0 0 5px rgb(0 0 0 / calc(.5 * var(--word, 1))); transition: transform 450ms cubic-bezier(.34, 1.56, .64, 1); }
+/* The pointer stays on the button while it lifts. */
+.corner.kaca::before { content: ""; position: absolute; inset: -3px; border-radius: inherit; }
+.corner.kaca:active { transform: translateY(1px) scale(.95); transition-duration: 120ms; }
+.lensa { position: absolute; z-index: -2; inset: 0; border-radius: inherit; pointer-events: none; -webkit-backdrop-filter: blur(5px) brightness(.5); backdrop-filter: blur(5px) brightness(.5); }
+.gelas { position: absolute; z-index: -1; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); overflow: visible; pointer-events: none; isolation: isolate; }
+.corner.kaca > svg:not(.gelas) { opacity: var(--word, 1); }
+.gelas .warna { mix-blend-mode: screen; }
+@media (hover: hover) and (pointer: fine) { .corner.kaca:hover { background: none; } .corner.kaca:hover:not(:active) { transform: translateY(-2px) scale(1.015); } }
+@media (prefers-reduced-motion: reduce) { .corner.kaca, .corner.kaca:is(:hover, :active) { transition: none; transform: none; } }
+/* An upright phone keeps only the way out: four buttons would sit on top of the game's own. */
+@media (max-width: 600px) { .upright #screen:fullscreen :is(#safe .corner, .rank) { display: none; } }
